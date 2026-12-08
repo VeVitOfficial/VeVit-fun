@@ -42722,6 +42722,8 @@ function createPostgresStore(options) {
   const schema = options.schema ?? "games";
   if (!SCHEMA_PATTERN.test(schema)) throw new Error(`Neplatn\xE9 jm\xE9no sch\xE9matu: ${schema}`);
   const S = `"${schema}"`;
+  const WEB_USER_PREFIX = "vevit:";
+  const WEB_XP_SOURCE = "games.xp";
   const pool = new esm_default.Pool({ connectionString: options.connectionString, max: options.max ?? 10 });
   async function tx(fn) {
     const client = await pool.connect();
@@ -42926,6 +42928,15 @@ function createPostgresStore(options) {
             `insert into ${S}.xp_claims (user_id, ref) values ($1, $2) on conflict do nothing`,
             [userId, ref]
           );
+        }
+        if (grant.awarded > 0 && userId.startsWith(WEB_USER_PREFIX)) {
+          const web = (await client.query(
+            `select public.award_xp($1, $2, $3, $4) as result`,
+            [userId.slice(WEB_USER_PREFIX.length), WEB_XP_SOURCE, scope.runId, grant.awarded]
+          )).rows[0]?.result;
+          if (web && !web.awarded && web.reason && web.reason !== "unknown_user" && web.reason !== "duplicate") {
+            console.warn(`[xp] web award_xp nic nep\u0159ipsal: ${web.reason}`);
+          }
         }
         const totalAfter = totalBefore + grant.awarded;
         await client.query(

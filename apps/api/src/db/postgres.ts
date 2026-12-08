@@ -39,6 +39,10 @@ export function createPostgresStore(options: { connectionString: string; schema?
   const schema = options.schema ?? 'games';
   if (!SCHEMA_PATTERN.test(schema)) throw new Error(`Neplatné jméno schématu: ${schema}`);
   const S = `"${schema}"`;
+  /** Hráči přihlášení přes vevit.cz mají id `vevit:<id na webu>`. */
+  const WEB_USER_PREFIX = 'vevit:';
+  /** Zdroj v `public.xp_rules` na vevit.cz (viz migrace 0004). */
+  const WEB_XP_SOURCE = 'games.xp';
 
   const pool = new pg.Pool({ connectionString: options.connectionString, max: options.max ?? 10 });
 
@@ -266,6 +270,20 @@ export function createPostgresStore(options: { connectionString: string; schema?
           await client.query(
             `insert into ${S}.xp_claims (user_id, ref) values ($1, $2) on conflict do nothing`, [userId, ref],
           );
+        }
+        // Hráči z vevit.cz dostanou stejné XP i na webu (users.xp, žebříček, rank).
+        // Je to ve stejné transakci: buď se zapíše obojí, nebo nic. Funkce je
+        // idempotentní podle (uživatel, zdroj, run_id), takže opakování nic nezdvojí.
+        if (grant.awarded > 0 && userId.startsWith(WEB_USER_PREFIX)) {
+          const web = (await client.query(
+            `select public.award_xp($1, $2, $3, $4) as result`,
+            [userId.slice(WEB_USER_PREFIX.length), WEB_XP_SOURCE, scope.runId, grant.awarded],
+          )).rows[0]?.result as { awarded?: number; reason?: string } | undefined;
+          // `unknown_user` = hráč už na webu neexistuje, `duplicate` = už zapsáno.
+          // Cokoli jiného znamená chybu v pravidlech a má být vidět v logu.
+          if (web && !web.awarded && web.reason && web.reason !== 'unknown_user' && web.reason !== 'duplicate') {
+            console.warn(`[xp] web award_xp nic nepřipsal: ${web.reason}`);
+          }
         }
         const totalAfter = totalBefore + grant.awarded;
         await client.query(

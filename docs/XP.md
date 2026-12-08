@@ -69,6 +69,27 @@ ale ne dokonale. Dál to omezuje jen rostoucí cena levelů.
 
 Nezvládá to **víc účtů jednoho člověka**. Zatím se neřeší.
 
+## Propojení s webem vevit.cz
+
+Databáze je sdílená. Hráč přihlášený přes vevit.cz má ve hrách id `vevit:<id na webu>`
+a každé XP, které mu hry připíšou, jde ve **stejné transakci** i na web:
+`public.award_xp(<id>, 'games.xp', <run_id>, <XP>)` zapíše do `public.xp_ledger`
+a zvedne `public.users.xp` a `level`. Funkce je idempotentní podle
+(uživatel, zdroj, `run_id`), takže opakování nic nezdvojí. Selže-li web,
+nezapíše se ani herní XP (žádný rozjezd obou součtů).
+
+- **Dvě čísla.** Hry mají vlastní součet a křivku (`games.user_xp`, level 0, každý
+  level o 10 % dražší). Web sčítá XP ze všeho (účet, kurzy, služby, hry) a má svou
+  tabulku levelů (`public.level_thresholds`). Hra tedy ukazuje herní level, web
+  celkový.
+- **Bez tarifního bonusu.** Pravidlo `games.xp` má `bonus_applies = false`, aby
+  web přičetl přesně to, co hráč viděl ve hře. Chceš-li bonus tarifu i za hry,
+  přepni v `public.xp_rules` na `true`.
+- **Staré XP.** Připisuje se jen nové XP; dosavadní herní XP se zpětně nepřenášelo.
+- **Pravidlo.** Řádek `games.xp` v `public.xp_rules` vytváří migrace
+  `0004_web_xp_link.sql`; bez něj funkce vrací `unknown_source` a hry to zalogují.
+- Hráči bez účtu na webu (`dev:`) se na web nezapisují.
+
 ## Nečinnost: 20 minut = prohra
 
 Klient posílá `POST /api/runs/ping` jednou za minutu, ale jen když hráč

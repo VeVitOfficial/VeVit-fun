@@ -284,8 +284,33 @@ suite('paměť', memory);
 const databaseUrl = process.env.TEST_DATABASE_URL;
 
 if (databaseUrl) {
-  const migrations = ['0001_games_schema.sql', '0002_xp.sql', '0003_run_activity.sql'].map((file) =>
+  const migrations = ['0001_games_schema.sql', '0002_xp.sql', '0003_run_activity.sql', '0004_web_xp_link.sql'].map((file) =>
     readFileSync(fileURLToPath(new URL(`../../migrations/${file}`, import.meta.url)), 'utf8'));
+
+  // Minimální obdoba webové strany (public.xp_rules + public.award_xp), kterou
+  // v holém Postgresu nemáme. Funkce je idempotentní podle (uživatel, zdroj, ref).
+  const webStub = `
+    create schema if not exists public;
+    drop table if exists public.web_xp, public.xp_rules cascade;
+    create table public.xp_rules (source text primary key, amount int, max_amount int, daily_cap int,
+      bonus_applies boolean not null default true, active boolean not null default true);
+    create table public.web_xp (user_id text, source text, ref_key text, amount int, primary key (user_id, source, ref_key));
+    create or replace function public.award_xp(p_user_id text, p_source text, p_ref_key text, p_amount integer default null)
+    returns jsonb language plpgsql as $f$
+    begin
+      if p_user_id = 'u-spadne' then raise exception 'web nedostupny'; end if;
+      if not exists (select 1 from public.xp_rules where source = p_source and active) then
+        return jsonb_build_object('awarded', 0, 'reason', 'unknown_source');
+      end if;
+      insert into public.web_xp values (p_user_id, p_source, p_ref_key, p_amount) on conflict do nothing;
+      if not found then return jsonb_build_object('awarded', 0, 'reason', 'duplicate'); end if;
+      return jsonb_build_object('awarded', p_amount);
+    end $f$;`;
+  const prepare = async (pool: { query: (sql: string) => Promise<unknown> }): Promise<void> => {
+    await pool.query(webStub);
+    await pool.query('drop schema if exists games cascade');
+    for (const sql of migrations) await pool.query(sql);
+  };
 
   const postgres: StoreFactory = async () => {
     const store = createPostgresStore({ connectionString: databaseUrl, schema: 'games', max: 4 });
@@ -295,8 +320,7 @@ if (databaseUrl) {
       if not exists (select 1 from pg_roles where rolname = 'authenticated') then create role authenticated nologin; end if;
     end $$`);
     // Čisté schéma pro každý test.
-    await store.pool.query('drop schema if exists games cascade');
-    for (const sql of migrations) await store.pool.query(sql);
+    await prepare(store.pool);
     const setCreatedAt = async (id: string, ms: number): Promise<void> => {
       await store.pool.query('update games.score_runs set created_at = to_timestamp($2 / 1000.0) where id::text = $1', [id, ms]);
     };
@@ -309,8 +333,7 @@ if (databaseUrl) {
   describe('Postgres — souběh', () => {
     it('souběžná odeslání nezapočítají stejný čas víckrát', async () => {
       const store = createPostgresStore({ connectionString: databaseUrl, schema: 'games', max: 6 });
-      await store.pool.query('drop schema if exists games cascade');
-      for (const sql of migrations) await store.pool.query(sql);
+      await prepare(store.pool);
       const clock = { now: Date.now() };
       const app = buildServer(store, { now: () => clock.now });
       const login = await app.inject({ method: 'POST', url: '/api/auth/dev', payload: { nickname: 'Souběh' } });
@@ -340,5 +363,60 @@ if (databaseUrl) {
       expect((me.json() as any).total).toBe(sum);
       await app.close();
     }, 30_000);
+  });
+
+  describe('Postgres — propojení s webem', () => {
+    const scope = (runId: string) => ({ runId, gameSlug: 'sudoku', day: '2026-12-08', claimRefs: [] as string[] });
+    const grant = (awarded: number) => () => ({ raw: awarded, awarded, details: {}, creditedUntil: Date.now(), claims: [] as string[] });
+    const RUN_A = '00000000-0000-4000-8000-00000000000a';
+    const RUN_B = '00000000-0000-4000-8000-00000000000b';
+    const RUN_C = '00000000-0000-4000-8000-00000000000c';
+    const RUN_D = '00000000-0000-4000-8000-00000000000d';
+    const withUsers = async (store: ReturnType<typeof createPostgresStore>) => {
+      await prepare(store.pool);
+      for (const id of ['vevit:u-web-1', 'vevit:u-spadne', 'dev:abc']) {
+        await store.upsertUser({ id, nickname: id.replace(/\W/g, ''), role: 'player' });
+      }
+      // xp_events odkazuje na score_runs; každý běh patří svému hráči.
+      const owners: Array<[string, string]> = [[RUN_A, 'vevit:u-web-1'], [RUN_B, 'vevit:u-web-1']];
+      for (const [id, userId] of owners) {
+        await store.createRun({ id, userId, gameSlug: 'sudoku', mode: 'klasik', seed: 's', score: 1, durationMs: 60_000, status: 'validated' });
+      }
+    };
+
+    it('XP hráče z vevit.cz se připíše i na web, bez duplicit', async () => {
+      const store = createPostgresStore({ connectionString: databaseUrl, schema: 'games', max: 2 });
+      await withUsers(store);
+      const first = await store.awardXp('vevit:u-web-1', scope(RUN_A), grant(120));
+      expect(first.totalAfter).toBe(120);
+      // Stejný běh podruhé: hry ho znají a web se znovu nevolá ani nezdvojí.
+      expect((await store.awardXp('vevit:u-web-1', scope(RUN_A), grant(120))).duplicate).toBe(true);
+      await store.awardXp('vevit:u-web-1', scope(RUN_B), grant(30));
+      const rows = (await store.pool.query('select user_id, source, ref_key, amount from public.web_xp order by amount desc')).rows;
+      expect(rows).toEqual([
+        { user_id: 'u-web-1', source: 'games.xp', ref_key: RUN_A, amount: 120 },
+        { user_id: 'u-web-1', source: 'games.xp', ref_key: RUN_B, amount: 30 },
+      ]);
+      await store.close();
+    });
+
+    it('hráč bez účtu na vevit.cz (dev:) se na web nezapisuje', async () => {
+      const store = createPostgresStore({ connectionString: databaseUrl, schema: 'games', max: 2 });
+      await withUsers(store);
+      await store.createRun({ id: RUN_C, userId: 'dev:abc', gameSlug: 'sudoku', mode: 'klasik', seed: 's', score: 1, durationMs: 60_000, status: 'validated' });
+      await store.awardXp('dev:abc', scope(RUN_C), grant(50));
+      expect((await store.pool.query('select count(*)::int as n from public.web_xp')).rows[0].n).toBe(0);
+      await store.close();
+    });
+
+    it('když web selže, nezapíše se ani herní XP (jedna transakce)', async () => {
+      const store = createPostgresStore({ connectionString: databaseUrl, schema: 'games', max: 2 });
+      await withUsers(store);
+      await store.createRun({ id: RUN_D, userId: 'vevit:u-spadne', gameSlug: 'sudoku', mode: 'klasik', seed: 's', score: 1, durationMs: 60_000, status: 'validated' });
+      await expect(store.awardXp('vevit:u-spadne', scope(RUN_D), grant(50))).rejects.toThrow('web nedostupny');
+      const events = (await store.pool.query('select count(*)::int as n from games.xp_events')).rows[0].n;
+      expect(events).toBe(0);
+      await store.close();
+    });
   });
 }
