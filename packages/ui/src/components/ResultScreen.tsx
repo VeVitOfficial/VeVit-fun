@@ -39,7 +39,9 @@ function XpBlock({ xp }: { xp: NonNullable<SubmitResponse['xp']> }): JSX.Element
         <div style={{ width: `${percent}%` }} />
       </div>
       <p className="vysledek__xp-pod tabular">
-        {xp.xpIntoLevel.toLocaleString('cs-CZ')} / {xp.xpForNext.toLocaleString('cs-CZ')} XP do dalšího levelu
+        {xp.maxed
+          ? 'Nejvyšší level'
+          : `${xp.xpIntoLevel.toLocaleString('cs-CZ')} / ${xp.xpForNext.toLocaleString('cs-CZ')} XP do dalšího levelu`}
       </p>
       {(xp.bonuses.firstPlay > 0 || xp.bonuses.dailyMode > 0) && (
         <p className="vysledek__xp-pod">

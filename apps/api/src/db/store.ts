@@ -78,17 +78,34 @@ export interface XpScope {
   claimRefs: string[];
 }
 
+/**
+ * Stav účtu na vevit.cz (`public.users` + `public.level_thresholds`).
+ * Hráč přihlášený přes vevit.cz má jeden účet: XP a level ukazujeme z webu.
+ */
+export interface WebXp {
+  xp: number;
+  level: number;
+  /** XP, od kterého level začíná. */
+  floorXp: number;
+  /** XP potřebné k dalšímu levelu; `null` na nejvyšším levelu. */
+  nextXp: number | null;
+}
+
 export interface XpOutcome {
   /** Běh už XP dostal dřív — nic se nezměnilo. */
   duplicate: boolean;
   totalBefore: number;
   totalAfter: number;
+  /** Jen u hráče z vevit.cz: stav webového účtu před a po. */
+  web?: { before: WebXp; after: WebXp };
 }
 
 export interface XpSummary {
   totalXp: number;
   /** Co hráč dnes celkem dostal. */
   todayAwarded: number;
+  /** Jen u hráče z vevit.cz. */
+  web?: WebXp;
 }
 
 export interface Store {

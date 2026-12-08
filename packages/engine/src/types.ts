@@ -122,6 +122,8 @@ export interface XpAward {
   fraction: number;
   xpIntoLevel: number;
   xpForNext: number;
+  /** Nejvyšší level: není kam postupovat. */
+  maxed?: boolean;
   bonuses: { firstPlay: number; dailyMode: number };
   reason?: string;
 }

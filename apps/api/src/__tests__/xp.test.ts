@@ -11,6 +11,8 @@ import { fileURLToPath } from 'node:url';
 import { buildServer } from '../server.js';
 import { createMemoryStore, type Store } from '../db/store.js';
 import { createPostgresStore } from '../db/postgres.js';
+import { createSessionToken, hashToken } from '../auth/session.js';
+import { config } from '../config.js';
 
 const MIN = 60_000;
 
@@ -291,9 +293,12 @@ if (databaseUrl) {
   // v holém Postgresu nemáme. Funkce je idempotentní podle (uživatel, zdroj, ref).
   const webStub = `
     create schema if not exists public;
-    drop table if exists public.web_xp, public.xp_rules cascade;
+    drop table if exists public.web_xp, public.xp_rules, public.users, public.level_thresholds cascade;
     create table public.xp_rules (source text primary key, amount int, max_amount int, daily_cap int,
       bonus_applies boolean not null default true, active boolean not null default true);
+    create table public.users (id text primary key, xp int not null default 0, level int not null default 1);
+    create table public.level_thresholds (level int primary key, required_xp int not null);
+    insert into public.level_thresholds values (1, 0), (2, 100), (3, 300);
     create table public.web_xp (user_id text, source text, ref_key text, amount int, primary key (user_id, source, ref_key));
     create or replace function public.award_xp(p_user_id text, p_source text, p_ref_key text, p_amount integer default null)
     returns jsonb language plpgsql as $f$
@@ -304,6 +309,9 @@ if (databaseUrl) {
       end if;
       insert into public.web_xp values (p_user_id, p_source, p_ref_key, p_amount) on conflict do nothing;
       if not found then return jsonb_build_object('awarded', 0, 'reason', 'duplicate'); end if;
+      update public.users set xp = xp + p_amount,
+        level = (select max(level) from public.level_thresholds where required_xp <= xp + p_amount)
+        where id = p_user_id;
       return jsonb_build_object('awarded', p_amount);
     end $f$;`;
   const prepare = async (pool: { query: (sql: string) => Promise<unknown> }): Promise<void> => {
@@ -374,6 +382,7 @@ if (databaseUrl) {
     const RUN_D = '00000000-0000-4000-8000-00000000000d';
     const withUsers = async (store: ReturnType<typeof createPostgresStore>) => {
       await prepare(store.pool);
+      await store.pool.query(`insert into public.users (id, xp, level) values ('u-web-1', 250, 2), ('u-max', 500, 3)`);
       for (const id of ['vevit:u-web-1', 'vevit:u-spadne', 'dev:abc']) {
         await store.upsertUser({ id, nickname: id.replace(/\W/g, ''), role: 'player' });
       }
@@ -417,6 +426,32 @@ if (databaseUrl) {
       const events = (await store.pool.query('select count(*)::int as n from games.xp_events')).rows[0].n;
       expect(events).toBe(0);
       await store.close();
+    });
+
+    it('hráč z vevit.cz má level a postup podle webového účtu', async () => {
+      const store = createPostgresStore({ connectionString: databaseUrl, schema: 'games', max: 2 });
+      await withUsers(store);
+      // Web: 250 XP, level 2 (od 100, další level od 300) — hry mají 0.
+      const before = await store.xpSummary('vevit:u-web-1', '2026-12-08');
+      expect(before.totalXp).toBe(0);
+      expect(before.web).toEqual({ xp: 250, level: 2, floorXp: 100, nextXp: 300 });
+      // 80 XP z hry: web 330, level 3 (nejvyšší v tabulce).
+      const outcome = await store.awardXp('vevit:u-web-1', scope(RUN_A), grant(80));
+      expect(outcome.web?.before).toMatchObject({ xp: 250, level: 2 });
+      expect(outcome.web?.after).toEqual({ xp: 330, level: 3, floorXp: 300, nextXp: null });
+      await store.close();
+    });
+
+    it('API: /api/xp/me ukazuje web a na nejvyšším levelu maxed', async () => {
+      const store = createPostgresStore({ connectionString: databaseUrl, schema: 'games', max: 2 });
+      await withUsers(store);
+      await store.upsertUser({ id: 'vevit:u-max', nickname: 'Max', role: 'player' });
+      const token = createSessionToken();
+      await store.createSession(hashToken(token), 'vevit:u-max', Date.now() + 3_600_000);
+      const app = buildServer(store, { now: () => Date.now() });
+      const me = (await app.inject({ method: 'GET', url: '/api/xp/me', headers: { cookie: `${config.sessionCookie}=${token}` } })).json() as any;
+      expect(me).toMatchObject({ total: 500, level: 3, maxed: true, fraction: 1 });
+      await app.close(); // zavře i úložiště
     });
   });
 }

@@ -42724,6 +42724,23 @@ function createPostgresStore(options) {
   const S = `"${schema}"`;
   const WEB_USER_PREFIX = "vevit:";
   const WEB_XP_SOURCE = "games.xp";
+  async function readWeb(db, userId) {
+    if (!userId.startsWith(WEB_USER_PREFIX)) return null;
+    const row = (await db.query(
+      `select u.xp, u.level,
+              (select required_xp from public.level_thresholds where level = u.level) as floor_xp,
+              (select required_xp from public.level_thresholds where level = u.level + 1) as next_xp
+         from public.users u where u.id = $1`,
+      [userId.slice(WEB_USER_PREFIX.length)]
+    )).rows[0];
+    if (!row) return null;
+    return {
+      xp: Number(row.xp ?? 0),
+      level: Number(row.level ?? 1),
+      floorXp: Number(row.floor_xp ?? 0),
+      nextXp: row.next_xp == null ? null : Number(row.next_xp)
+    };
+  }
   const pool = new esm_default.Pool({ connectionString: options.connectionString, max: options.max ?? 10 });
   async function tx(fn) {
     const client = await pool.connect();
@@ -42898,8 +42915,10 @@ function createPostgresStore(options) {
           [userId]
         )).rows[0];
         const totalBefore = Number(account.total_xp);
+        const webBefore = await readWeb(client, userId);
+        const unchanged = () => webBefore ? { web: { before: webBefore, after: webBefore } } : {};
         const done = await client.query(`select 1 from ${S}.xp_events where run_id::text = $1`, [scope.runId]);
-        if ((done.rowCount ?? 0) > 0) return { duplicate: true, totalBefore, totalAfter: totalBefore };
+        if ((done.rowCount ?? 0) > 0) return { duplicate: true, totalBefore, totalAfter: totalBefore, ...unchanged() };
         const claimed = (await client.query(
           `select ref from ${S}.xp_claims where user_id = $1 and ref = any($2::text[])`,
           [userId, scope.claimRefs]
@@ -42909,7 +42928,7 @@ function createPostgresStore(options) {
           creditedUntil: account.credited_ms == null ? null : Number(account.credited_ms),
           claimed: new Set(claimed)
         });
-        if (!grant) return { duplicate: false, totalBefore, totalAfter: totalBefore };
+        if (!grant) return { duplicate: false, totalBefore, totalAfter: totalBefore, ...unchanged() };
         await client.query(
           `insert into ${S}.xp_events (user_id, run_id, game_slug, day, raw, amount, details)
            values ($1, $2, $3, $4, $5, $6, $7)`,
@@ -42947,7 +42966,13 @@ function createPostgresStore(options) {
             where user_id = $1`,
           [userId, totalAfter, grant.creditedUntil]
         );
-        return { duplicate: false, totalBefore, totalAfter };
+        const webAfter = webBefore ? await readWeb(client, userId) : null;
+        return {
+          duplicate: false,
+          totalBefore,
+          totalAfter,
+          ...webBefore && webAfter ? { web: { before: webBefore, after: webAfter } } : {}
+        };
       });
     },
     async xpSummary(userId, day) {
@@ -42957,9 +42982,11 @@ function createPostgresStore(options) {
            from ${S}.xp_daily where user_id = $1 and day = $2`,
         [userId, day]
       );
+      const web = await readWeb(pool, userId);
       return {
         totalXp: Number(total.rows[0]?.total_xp ?? 0),
-        todayAwarded: today.rows[0]?.awarded ?? 0
+        todayAwarded: today.rows[0]?.awarded ?? 0,
+        ...web ? { web } : {}
       };
     }
   };
@@ -43015,6 +43042,19 @@ var levelFields = (total) => {
   const p2 = levelProgress(total);
   return { total: p2.xp, level: p2.level, fraction: p2.fraction, xpIntoLevel: p2.xpIntoLevel, xpForNext: p2.xpForNext };
 };
+var webFields = (web) => {
+  const maxed = web.nextXp === null;
+  const span = web.nextXp === null ? 0 : web.nextXp - web.floorXp;
+  const into = Math.max(0, web.xp - web.floorXp);
+  return {
+    total: web.xp,
+    level: web.level,
+    fraction: maxed || span <= 0 ? 1 : Math.min(1, into / span),
+    xpIntoLevel: into,
+    xpForNext: span,
+    ...maxed ? { maxed: true } : {}
+  };
+};
 async function grantRunXp(store, user, run, claimed, now) {
   const day = pragueDay(now);
   const firstRef = `first-play:${run.gameSlug}`;
@@ -43052,8 +43092,8 @@ async function grantRunXp(store, user, run, claimed, now) {
       };
     }
   );
-  const before = levelProgress(outcome.totalBefore).level;
-  const after = levelFields(outcome.totalAfter);
+  const before = outcome.web ? outcome.web.before.level : levelProgress(outcome.totalBefore).level;
+  const after = outcome.web ? webFields(outcome.web.after) : levelFields(outcome.totalAfter);
   const r = result;
   return {
     awarded: outcome.duplicate ? 0 : r?.awarded ?? 0,
@@ -43070,7 +43110,7 @@ function registerXpRoutes(app2, store, now) {
     if (!user) return reply.send({ guest: true });
     const summary = await store.xpSummary(user.id, pragueDay(now()));
     return reply.send({
-      ...levelFields(summary.totalXp),
+      ...summary.web ? webFields(summary.web) : levelFields(summary.totalXp),
       today: { awarded: summary.todayAwarded },
       dailyModeId: DAILY_MODE_ID
     });

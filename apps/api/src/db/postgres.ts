@@ -12,7 +12,7 @@ import { GAME_XP } from '@vevit-games/rules/xp';
 import {
   RUN_IDLE_MS,
   type LeaderboardRow, type Period, type RunRecord, type Store, type UserRecord,
-  type XpGrant, type XpOutcome, type XpScope, type XpState, type XpSummary,
+  type WebXp, type XpGrant, type XpOutcome, type XpScope, type XpState, type XpSummary,
 } from './store.js';
 
 const SCHEMA_PATTERN = /^[a-z_][a-z0-9_]*$/;
@@ -43,6 +43,25 @@ export function createPostgresStore(options: { connectionString: string; schema?
   const WEB_USER_PREFIX = 'vevit:';
   /** Zdroj v `public.xp_rules` na vevit.cz (viz migrace 0004). */
   const WEB_XP_SOURCE = 'games.xp';
+
+  /** XP a level účtu na vevit.cz; `null`, když hráč není z webu nebo tam už není. */
+  async function readWeb(db: { query: pg.Pool['query'] }, userId: string): Promise<WebXp | null> {
+    if (!userId.startsWith(WEB_USER_PREFIX)) return null;
+    const row = (await db.query(
+      `select u.xp, u.level,
+              (select required_xp from public.level_thresholds where level = u.level) as floor_xp,
+              (select required_xp from public.level_thresholds where level = u.level + 1) as next_xp
+         from public.users u where u.id = $1`,
+      [userId.slice(WEB_USER_PREFIX.length)],
+    )).rows[0];
+    if (!row) return null;
+    return {
+      xp: Number(row.xp ?? 0),
+      level: Number(row.level ?? 1),
+      floorXp: Number(row.floor_xp ?? 0),
+      nextXp: row.next_xp == null ? null : Number(row.next_xp),
+    };
+  }
 
   const pool = new pg.Pool({ connectionString: options.connectionString, max: options.max ?? 10 });
 
@@ -237,9 +256,12 @@ export function createPostgresStore(options: { connectionString: string; schema?
           [userId],
         )).rows[0]!;
         const totalBefore = Number(account.total_xp);
+        const webBefore = await readWeb(client, userId);
+        /** Web stav hráče z vevit.cz (před = po, když se nic nepřipsalo). */
+        const unchanged = (): Pick<XpOutcome, 'web'> => (webBefore ? { web: { before: webBefore, after: webBefore } } : {});
 
         const done = await client.query(`select 1 from ${S}.xp_events where run_id::text = $1`, [scope.runId]);
-        if ((done.rowCount ?? 0) > 0) return { duplicate: true, totalBefore, totalAfter: totalBefore };
+        if ((done.rowCount ?? 0) > 0) return { duplicate: true, totalBefore, totalAfter: totalBefore, ...unchanged() };
 
         const claimed = (await client.query(
           `select ref from ${S}.xp_claims where user_id = $1 and ref = any($2::text[])`,
@@ -251,7 +273,7 @@ export function createPostgresStore(options: { connectionString: string; schema?
           creditedUntil: account.credited_ms == null ? null : Number(account.credited_ms),
           claimed: new Set(claimed),
         });
-        if (!grant) return { duplicate: false, totalBefore, totalAfter: totalBefore };
+        if (!grant) return { duplicate: false, totalBefore, totalAfter: totalBefore, ...unchanged() };
 
         await client.query(
           `insert into ${S}.xp_events (user_id, run_id, game_slug, day, raw, amount, details)
@@ -294,7 +316,11 @@ export function createPostgresStore(options: { connectionString: string; schema?
             where user_id = $1`,
           [userId, totalAfter, grant.creditedUntil],
         );
-        return { duplicate: false, totalBefore, totalAfter };
+        const webAfter = webBefore ? await readWeb(client, userId) : null;
+        return {
+          duplicate: false, totalBefore, totalAfter,
+          ...(webBefore && webAfter ? { web: { before: webBefore, after: webAfter } } : {}),
+        };
       });
     },
 
@@ -305,9 +331,11 @@ export function createPostgresStore(options: { connectionString: string; schema?
            from ${S}.xp_daily where user_id = $1 and day = $2`,
         [userId, day],
       );
+      const web = await readWeb(pool, userId);
       return {
         totalXp: Number(total.rows[0]?.total_xp ?? 0),
         todayAwarded: today.rows[0]?.awarded ?? 0,
+        ...(web ? { web } : {}),
       };
     },
   };

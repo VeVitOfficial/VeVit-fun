@@ -393,7 +393,10 @@ a worker na Vercelu nejsou. `ops/` zůstává jako popis vlastního provozu.
 Databáze je sdílená s vevit.cz, kde už existuje `public.award_xp` (kniha `xp_ledger`,
 `users.xp`, tarifní bonus, vlastní levely). Hry volají tu funkci se zdrojem `games.xp`
 a `run_id` jako klíčem, ve stejné transakci jako zápis herního XP.
-Důsledek: web ukazuje celkové XP včetně her; hry si drží vlastní součet a křivku.
+Důsledek: web ukazuje celkové XP včetně her. Hráč z vevit.cz má jeden sdílený účet: profil
+a výsledek ve hrách ukazují XP a level z webu (`users.xp`, `level_thresholds`), herní křivka
+se pro něj nepoužije. Změna křivky webu na „level 0, +10 %“ zamítnuta pro tuhle chvíli:
+přepočítala by levely stávajícím uživatelům na produkci.
 Tarifní bonus pro `games.xp` je vypnutý (XP na webu = XP ve hře); lze přepnout v `xp_rules`.
 Zamítnuto: nezávislé součty bez propojení (hráč by měl dvě nesouvisející čísla) a
 dodatečné volání po commitu (při chybě by se součty rozešly a opakování by nešlo).

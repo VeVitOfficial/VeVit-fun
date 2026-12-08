@@ -200,6 +200,7 @@ export interface XpMe {
   fraction: number;
   xpIntoLevel: number;
   xpForNext: number;
+  maxed?: boolean;
   today: { awarded: number };
 }
 

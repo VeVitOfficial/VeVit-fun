@@ -78,10 +78,13 @@ a zvedne `public.users.xp` a `level`. Funkce je idempotentní podle
 (uživatel, zdroj, `run_id`), takže opakování nic nezdvojí. Selže-li web,
 nezapíše se ani herní XP (žádný rozjezd obou součtů).
 
-- **Dvě čísla.** Hry mají vlastní součet a křivku (`games.user_xp`, level 0, každý
-  level o 10 % dražší). Web sčítá XP ze všeho (účet, kurzy, služby, hry) a má svou
-  tabulku levelů (`public.level_thresholds`). Hra tedy ukazuje herní level, web
-  celkový.
+- **Jeden účet, jedno číslo.** Hráči z vevit.cz ukazují hry **XP a level z webu**
+  (`public.users.xp`, `public.level_thresholds`), stejně jako vevit.cz: profil,
+  obrazovka výsledku i oznámení o novém levelu. Herní křivka (level 0, každý level
+  o 10 % dražší) se pro ně nepoužije; na nejvyšším levelu webu (100) se ukáže
+  „Nejvyšší level“ (`maxed`). Herní součet `games.user_xp` se vede dál, ale slouží
+  jen k výpočtu odměn (překryv času, bonusy). Hráči bez účtu na webu (vývoj)
+  zůstávají na herní křivce.
 - **Bez tarifního bonusu.** Pravidlo `games.xp` má `bonus_applies = false`, aby
   web přičetl přesně to, co hráč viděl ve hře. Chceš-li bonus tarifu i za hry,
   přepni v `public.xp_rules` na `true`.

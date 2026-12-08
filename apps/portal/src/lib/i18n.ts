@@ -85,6 +85,7 @@ const STRINGS: Record<string, LocalizedText> = {
   'xp.level': { cs: 'Level {level}', en: 'Level {level}' },
   'xp.total': { cs: '{xp} XP celkem', en: '{xp} XP total' },
   'xp.toNext': { cs: '{have} / {need} XP do dalšího levelu', en: '{have} / {need} XP to next level' },
+  'xp.maxed': { cs: 'Nejvyšší level', en: 'Max level' },
   'xp.today': { cs: 'Dnes +{awarded} XP', en: 'Today +{awarded} XP' },
   'xp.guest': {
     cs: 'XP se připisují jen přihlášeným hráčům. Hrát můžeš i bez účtu, ale zkušenosti ti nepřibudou.',

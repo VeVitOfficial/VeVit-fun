@@ -11,7 +11,7 @@ import {
   DAILY_MODE_ID, computeRunXp, levelProgress,
   type RunXpResult,
 } from '@vevit-games/rules/xp';
-import type { RunRecord, Store, UserRecord } from '../db/store.js';
+import type { RunRecord, Store, UserRecord, WebXp } from '../db/store.js';
 import { userFromRequest } from '../auth/session.js';
 
 /** Den v Praze jako `YYYY-MM-DD` — podle něj se počítají denní stropy. */
@@ -30,6 +30,8 @@ export interface XpAward {
   fraction: number;
   xpIntoLevel: number;
   xpForNext: number;
+  /** Nejvyšší level: není kam postupovat. */
+  maxed?: boolean;
   bonuses: { firstPlay: number; dailyMode: number };
   /** Proč běh XP nedal (jen když `awarded` je 0 z důvodu pravidel). */
   reason?: string;
@@ -38,6 +40,21 @@ export interface XpAward {
 const levelFields = (total: number) => {
   const p = levelProgress(total);
   return { total: p.xp, level: p.level, fraction: p.fraction, xpIntoLevel: p.xpIntoLevel, xpForNext: p.xpForNext };
+};
+
+/** Level a postup podle účtu na vevit.cz (jeden sdílený účet). */
+const webFields = (web: WebXp) => {
+  const maxed = web.nextXp === null;
+  const span = web.nextXp === null ? 0 : web.nextXp - web.floorXp;
+  const into = Math.max(0, web.xp - web.floorXp);
+  return {
+    total: web.xp,
+    level: web.level,
+    fraction: maxed || span <= 0 ? 1 : Math.min(1, into / span),
+    xpIntoLevel: into,
+    xpForNext: span,
+    ...(maxed ? { maxed: true } : {}),
+  };
 };
 
 /**
@@ -89,8 +106,9 @@ export async function grantRunXp(
     },
   );
 
-  const before = levelProgress(outcome.totalBefore).level;
-  const after = levelFields(outcome.totalAfter);
+  // Hráč z vevit.cz: level z webového účtu, ostatní podle herní křivky.
+  const before = outcome.web ? outcome.web.before.level : levelProgress(outcome.totalBefore).level;
+  const after = outcome.web ? webFields(outcome.web.after) : levelFields(outcome.totalAfter);
   const r = result as RunXpResult | null;
   return {
     awarded: outcome.duplicate ? 0 : r?.awarded ?? 0,
@@ -112,7 +130,7 @@ export function registerXpRoutes(app: FastifyInstance, store: Store, now: () => 
 
     const summary = await store.xpSummary(user.id, pragueDay(now()));
     return reply.send({
-      ...levelFields(summary.totalXp),
+      ...(summary.web ? webFields(summary.web) : levelFields(summary.totalXp)),
       today: { awarded: summary.todayAwarded },
       dailyModeId: DAILY_MODE_ID,
     });

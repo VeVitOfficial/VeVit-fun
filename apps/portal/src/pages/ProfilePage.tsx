@@ -69,7 +69,9 @@ function XpCard({ i18n }: { i18n: I18n }): JSX.Element {
         <div style={{ width: `${Math.round(xp.fraction * 100)}%` }} />
       </div>
       <p className="xp-karta__dnes tabular">
-        {i18n.t('xp.toNext', { have: number(xp.xpIntoLevel), need: number(xp.xpForNext) })}
+        {xp.maxed
+          ? i18n.t('xp.maxed')
+          : i18n.t('xp.toNext', { have: number(xp.xpIntoLevel), need: number(xp.xpForNext) })}
         {' · '}
         {i18n.t('xp.today', { awarded: number(xp.today.awarded) })}
       </p>
