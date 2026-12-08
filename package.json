@@ -18,10 +18,12 @@
     "format": "prettier --write .",
     "fonts": "node scripts/fetch-fonts.mjs",
     "smoke": "node scripts/smoke-ui.mjs",
-    "check": "node scripts/check-ip.mjs && node scripts/check-determinism.mjs"
+    "check": "node scripts/check-ip.mjs && node scripts/check-determinism.mjs && node scripts/build-api-function.mjs --check",
+    "build:api": "node scripts/build-api-function.mjs"
   },
   "devDependencies": {
     "@types/node": "^22.10.2",
+    "esbuild": "^0.28.2",
     "happy-dom": "^20.14.5",
     "playwright": "^1.63.0",
     "typescript": "^5.7.2",

@@ -1,7 +1,7 @@
 /**
  * API portálu VeVit Games.
  *
- * Běží na VPS za Caddy. Nic z toho, co sem přijde od klienta, se nebere
+ * Běží jako funkce na Vercelu (`vercel.ts`) nebo na VPS za Caddy. Nic z toho, co sem přijde od klienta, se nebere
  * jako pravda: skóre se ověřuje přehráním, odpovědi slovních her server
  * nikdy neposílá a přezdívky procházejí filtrem.
  */
@@ -40,7 +40,7 @@ function createRateLimiter(limit: number, windowMs: number) {
 /** Postgres, když je nastavená `DATABASE_URL`, jinak paměť (vývoj, testy). */
 function defaultStore(): Store {
   if (!config.databaseUrl) return createMemoryStore();
-  return createPostgresStore({ connectionString: config.databaseUrl, schema: config.schema });
+  return createPostgresStore({ connectionString: config.databaseUrl, schema: config.schema, max: config.databasePoolMax });
 }
 
 export interface ServerOptions {
@@ -87,11 +87,14 @@ export function buildServer(store: Store = defaultStore(), options: ServerOption
     }
   });
 
-  app.get('/healthz', async () => ({
+  const health = async () => ({
     status: 'ok',
     db: config.databaseUrl ? 'ok' : 'pamet',
     redis: config.redisUrl ? 'ok' : 'vypnuto',
-  }));
+  });
+  app.get('/healthz', health);
+  // Na Vercelu se k funkci dostane jen `/api/*`.
+  app.get('/api/health', health);
 
   app.get('/api/games', async () => ({
     games: ['kostkopad', 'petipismenka', 'zdvojka', 'had', 'hledac-min'],
@@ -151,8 +154,9 @@ export function buildServer(store: Store = defaultStore(), options: ServerOption
   return app;
 }
 
-// Spuštění jen při přímém běhu, ne při importu v testech.
-if (process.argv[1]?.endsWith('server.ts') || process.argv[1]?.endsWith('server.js')) {
+// Spuštění jen při přímém běhu, ne při importu v testech ani na Vercelu
+// (tam se aplikace předává funkci `api/index.js`, viz `vercel.ts`).
+if (!process.env.VERCEL && (process.argv[1]?.endsWith('server.ts') || process.argv[1]?.endsWith('server.js'))) {
   const app = buildServer();
   app.listen({ port: config.port, host: '0.0.0.0' }).catch((error) => {
     app.log.error(error);

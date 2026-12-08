@@ -372,3 +372,18 @@ Produkční přihlášení: ticket z vevit.cz (`/account/api/games-sso`) vyměn�
 na `GET /api/auth/sso`, viz `docs/XP.md`. Vývojové přihlášení
 (`POST /api/auth/dev`) je v produkci vypnuté.
 Nečinnost: 20 minut bez aktivity hráče = prohra bez skóre a bez XP.
+
+
+## D-022 — API na Vercelu jako funkce
+
+**Stav:** přijato
+
+Produkční hosting je Vercel + Supabase (sdílená databáze s vevit.cz, schéma
+`games`), ne VPS z `ops/`. API proto běží jako jediná Vercel funkce
+`api/index.js`, kterou generuje `scripts/build-api-function.mjs` (esbuild,
+vše zabalené včetně fastify, pg a pravidel). Soubor je v repu, protože Vercel
+sestavuje funkce nezávisle na build příkazu portálu; `pnpm check` hlídá, že je
+aktuální. Důsledky: omezovače a ledger tiketů jsou v paměti instance
+(přihlášení je chráněné podepsaným ticketem a cookie, takže tím neslábne),
+spojení do databáze jdou přes Supabase pooler s malým poolem. Realtime
+a worker na Vercelu nejsou. `ops/` zůstává jako popis vlastního provozu.

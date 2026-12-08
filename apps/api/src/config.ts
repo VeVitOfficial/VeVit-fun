@@ -12,7 +12,11 @@ export const config = {
   port: Number(process.env.PORT ?? 3001),
   isProduction,
 
-  databaseUrl: process.env.DATABASE_URL ?? '',
+  // V produkci musí databáze být: paměťové úložiště by tiše zahazovalo
+  // hráče i XP při každém restartu funkce.
+  databaseUrl: isProduction ? required('DATABASE_URL') : (process.env.DATABASE_URL ?? ''),
+  /** Velikost poolu. Na Vercelu má každá instance funkce vlastní, proto malá. */
+  databasePoolMax: Number(process.env.DATABASE_POOL_MAX ?? (process.env.VERCEL ? 2 : 10)),
   schema: process.env.DATABASE_SCHEMA ?? 'games',
   redisUrl: process.env.REDIS_URL ?? '',
 

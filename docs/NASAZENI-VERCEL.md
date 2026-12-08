@@ -1,7 +1,8 @@
 # Nasazení na Vercel
 
-Na Vercel jde **portál** — statický web s hrami. API, realtime a worker tam
-neběží; co to znamená pro hráče, je níž v „Co na Vercelu chybí".
+Na Vercel jde **portál** (statický web s hrami) i **API** (funkce `api/index.js`,
+viz níž). Realtime a worker tam neběží; co to znamená pro hráče, je v „Co na
+Vercelu chybí".
 
 ## Nastavení projektu
 
@@ -22,8 +23,53 @@ Zbytek si řekne `vercel.json` v kořeni:
 | Output Directory | `apps/portal/dist` | z `vercel.json` |
 
 Verzi pnpm si Vercel vezme z `packageManager` v kořenovém `package.json`,
-verzi Node z `engines.node` (>= 22). Žádné proměnné prostředí nejsou potřeba —
-portál si adresu API drží natvrdo jako `/api`.
+verzi Node z `engines.node` (>= 22). Portál si adresu API drží natvrdo jako
+`/api`; proměnné prostředí potřebuje jen API (viz „API jako funkce").
+
+## API jako funkce
+
+API (Fastify) běží na Vercelu jako jediná funkce `api/index.js`. `vercel.json`
+mu přepisuje všechno pod `/api/*`, takže je na stejné adrese jako portál
+a cookie `__Host-vvfsession` funguje bez dalšího nastavení.
+
+**Soubor `api/index.js` je generovaný** a patří do repa. Vercel zpracovává
+funkce odděleně od build příkazu portálu, takže ho nemá z čeho vyrobit. Po
+změně čehokoli v `apps/api/src` (nebo v `packages/rules`, `packages/engine`)
+spusť:
+
+```
+pnpm build:api      # přegeneruje api/index.js (esbuild, vše zabalené dovnitř)
+```
+
+`pnpm check` selže, když je soubor zastaralý.
+
+Proměnné prostředí v projektu na Vercelu (Production):
+
+| Proměnná | Hodnota |
+| --- | --- |
+| `DATABASE_URL` | Supabase → Connect → **Transaction pooler** (port 6543), na konec přidej `?sslmode=no-verify`. Povinná, bez ní funkce nenastartuje. |
+| `DATABASE_SCHEMA` | `games` (výchozí, lze vynechat) |
+| `SESSION_SECRET` | `openssl rand -hex 64` (povinná) |
+| `RT_TICKET_SECRET` | `openssl rand -hex 32` (povinná) |
+| `GAMES_SSO_SECRET` | stejný jako ve vevit.cz, aspoň 32 znaků |
+| `PORTAL_URL` | `https://www.vevit.fun/` |
+| `GAMES_SSO_ISSUER_URL` | jen když se liší od `https://www.vevit.cz/account/api/games-sso` |
+
+Po změně proměnných je potřeba nové nasazení.
+
+Na co si dát pozor:
+
+- **Jedna adresa pro přihlášení.** Cookie se stavem přihlášení je vázaná na
+  adresu, kde se přihlášení začalo. `GAMES_URL` ve vevit.cz musí být ta
+  samá, ze které hráč přihlášení začíná (`https://www.vevit.fun`). Z jiné
+  domény (třeba `games.vevit.cz`) přihlášení skončí chybou 401.
+- **Omezovače a ticket ledger jsou v paměti jedné instance.** Vercel jich
+  může spustit víc, takže limity na IP platí na instanci, ne celkem. Přihlášení
+  tím nijak neslábne (hlídá ho podepsaný ticket a cookie), jen omezovač je
+  hrubší.
+- **Databáze přes pooler.** Funkce drží nejvýš 2 spojení na instanci
+  (`DATABASE_POOL_MAX`).
+- **Realtime (multiplayer) a worker** na Vercelu nejsou.
 
 ## Co dělá `vercel.json`
 
@@ -43,19 +89,13 @@ nasazení dál řídil starou verzi portálu.
 
 ## Co na Vercelu chybí
 
-Bez API běží portál v lokálním režimu. Hry fungují všechny, ale:
-
-- **Skóre zůstává v prohlížeči.** Rekordy se ukládají lokálně, online
-  žebříčky jsou prázdné.
-- **Seed si losuje klient.** Běhy se neověřují přehráním replaye, takže
-  hodnocené režimy nemají smysl brát jako soutěžní.
-- **Denní výzva funguje**, protože její seed se odvozuje z data, ne ze serveru.
 - **Multiplayer nefunguje** — potřebuje `apps/realtime`.
-- **Slovní hry prozradí odpovědi**, protože kontrolu jinak dělá server.
+- **Worker** (denní výzvy a úklid) tu neběží. Denní výzva funguje, protože
+  její seed se odvozuje z data, ne ze serveru.
+- Bez nastavené `DATABASE_URL` funkce nenastartuje (nechtěně by jinak
+  ukládala hráče jen do paměti).
 
-Až bude API kde hostovat, stačí do `vercel.json` přidat přepis `/api/(.*)` na
-jeho adresu a vynechávka v přepisu na `index.html` se postará o zbytek.
-Kompletní provoz se vším všudy popisuje [ops/RUNBOOK.md](../ops/RUNBOOK.md).
+Kompletní provoz na vlastním serveru popisuje [ops/RUNBOOK.md](../ops/RUNBOOK.md).
 
 ## Když build spadne
 

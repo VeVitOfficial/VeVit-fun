@@ -305,5 +305,10 @@ Přepsáno: křivka levelů (level 0, první level 100 XP, každý další o 10 
 bez stropu levelů) a zrušené denní stropy XP (D-021). Tabulka `xp_daily` zůstává
 jen jako statistika; sloupec `capped` se už nepoužívá (migrace netřeba).
 
+API na Vercelu: serverová část běží jako funkce `api/index.js` (zabalená esbuildem,
+`pnpm build:api`), přepis `/api/*` ve `vercel.json`. Ověřeno lokálně nad
+Postgresem včetně přihlášení přes ticket. Postup a proměnné v
+`docs/NASAZENI-VERCEL.md`.
+
 Zbývá: nasadit migraci 0003 a nastavit `GAMES_SSO_SECRET` na obou stranách
 (vevit.cz i API her), ochrana proti víc účtům jednoho člověka (odloženo).
