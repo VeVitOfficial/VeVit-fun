@@ -83,6 +83,21 @@
   font-size: var(--fs-xs);
 }
 
+.hlavicka__prihlasit {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--s-xs) var(--s-md);
+  border-radius: var(--r-button);
+  background: var(--zelena);
+  color: var(--noc);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.hlavicka__prihlasit:hover {
+  filter: brightness(1.1);
+}
+
 .hlavicka__kategorie {
   position: relative;
 }

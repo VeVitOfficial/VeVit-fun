@@ -104,6 +104,7 @@ const STRINGS: Record<string, LocalizedText> = {
     en: 'It shows up once you earn it.',
   },
   'nav.profile': { cs: 'Profil', en: 'Profile' },
+  'nav.login': { cs: 'Přihlásit se', en: 'Sign in' },
 
   'settings.controls': { cs: 'Ovládání', en: 'Controls' },
   'settings.language': { cs: 'Jazyk', en: 'Language' },

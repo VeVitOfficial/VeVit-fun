@@ -99,6 +99,8 @@ export function useRoute(): Route {
       if (!anchor) return;
       const href = anchor.getAttribute('href');
       if (!href || !href.startsWith('/') || anchor.target === '_blank') return;
+      // Odkazy na API (přihlášení přes vevit.cz) jsou obyčejné načtení stránky, ne cesta portálu.
+      if (href.startsWith('/api/')) return;
       event.preventDefault();
       navigate(href);
     };
