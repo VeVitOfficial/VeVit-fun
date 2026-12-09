@@ -183,7 +183,9 @@ export function registerQuizRoutes(
     session: QuizSession, user: UserRecord, at: number,
   ): Promise<{ rank?: number; xp?: XpAward }> {
     const out: { rank?: number; xp?: XpAward } = {};
-    if (session.ranked) {
+    // Hodnocený pokus dohraný až po půlnoci by se zapsal do žebříčku dalšího
+    // dne se včerejším zadáním; počítá se jen v den, pro který byl.
+    if (session.ranked && session.day === pragueDay(at)) {
       await store.recordLeaderboardEntry(session.gameSlug, session.mode, user.id, user.nickname, session.score, 'high');
       const board = await store.leaderboard(session.gameSlug, session.mode, 'dnes', 100);
       out.rank = board.find((row) => row.userId === user.id)?.rank;

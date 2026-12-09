@@ -17,8 +17,12 @@ export const ROUNDS = 5;
 export const IMAGE_SIZE = 480;
 /** Jak dlouho po prvním stažení jde obrázek stáhnout znovu (výpadek sítě). */
 const REFETCH_MS = 5_000;
-/** Do kdy musí přijít tip; pozdější tip kolo nezíská. */
-export const ANSWER_DEADLINE_MS = 60_000;
+/**
+ * Do kdy musí přijít tip; pozdější tip kolo nezíská. 5 s obrázek + čas na
+ * napsání čísla. Krátký limit brání ručnímu počítání ze screenshotu;
+ * skript, který spočítá pixely, nezastaví nic (obrázek klient vidět musí).
+ */
+export const ANSWER_DEADLINE_MS = 20_000;
 
 /** Rozsahy počtu po kolech: od snadného ke spoustě. */
 const RANGES: readonly (readonly [number, number])[] = [[10, 40], [30, 90], [60, 180], [120, 320], [200, 500]];

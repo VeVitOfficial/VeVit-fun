@@ -45019,7 +45019,7 @@ function encodePng(r) {
 var ROUNDS = 5;
 var IMAGE_SIZE = 480;
 var REFETCH_MS = 5e3;
-var ANSWER_DEADLINE_MS = 6e4;
+var ANSWER_DEADLINE_MS = 2e4;
 var RANGES = [[10, 40], [30, 90], [60, 180], [120, 320], [200, 500]];
 var SHAPES = ["kolecko", "ctverec", "trojuhelnik", "hvezda"];
 var NOUN = {
@@ -45998,7 +45998,7 @@ function registerQuizRoutes(app2, store, now = Date.now, games = QUIZ_GAMES) {
   });
   async function finish(session, user, at) {
     const out = {};
-    if (session.ranked) {
+    if (session.ranked && session.day === pragueDay(at)) {
       await store.recordLeaderboardEntry(session.gameSlug, session.mode, user.id, user.nickname, session.score, "high");
       const board = await store.leaderboard(session.gameSlug, session.mode, "dnes", 100);
       out.rank = board.find((row) => row.userId === user.id)?.rank;

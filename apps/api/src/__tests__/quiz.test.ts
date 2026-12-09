@@ -7,6 +7,7 @@ import { describe, it, expect } from 'vitest';
 import { buildServer } from '../server.js';
 import { createMemoryStore } from '../db/store.js';
 import { buildChain } from '../quiz/games/vic-min.js';
+import { ANSWER_DEADLINE_MS } from '../quiz/games/pocet.js';
 import { OBCE } from '../quiz/data/vic-min.js';
 import { createRng } from '@vevit-games/engine/core';
 import { foldText } from '@vevit-games/rules/kviz';
@@ -132,6 +133,31 @@ describe('Víc nebo míň na serveru', () => {
     expect(today[0]!.score).toBe(last.score);
   });
 
+  it('hodnocený pokus dohraný po půlnoci se do žebříčku nového dne nezapíše', async () => {
+    const store = createMemoryStore();
+    // 23:50 v Praze (UTC+1).
+    const clock = { now: Date.UTC(2026, 11, 9, 22, 50) };
+    const app = buildServer(store, { now: () => clock.now });
+    const login = await app.inject({ method: 'POST', url: '/api/auth/dev', payload: { nickname: 'pulnoc' } });
+    const cookie = String(login.headers['set-cookie']).split(';')[0]!;
+    const start = (await app.inject({
+      method: 'POST', url: '/api/kviz/vic-min/start', payload: { mode: 'denni' }, headers: { cookie },
+    })).json() as Json;
+    expect(start.ranked).toBe(true);
+    clock.now += 20 * 60_000;
+
+    let r: Json = {};
+    for (let i = 0; i < 40 && !r.done; i++) {
+      r = (await app.inject({
+        method: 'POST', url: '/api/kviz/vic-min/answer', payload: { sessionId: start.sessionId, guess: 'a' }, headers: { cookie },
+      })).json() as Json;
+    }
+    expect(r.done).toBe(true);
+    expect(r.rank).toBeUndefined();
+    const board = (await app.inject({ method: 'GET', url: '/api/leaderboards/vic-min?mode=denni&period=dnes' })).json() as Json;
+    expect(JSON.stringify(board)).not.toContain('pulnoc');
+  });
+
   it('skóre přes runs/start a runs/submit poslat nejde', async () => {
     const h = await setup();
     const eva = await h.login('Eva');
@@ -196,7 +222,7 @@ describe('Kolik jich je', () => {
     const app = buildServer(store, { now: () => clock.now });
     const start = (await app.inject({ method: 'POST', url: '/api/kviz/pocet/start', payload: { mode: 'volny' } })).json() as Json;
     await app.inject({ method: 'GET', url: `/api/kviz/pocet/media/${start.sessionId}` });
-    clock.now += 61_000;
+    clock.now += ANSWER_DEADLINE_MS + 1_000;
     const r = (await app.inject({ method: 'POST', url: '/api/kviz/pocet/answer', payload: { sessionId: start.sessionId, guess: 25 } })).json() as Json;
     expect(r.reveal.late).toBe(true);
     expect(r.reveal.points).toBe(0);

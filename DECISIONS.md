@@ -431,3 +431,8 @@ jen server; `runs/start` i `runs/submit` tyto hry odmítnou.
   (slug = název hry, jako u ostatních).
 - Obsah Spojek (60 sad) a Emojiflixu (60 hádanek + návnady) je koncept od AI;
   před spuštěním ho musí projít člověk (fakta i jednoznačnost skupin).
+- Známé limity: denní zadání vidí i host a druhý pokus, takže si ho jde
+  „nanečisto“ zahrát a pak hrát hodnoceně (stejně jako u každé sdílené denní
+  hádanky; jinak by nešlo „stejné pro všechny“). Hodnocený pokus dohraný po
+  půlnoci se do žebříčku nezapíše. Kolik jich je: tip do 20 s od stažení
+  obrázku; skript počítající pixely tím nezastavíme.
