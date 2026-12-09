@@ -169,6 +169,17 @@ describe('Víc nebo míň na serveru', () => {
 });
 
 describe('řada karet', () => {
+  it('karty se mezi hrami střídají, žádné město nechodí pořád dokola', () => {
+    const N = 600;
+    const count = new Map<number, number>();
+    for (let s = 0; s < N; s++) {
+      for (const i of buildChain(OBCE, 31, createRng(`hra-${s}`)).slice(0, 10)) count.set(i, (count.get(i) ?? 0) + 1);
+    }
+    // Rovnoměrně by to bylo ~3,6 %; dřív Ostrava a spol. chodily ve 13–14 % her.
+    expect(Math.max(...count.values()) / N).toBeLessThan(0.1);
+    expect(count.size).toBe(OBCE.length);
+  });
+
   it('nemá skoro stejné sousedy ani opakování', () => {
     const chain = buildChain(OBCE, 31, createRng('test'));
     expect(chain).toHaveLength(31);

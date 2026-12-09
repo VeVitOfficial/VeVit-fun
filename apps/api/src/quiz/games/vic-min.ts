@@ -41,28 +41,46 @@ function ratio(a: number, b: number): number {
 }
 
 /**
+ * Šance na „víc" drží mezi 35 a 65 %. Čistých 50 % táhlo hru k velkým
+ * městům (nad 40tisícovým městem je v rozsahu 8× jen pár větších, takže
+ * vycházela pořád stejná); úplně podle počtu kandidátů by zase šlo tipovat
+ * „velké město → další bude menší".
+ */
+const UP_MIN = 0.35;
+const UP_MAX = 0.65;
+
+/**
  * Řada karet, kde sousedé nejsou skoro stejní ani řádově odlišní a směr
- * (víc/míň) je náhodný, takže se nedá tipovat podle vzoru.
+ * (víc/míň) není předvídatelný. Další karta je náhodná ze všech, které se
+ * hodí, takže se karty mezi hrami rovnoměrně střídají.
  */
 export function buildChain(items: readonly PopulationItem[], length: number, rng: Rng): number[] {
-  const order = rng.shuffle(items.map((_, i) => i));
   const used = new Set<number>();
-  const chain = [order[0]!];
-  used.add(order[0]!);
+  const first = rng.int(0, items.length);
+  const chain = [first];
+  used.add(first);
 
   while (chain.length < length && used.size < items.length) {
     const current = items[chain[chain.length - 1]!]!.value;
-    const wantBigger = rng.next() < 0.5;
-    const fits = (i: number, strict: boolean) => {
-      if (used.has(i)) return false;
-      const r = ratio(items[i]!.value, current);
-      if (r < MIN_RATIO) return false;
-      if (!strict) return true;
-      return r <= MAX_RATIO && (items[i]!.value > current) === wantBigger;
-    };
-    const next = order.find((i) => fits(i, true))
-      ?? order.find((i) => fits(i, false) && ratio(items[i]!.value, current) <= MAX_RATIO)
-      ?? order.find((i) => fits(i, false));
+    const bigger: number[] = [];
+    const smaller: number[] = [];
+    items.forEach((item, i) => {
+      if (used.has(i)) return;
+      const r = ratio(item.value, current);
+      if (r < MIN_RATIO || r > MAX_RATIO) return;
+      (item.value > current ? bigger : smaller).push(i);
+    });
+
+    let next: number | undefined;
+    if (bigger.length + smaller.length > 0) {
+      const share = bigger.length / (bigger.length + smaller.length);
+      const pUp = bigger.length === 0 ? 0 : smaller.length === 0 ? 1 : Math.min(UP_MAX, Math.max(UP_MIN, share));
+      next = rng.pick(rng.next() < pUp ? bigger : smaller);
+    } else {
+      // Krajní případ: nic v rozsahu 8×, vezmi aspoň něco ne úplně stejného.
+      const rest = items.map((_, i) => i).filter((i) => !used.has(i) && ratio(items[i]!.value, current) >= MIN_RATIO);
+      next = rest.length > 0 ? rng.pick(rest) : undefined;
+    }
     if (next === undefined) break;
     chain.push(next);
     used.add(next);

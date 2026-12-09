@@ -44833,22 +44833,32 @@ var pool = (category) => category === "obce" ? OBCE : STATY;
 function ratio(a, b) {
   return a >= b ? a / b : b / a;
 }
+var UP_MIN = 0.35;
+var UP_MAX = 0.65;
 function buildChain(items, length, rng) {
-  const order = rng.shuffle(items.map((_, i) => i));
   const used = /* @__PURE__ */ new Set();
-  const chain = [order[0]];
-  used.add(order[0]);
+  const first = rng.int(0, items.length);
+  const chain = [first];
+  used.add(first);
   while (chain.length < length && used.size < items.length) {
     const current = items[chain[chain.length - 1]].value;
-    const wantBigger = rng.next() < 0.5;
-    const fits = (i, strict) => {
-      if (used.has(i)) return false;
-      const r = ratio(items[i].value, current);
-      if (r < MIN_RATIO) return false;
-      if (!strict) return true;
-      return r <= MAX_RATIO && items[i].value > current === wantBigger;
-    };
-    const next = order.find((i) => fits(i, true)) ?? order.find((i) => fits(i, false) && ratio(items[i].value, current) <= MAX_RATIO) ?? order.find((i) => fits(i, false));
+    const bigger = [];
+    const smaller = [];
+    items.forEach((item, i) => {
+      if (used.has(i)) return;
+      const r = ratio(item.value, current);
+      if (r < MIN_RATIO || r > MAX_RATIO) return;
+      (item.value > current ? bigger : smaller).push(i);
+    });
+    let next;
+    if (bigger.length + smaller.length > 0) {
+      const share = bigger.length / (bigger.length + smaller.length);
+      const pUp = bigger.length === 0 ? 0 : smaller.length === 0 ? 1 : Math.min(UP_MAX, Math.max(UP_MIN, share));
+      next = rng.pick(rng.next() < pUp ? bigger : smaller);
+    } else {
+      const rest = items.map((_, i) => i).filter((i) => !used.has(i) && ratio(items[i].value, current) >= MIN_RATIO);
+      next = rest.length > 0 ? rng.pick(rest) : void 0;
+    }
     if (next === void 0) break;
     chain.push(next);
     used.add(next);
