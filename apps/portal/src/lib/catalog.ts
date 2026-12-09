@@ -71,6 +71,10 @@ import { manifest as cara } from '@titles/cara/src/manifest.js';
 import { manifest as obranaVeze } from '@titles/obrana-veze/src/manifest.js';
 import { manifest as jezciDelostrelci } from '@titles/jezci-delostrelci/src/manifest.js';
 import { manifest as rytmoskok } from '@titles/rytmoskok/src/manifest.js';
+import { manifest as vicMin } from '@titles/vic-min/src/manifest.js';
+import { manifest as pocet } from '@titles/pocet/src/manifest.js';
+import { manifest as spojky } from '@titles/spojky/src/manifest.js';
+import { manifest as emojiflix } from '@titles/emojiflix/src/manifest.js';
 
 export interface CatalogEntry {
   manifest: GameManifest;
@@ -142,6 +146,10 @@ export const catalog: CatalogEntry[] = [
   { manifest: obranaVeze, load: () => import('@titles/obrana-veze/src/index.js') as Promise<GameModule> },
   { manifest: jezciDelostrelci, load: () => import('@titles/jezci-delostrelci/src/index.js') as Promise<GameModule> },
   { manifest: rytmoskok, load: () => import('@titles/rytmoskok/src/index.js') as Promise<GameModule> },
+  { manifest: vicMin, load: () => import('@titles/vic-min/src/index.js') as Promise<GameModule> },
+  { manifest: pocet, load: () => import('@titles/pocet/src/index.js') as Promise<GameModule> },
+  { manifest: spojky, load: () => import('@titles/spojky/src/index.js') as Promise<GameModule> },
+  { manifest: emojiflix, load: () => import('@titles/emojiflix/src/index.js') as Promise<GameModule> },
 ];
 
 export const bySlug = (slug: string): CatalogEntry | undefined =>

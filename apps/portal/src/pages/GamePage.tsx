@@ -11,6 +11,7 @@ import {
   PauseOverlay, ResultScreen, Leaderboard, ControlsHint, TouchOverlay,
   categoryColors, colors, type LeaderboardEntry,
 } from '@vevit-games/ui';
+import { KVIZ_GAMES } from '@vevit-games/rules/kviz';
 import { bySlug, catalog } from '../lib/catalog.js';
 import { createScoreApi, fetchLeaderboard, EMPTY_LEADERBOARD, type LeaderboardData } from '../lib/api.js';
 import {
@@ -59,7 +60,7 @@ export function GamePage({ slug, i18n, settings, onSettingsChange }: GamePagePro
   });
   const [score, setScore] = useState(0);
   const [submission, setSubmission] = useState<SubmitResponse | null>(null);
-  const [result, setResult] = useState<{ score: number; won: boolean; stats?: Record<string, number> } | null>(null);
+  const [result, setResult] = useState<{ score: number; won: boolean; stats?: Record<string, number>; shareText?: string } | null>(null);
   const [leaderboard, setLeaderboard] = useState<LeaderboardData>(EMPTY_LEADERBOARD);
   const [myEntry] = useState<LeaderboardEntry | null>(null);
   const [usedActions, setUsedActions] = useState<ReadonlySet<Action>>(new Set());
@@ -177,7 +178,8 @@ export function GamePage({ slug, i18n, settings, onSettingsChange }: GamePagePro
     });
 
     // Denní výzva má seed odvozený z data, ostatní režimy od serveru.
-    const handle = mode === 'denni'
+    // Odhadovací hry si relaci zakládají samy přes /api/kviz (D-024).
+    const handle = mode === 'denni' || KVIZ_GAMES.has(entry.manifest.slug)
       ? { runId: null, seed: dailySeed(entry.manifest.slug, pragueToday()) }
       : await scores.start(mode);
     if (!run.current) return;
@@ -235,12 +237,14 @@ export function GamePage({ slug, i18n, settings, onSettingsChange }: GamePagePro
           setScore(event.value);
           break;
         case 'gameover':
-          setResult({ score: event.score, won: false, stats: event.stats });
+          setResult({ score: event.score, won: false, stats: event.stats, shareText: event.shareText });
+          if (event.submission) setSubmission(event.submission);
           setPhase('finished');
           recordOutcome(event.score);
           break;
         case 'win':
-          setResult({ score: event.score, won: true, stats: event.stats });
+          setResult({ score: event.score, won: true, stats: event.stats, shareText: event.shareText });
+          if (event.submission) setSubmission(event.submission);
           setPhase('finished');
           recordOutcome(event.score);
           break;
@@ -625,6 +629,7 @@ export function GamePage({ slug, i18n, settings, onSettingsChange }: GamePagePro
         personalBest={null}
         isNewBest={false}
         submission={submission}
+        shareText={result?.shareText}
         stats={Object.entries(result?.stats ?? {}).map(([label, value]) => ({
           label,
           value: String(value),

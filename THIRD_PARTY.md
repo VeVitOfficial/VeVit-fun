@@ -46,6 +46,8 @@ jako `OFL-*.txt` a servírují se ze stejné domény.
 | fastText `cc.cs.300` | CC BY-SA 3.0 | **plánováno F1/F2** | Přihořívá — vektory; atribuce povinná na stránce hry |
 | Lichess puzzle DB | CC0 | plánováno F3 | denní šachová úloha |
 | Texty pro Psaní na rychlost | public domain (autor † 70+ let) | plánováno F3 | Čapek, Němcová |
+| Počet obyvatel obcí ČR k 1. 1. 2025 (ČSÚ) přes Wikidata | CC0 | v `apps/api/src/quiz/data/vic-min.ts` | Víc nebo míň (obce nad 5 000 obyvatel) |
+| Populace států 2024, Světová banka `SP.POP.TOTL`; české názvy z Wikidat | CC BY 4.0 (WB), CC0 (Wikidata) | v `apps/api/src/quiz/data/vic-min.ts` | Víc nebo míň (státy); zdroj se ukazuje ve hře |
 
 ### Atribuce vyžadované ve zveřejněném UI
 

@@ -90,6 +90,12 @@ export const GAME_XP: Record<string, GameXpProfile> = {
   'stastna-opice': p(1.0, 30, 1),
   'ohen-a-voda': p(1.1, 30, 1),
 
+  // --- Odhadovací hry (D-024): krátké kvízy, body počítá server ---
+  'vic-min': p(0.9, 20, 1, 15),
+  pocet: p(0.9, 20, 1, 15),
+  spojky: p(1.0, 30, 1, 20),
+  emojiflix: p(0.9, 20, 1, 15),
+
   // --- Karty a deskovky: čeká se na tahy, takže o něco míň ---
   prsi: p(0.8, 60, 1),
   'oko-bere': p(0.7, 45, 1),

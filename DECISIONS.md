@@ -400,3 +400,34 @@ přepočítala by levely stávajícím uživatelům na produkci.
 Tarifní bonus pro `games.xp` je vypnutý (XP na webu = XP ve hře); lze přepnout v `xp_rules`.
 Zamítnuto: nezávislé součty bez propojení (hráč by měl dvě nesouvisející čísla) a
 dodatečné volání po commitu (při chybě by se součty rozešly a opakování by nešlo).
+
+## D-024 — Odhadovací hry vyhodnocuje server kolo po kole (2026-12-09)
+
+**Stav:** přijato
+
+Hry z plánu „10 originálních odhadovacích her“ (Víc nebo míň, Kolik jich je,
+Spojky, Emojiflix, dál Hádej rok…) mají odpověď, kterou klient nesmí znát dřív
+než po tipu. Replay tu nepomůže a sanity limity by šly obejít vymyšleným skóre.
+Proto: obsah je jen v `apps/api/src/quiz/data`, server drží rozehranou hru
+v `games.quiz_sessions` (migrace 0005), klient dostane zadání kola bez odpovědi
+a po tipu vyhodnocení (`/api/kviz/<hra>/start|answer|session`). Body počítá
+jen server; `runs/start` i `runs/submit` tyto hry odmítnou.
+
+- Denní výzva: pořadí položek ze seedu HMAC(tajemství serveru, hra + den),
+  takže je stejné pro všechny, ale nedá se spočítat dopředu.
+- Žebříček: jen první denní pokus přihlášeného hráče (unikátní index
+  `(user_id, game_slug, day) where ranked`). Další pokusy se hrají, ale nepočítají.
+- XP: za čas hraní jako u ostatních her; běh založí a uzavře server.
+- Odchylka od plánu her: ve Víc nebo míň po odhalení přejde doleva **pravá**
+  karta, ne vítězná. Vítěz jen roste, takže po největší obci by byla každá
+  další dvojice zadarmo.
+- Odchylka od plánu her: hry běží ve VeVit-fun (vevit.fun), ne v `apps/games`
+  monorepa vevit.cz — tady už je engine, účty přes vevit.cz, XP a žebříčky.
+- Spojky a Emojiflix berou denní sadu z pevně zamíchaného pořadí (kolečko přes
+  všech 60 položek), ne z HMAC seedu dne — jinak by se sady opakovaly náhodně.
+  Kdo má zdrojáky, pořadí spočítá; obsah je ale ve stejném repu, takže se tím
+  nic navíc neprozradí. Zamíchání mřížky Spojek je pořád ze seedu dne.
+- Odchylka od plánu her: Emojiflix má adresu `/cs/emojiflix`, ne `/emoji`
+  (slug = název hry, jako u ostatních).
+- Obsah Spojek (60 sad) a Emojiflixu (60 hádanek + návnady) je koncept od AI;
+  před spuštěním ho musí projít člověk (fakta i jednoznačnost skupin).

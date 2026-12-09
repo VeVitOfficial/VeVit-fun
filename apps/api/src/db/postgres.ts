@@ -10,8 +10,8 @@
 import pg from 'pg';
 import { GAME_XP } from '@vevit-games/rules/xp';
 import {
-  RUN_IDLE_MS,
-  type LeaderboardRow, type Period, type RunRecord, type Store, type UserRecord,
+  QUIZ_TTL_MS, RUN_IDLE_MS,
+  type LeaderboardRow, type Period, type QuizSession, type RunRecord, type Store, type UserRecord,
   type WebXp, type XpGrant, type XpOutcome, type XpScope, type XpState, type XpSummary,
 } from './store.js';
 
@@ -338,5 +338,60 @@ export function createPostgresStore(options: { connectionString: string; schema?
         ...(web ? { web } : {}),
       };
     },
+
+    async createQuizSession(session) {
+      // Úklid starých kvízů; levný díky indexu na created_at.
+      void pool.query(
+        `delete from ${S}.quiz_sessions where created_at < now() - ($1 || ' milliseconds')::interval`,
+        [String(QUIZ_TTL_MS)],
+      ).catch(() => {});
+      const { rowCount } = await pool.query(
+        `insert into ${S}.quiz_sessions
+           (id, user_id, game_slug, mode, day, ranked, step, score, done, state, run_id, created_at)
+         values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, to_timestamp($12 / 1000.0))
+         on conflict do nothing`,
+        [
+          session.id, session.userId, session.gameSlug, session.mode, session.day, session.ranked,
+          session.step, session.score, session.done, JSON.stringify(session.state), session.runId,
+          session.createdAt,
+        ],
+      );
+      return (rowCount ?? 0) > 0;
+    },
+
+    async getQuizSession(id) {
+      const { rows } = await pool.query(
+        `select *, day::text as day_text from ${S}.quiz_sessions
+          where id::text = $1 and created_at >= now() - ($2 || ' milliseconds')::interval`,
+        [id, String(QUIZ_TTL_MS)],
+      );
+      const row = rows[0];
+      if (!row) return null;
+      return {
+        id: row.id,
+        userId: row.user_id ?? null,
+        gameSlug: row.game_slug,
+        mode: row.mode,
+        day: row.day_text,
+        ranked: row.ranked,
+        step: row.step,
+        score: row.score,
+        done: row.done,
+        state: row.state,
+        runId: row.run_id ?? null,
+        createdAt: new Date(row.created_at).getTime(),
+      } satisfies QuizSession;
+    },
+
+    async saveQuizSession(session, expectedStep) {
+      const { rowCount } = await pool.query(
+        `update ${S}.quiz_sessions
+            set step = $3, score = $4, done = $5, state = $6, updated_at = now()
+          where id::text = $1 and step = $2`,
+        [session.id, expectedStep, session.step, session.score, session.done, JSON.stringify(session.state)],
+      );
+      return (rowCount ?? 0) > 0;
+    },
   };
 }
+

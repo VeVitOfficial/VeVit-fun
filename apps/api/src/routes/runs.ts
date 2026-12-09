@@ -11,6 +11,7 @@ import { validateRun, REPLAYABLE } from '@vevit-games/rules';
 import { RUN_IDLE_MS, lastActivity, type RunRecord, type Store, type UserRecord } from '../db/store.js';
 import { userFromRequest } from '../auth/session.js';
 import { KNOWN_GAMES } from '@vevit-games/rules/xp';
+import { KVIZ_GAMES } from '@vevit-games/rules/kviz';
 import { grantRunXp, type XpAward } from './xp.js';
 
 /** Maximální velikost replaye. Delší běh je buď chyba, nebo pokus o zahlcení. */
@@ -70,6 +71,10 @@ export function registerRunRoutes(app: FastifyInstance, store: Store, now: () =>
     // Hru si klient nesmí vymýšlet — slug míří do databáze i do XP tabulky.
     if (!KNOWN_GAMES.has(body.gameSlug)) {
       return reply.code(400).send({ error: 'Takovou hru neznáme.' });
+    }
+    // Odhadovací hry boduje server kolo po kole (`/api/kviz`); skóre od klienta by šlo vymyslet.
+    if (KVIZ_GAMES.has(body.gameSlug)) {
+      return reply.code(400).send({ error: 'Tuhle hru vyhodnocuje server přes /api/kviz.' });
     }
 
     const user = await userFromRequest(store, request.headers.cookie);
@@ -164,6 +169,10 @@ export function registerRunRoutes(app: FastifyInstance, store: Store, now: () =>
     }
     if (run.status !== 'pending') {
       return reply.code(409).send({ error: 'Tenhle běh je už uzavřený.' });
+    }
+    // Běh odhadovací hry uzavírá jen server po posledním tipu.
+    if (KVIZ_GAMES.has(run.gameSlug)) {
+      return reply.code(409).send({ error: 'Tuhle hru vyhodnocuje server.' });
     }
 
     // Hráč se 20 minut neozval: partie se bere jako prohraná, bez skóre i XP.

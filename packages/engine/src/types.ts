@@ -182,14 +182,28 @@ export interface GameContext {
   emit: (event: GameEvent) => void;
 }
 
+/** Konec partie. */
+export interface GameResultEvent {
+  score: number;
+  durationMs: number;
+  stats?: Record<string, number>;
+  /** Sdílený text výsledku (bez spoilerů); portál k němu ukáže tlačítko. */
+  shareText?: string;
+  /**
+   * Odpověď serveru, když výsledek vyhodnotil sám (odhadovací hry, D-024):
+   * pořadí v žebříčku a XP. Ostatní hry ji dostávají z `scores.submit`.
+   */
+  submission?: SubmitResponse;
+}
+
 export type GameEvent =
   | { type: 'ready' }
   | { type: 'started' }
   | { type: 'paused' }
   | { type: 'resumed' }
   | { type: 'score'; value: number }
-  | { type: 'gameover'; score: number; durationMs: number; stats?: Record<string, number> }
-  | { type: 'win'; score: number; durationMs: number; stats?: Record<string, number> }
+  | ({ type: 'gameover' } & GameResultEvent)
+  | ({ type: 'win' } & GameResultEvent)
   | { type: 'error'; message: string }
   /**
    * Hráč dokončil úroveň. Portál si zapíše postup (odemkne další)

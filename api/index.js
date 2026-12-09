@@ -707,7 +707,7 @@ var require_get_plugin_name = __commonJS({
       if (plugin.name) {
         return plugin.name;
       } else {
-        return plugin.toString().split("\n").slice(0, 2).map((s) => s.trim()).join(" -- ");
+        return plugin.toString().split("\n").slice(0, 2).map((s2) => s2.trim()).join(" -- ");
       }
     }
     module2.exports = {
@@ -1221,7 +1221,7 @@ var require_avvio = __commonJS({
         return this._loadRegistered();
       }
       this._addPlugin(_after.bind(this), {}, true);
-      function _after(s, opts, done) {
+      function _after(s2, opts, done) {
         callWithCbOrNextTick.call(this, func, done);
       }
       return this;
@@ -2339,20 +2339,20 @@ var require_hooks = __commonJS({
       this.validate(hook, fn);
       this[hook].push(fn);
     };
-    function buildHooks(h) {
+    function buildHooks(h2) {
       const hooks = new Hooks();
-      hooks.onRequest = h.onRequest.slice();
-      hooks.preParsing = h.preParsing.slice();
-      hooks.preValidation = h.preValidation.slice();
-      hooks.preSerialization = h.preSerialization.slice();
-      hooks.preHandler = h.preHandler.slice();
-      hooks.onSend = h.onSend.slice();
-      hooks.onResponse = h.onResponse.slice();
-      hooks.onError = h.onError.slice();
-      hooks.onRoute = h.onRoute.slice();
-      hooks.onRegister = h.onRegister.slice();
-      hooks.onTimeout = h.onTimeout.slice();
-      hooks.onRequestAbort = h.onRequestAbort.slice();
+      hooks.onRequest = h2.onRequest.slice();
+      hooks.preParsing = h2.preParsing.slice();
+      hooks.preValidation = h2.preValidation.slice();
+      hooks.preSerialization = h2.preSerialization.slice();
+      hooks.preHandler = h2.preHandler.slice();
+      hooks.onSend = h2.onSend.slice();
+      hooks.onResponse = h2.onResponse.slice();
+      hooks.onError = h2.onError.slice();
+      hooks.onRoute = h2.onRoute.slice();
+      hooks.onRegister = h2.onRegister.slice();
+      hooks.onTimeout = h2.onTimeout.slice();
+      hooks.onRequestAbort = h2.onRequestAbort.slice();
       hooks.onReady = [];
       hooks.onListen = [];
       hooks.preClose = [];
@@ -9487,7 +9487,7 @@ var require_proto = __commonJS({
       if (mixin) {
         obj = mixinMergeStrategy(obj, mixin(obj, num, this));
       }
-      const s = this[asJsonSym](obj, msg, num, t);
+      const s2 = this[asJsonSym](obj, msg, num, t);
       const stream = this[streamSym];
       if (stream[needsMetadataGsym] === true) {
         stream.lastLevel = num;
@@ -9496,7 +9496,7 @@ var require_proto = __commonJS({
         stream.lastTime = t.slice(this[timeSliceIndexSym]);
         stream.lastLogger = this;
       }
-      stream.write(streamWriteHook ? streamWriteHook(s) : s);
+      stream.write(streamWriteHook ? streamWriteHook(s2) : s2);
     }
     function flush(cb) {
       if (cb != null && typeof cb !== "function") {
@@ -10221,7 +10221,7 @@ var require_multistream = __commonJS({
       }
       function remove(id) {
         const { streams } = this;
-        const index = streams.findIndex((s) => s.id === id);
+        const index = streams.findIndex((s2) => s2.id === id);
         if (index >= 0) {
           streams.splice(index, 1);
           streams.sort(compareByLevel);
@@ -13931,8 +13931,8 @@ var require_content_type_parser = __commonJS({
       payload.on("end", onEnd);
       payload.on("error", onEnd);
       payload.resume();
-      function onData(chunk) {
-        receivedLength += asString ? Buffer.byteLength(chunk) : chunk.length;
+      function onData(chunk2) {
+        receivedLength += asString ? Buffer.byteLength(chunk2) : chunk2.length;
         const { receivedEncodedLength = 0 } = payload;
         if (receivedLength > limit || receivedEncodedLength > limit) {
           payload.removeListener("data", onData);
@@ -13942,9 +13942,9 @@ var require_content_type_parser = __commonJS({
           return;
         }
         if (asString) {
-          body += chunk;
+          body += chunk2;
         } else {
-          body.push(chunk);
+          body.push(chunk2);
         }
       }
       function onEnd(err) {
@@ -14075,11 +14075,11 @@ var require_code = __commonJS({
     exports2._CodeOrName = _CodeOrName;
     exports2.IDENTIFIER = /^[a-z$_][a-z$_0-9]*$/i;
     var Name = class extends _CodeOrName {
-      constructor(s) {
+      constructor(s2) {
         super();
-        if (!exports2.IDENTIFIER.test(s))
+        if (!exports2.IDENTIFIER.test(s2))
           throw new Error("CodeGen: name must be a valid identifier");
-        this.str = s;
+        this.str = s2;
       }
       toString() {
         return this.str;
@@ -14108,7 +14108,7 @@ var require_code = __commonJS({
       }
       get str() {
         var _a;
-        return (_a = this._str) !== null && _a !== void 0 ? _a : this._str = this._items.reduce((s, c) => `${s}${c}`, "");
+        return (_a = this._str) !== null && _a !== void 0 ? _a : this._str = this._items.reduce((s2, c) => `${s2}${c}`, "");
       }
       get names() {
         var _a;
@@ -14307,9 +14307,9 @@ var require_scope = __commonJS({
           vs = this._values[prefix] = /* @__PURE__ */ new Map();
         }
         vs.set(valueKey, name);
-        const s = this._scope[prefix] || (this._scope[prefix] = []);
-        const itemIndex = s.length;
-        s[itemIndex] = value.ref;
+        const s2 = this._scope[prefix] || (this._scope[prefix] = []);
+        const itemIndex = s2.length;
+        s2[itemIndex] = value.ref;
         name.setValue(value, { property: prefix, itemIndex });
         return name;
       }
@@ -15500,12 +15500,12 @@ var require_applicability = __commonJS({
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.shouldUseRule = exports2.shouldUseGroup = exports2.schemaHasRulesForType = void 0;
     function schemaHasRulesForType({ schema, self }, type) {
-      const group = self.RULES.types[type];
-      return group && group !== true && shouldUseGroup(schema, group);
+      const group2 = self.RULES.types[type];
+      return group2 && group2 !== true && shouldUseGroup(schema, group2);
     }
     exports2.schemaHasRulesForType = schemaHasRulesForType;
-    function shouldUseGroup(schema, group) {
-      return group.rules.some((rule) => shouldUseRule(schema, rule));
+    function shouldUseGroup(schema, group2) {
+      return group2.rules.some((rule) => shouldUseRule(schema, rule));
     }
     exports2.shouldUseGroup = shouldUseGroup;
     function shouldUseRule(schema, rule) {
@@ -16535,36 +16535,36 @@ var require_validate = __commonJS({
       if (!opts.jtd)
         checkStrictTypes(it, types2);
       gen.block(() => {
-        for (const group of RULES.rules)
-          groupKeywords(group);
+        for (const group2 of RULES.rules)
+          groupKeywords(group2);
         groupKeywords(RULES.post);
       });
-      function groupKeywords(group) {
-        if (!(0, applicability_1.shouldUseGroup)(schema, group))
+      function groupKeywords(group2) {
+        if (!(0, applicability_1.shouldUseGroup)(schema, group2))
           return;
-        if (group.type) {
-          gen.if((0, dataType_2.checkDataType)(group.type, data, opts.strictNumbers));
-          iterateKeywords(it, group);
-          if (types2.length === 1 && types2[0] === group.type && typeErrors) {
+        if (group2.type) {
+          gen.if((0, dataType_2.checkDataType)(group2.type, data, opts.strictNumbers));
+          iterateKeywords(it, group2);
+          if (types2.length === 1 && types2[0] === group2.type && typeErrors) {
             gen.else();
             (0, dataType_2.reportTypeError)(it);
           }
           gen.endIf();
         } else {
-          iterateKeywords(it, group);
+          iterateKeywords(it, group2);
         }
         if (!allErrors)
           gen.if((0, codegen_1._)`${names_1.default.errors} === ${errsCount || 0}`);
       }
     }
-    function iterateKeywords(it, group) {
+    function iterateKeywords(it, group2) {
       const { gen, schema, opts: { useDefaults } } = it;
       if (useDefaults)
-        (0, defaults_1.assignDefaults)(it, group.type);
+        (0, defaults_1.assignDefaults)(it, group2.type);
       gen.block(() => {
-        for (const rule of group.rules) {
+        for (const rule of group2.rules) {
           if ((0, applicability_1.shouldUseRule)(schema, rule)) {
-            keywordCode(it, rule.keyword, rule.definition, group.type);
+            keywordCode(it, rule.keyword, rule.definition, group2.type);
           }
         }
       });
@@ -18011,17 +18011,17 @@ var require_fast_uri = __commonJS({
         }
       }
       if (component.path !== void 0) {
-        let s = component.path;
+        let s2 = component.path;
         if (!options.absolutePath && (!schemeHandler || !schemeHandler.absolutePath)) {
-          s = removeDotSegments(s);
+          s2 = removeDotSegments(s2);
         }
         if (pathNoScheme) {
-          s = serializePathEncoding(s, true);
+          s2 = serializePathEncoding(s2, true);
         }
-        if (authority === void 0 && s[0] === "/" && s[1] === "/") {
-          s = "/%2F" + s.slice(2);
+        if (authority === void 0 && s2[0] === "/" && s2[1] === "/") {
+          s2 = "/%2F" + s2.slice(2);
         }
-        uriTokens.push(s);
+        uriTokens.push(s2);
       }
       if (component.query !== void 0) {
         uriTokens.push("?", encodeQuery(component.query));
@@ -18345,17 +18345,17 @@ var require_core = __commonJS({
     var MAX_EXPRESSION = 200;
     function requiredOptions(o) {
       var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l, _m, _o, _p, _q, _r, _s, _t, _u, _v, _w, _x, _y, _z, _0;
-      const s = o.strict;
+      const s2 = o.strict;
       const _optz = (_a = o.code) === null || _a === void 0 ? void 0 : _a.optimize;
       const optimize = _optz === true || _optz === void 0 ? 1 : _optz || 0;
       const regExp = (_c = (_b = o.code) === null || _b === void 0 ? void 0 : _b.regExp) !== null && _c !== void 0 ? _c : defaultRegExp;
       const uriResolver = (_d = o.uriResolver) !== null && _d !== void 0 ? _d : uri_1.default;
       return {
-        strictSchema: (_f = (_e = o.strictSchema) !== null && _e !== void 0 ? _e : s) !== null && _f !== void 0 ? _f : true,
-        strictNumbers: (_h = (_g = o.strictNumbers) !== null && _g !== void 0 ? _g : s) !== null && _h !== void 0 ? _h : true,
-        strictTypes: (_k = (_j = o.strictTypes) !== null && _j !== void 0 ? _j : s) !== null && _k !== void 0 ? _k : "log",
-        strictTuples: (_m = (_l = o.strictTuples) !== null && _l !== void 0 ? _l : s) !== null && _m !== void 0 ? _m : "log",
-        strictRequired: (_p = (_o = o.strictRequired) !== null && _o !== void 0 ? _o : s) !== null && _p !== void 0 ? _p : false,
+        strictSchema: (_f = (_e = o.strictSchema) !== null && _e !== void 0 ? _e : s2) !== null && _f !== void 0 ? _f : true,
+        strictNumbers: (_h = (_g = o.strictNumbers) !== null && _g !== void 0 ? _g : s2) !== null && _h !== void 0 ? _h : true,
+        strictTypes: (_k = (_j = o.strictTypes) !== null && _j !== void 0 ? _j : s2) !== null && _k !== void 0 ? _k : "log",
+        strictTuples: (_m = (_l = o.strictTuples) !== null && _l !== void 0 ? _l : s2) !== null && _m !== void 0 ? _m : "log",
+        strictRequired: (_p = (_o = o.strictRequired) !== null && _o !== void 0 ? _o : s2) !== null && _p !== void 0 ? _p : false,
         code: o.code ? { ...o.code, optimize, regExp } : { optimize, regExp },
         loopRequired: (_q = o.loopRequired) !== null && _q !== void 0 ? _q : MAX_EXPRESSION,
         loopEnum: (_r = o.loopEnum) !== null && _r !== void 0 ? _r : MAX_EXPRESSION,
@@ -18638,10 +18638,10 @@ var require_core = __commonJS({
         const { RULES } = this;
         delete RULES.keywords[keyword];
         delete RULES.all[keyword];
-        for (const group of RULES.rules) {
-          const i = group.rules.findIndex((rule) => rule.keyword === keyword);
+        for (const group2 of RULES.rules) {
+          const i = group2.rules.findIndex((rule) => rule.keyword === keyword);
           if (i >= 0)
-            group.rules.splice(i, 1);
+            group2.rules.splice(i, 1);
         }
         return this;
       }
@@ -21693,7 +21693,7 @@ var require_jtd_schema = __commonJS({
           optionalPropertiesForm,
           discriminatorForm,
           valuesForm
-        ].map((s) => s(root))
+        ].map((s2) => s2(root))
       }
     });
     var jtdMetaSchema = {
@@ -21743,12 +21743,12 @@ var require_quote = __commonJS({
       '"': '\\"',
       "\\": "\\\\"
     };
-    function quote(s) {
+    function quote(s2) {
       rxEscapable.lastIndex = 0;
-      return '"' + (rxEscapable.test(s) ? s.replace(rxEscapable, (a) => {
+      return '"' + (rxEscapable.test(s2) ? s2.replace(rxEscapable, (a) => {
         const c = escaped[a];
         return typeof c === "string" ? c : "\\u" + ("0000" + a.charCodeAt(0).toString(16)).slice(-4);
-      }) : s) + '"';
+      }) : s2) + '"';
     }
     exports2.default = quote;
     quote.code = 'require("ajv/dist/runtime/quote").default';
@@ -21996,15 +21996,15 @@ var require_parseJson = __commonJS({
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.parseJsonString = exports2.parseJsonNumber = exports2.parseJson = void 0;
     var rxParseJson = /position\s(\d+)(?: \(line \d+ column \d+\))?$/;
-    function parseJson(s, pos) {
+    function parseJson(s2, pos) {
       let endPos;
       parseJson.message = void 0;
       let matches;
       if (pos)
-        s = s.slice(pos);
+        s2 = s2.slice(pos);
       try {
-        parseJson.position = pos + s.length;
-        return JSON.parse(s);
+        parseJson.position = pos + s2.length;
+        return JSON.parse(s2);
       } catch (e) {
         matches = rxParseJson.exec(e.message);
         if (!matches) {
@@ -22012,11 +22012,11 @@ var require_parseJson = __commonJS({
           return void 0;
         }
         endPos = +matches[1];
-        const c = s[endPos];
-        s = s.slice(0, endPos);
+        const c = s2[endPos];
+        s2 = s2.slice(0, endPos);
         parseJson.position = pos + endPos;
         try {
-          return JSON.parse(s);
+          return JSON.parse(s2);
         } catch (e1) {
           parseJson.message = `unexpected token ${c}`;
           return void 0;
@@ -22027,15 +22027,15 @@ var require_parseJson = __commonJS({
     parseJson.message = void 0;
     parseJson.position = 0;
     parseJson.code = 'require("ajv/dist/runtime/parseJson").parseJson';
-    function parseJsonNumber(s, pos, maxDigits) {
+    function parseJsonNumber(s2, pos, maxDigits) {
       let numStr = "";
       let c;
       parseJsonNumber.message = void 0;
-      if (s[pos] === "-") {
+      if (s2[pos] === "-") {
         numStr += "-";
         pos++;
       }
-      if (s[pos] === "0") {
+      if (s2[pos] === "0") {
         numStr += "0";
         pos++;
       } else {
@@ -22048,7 +22048,7 @@ var require_parseJson = __commonJS({
         parseJsonNumber.position = pos;
         return +numStr;
       }
-      if (s[pos] === ".") {
+      if (s2[pos] === ".") {
         numStr += ".";
         pos++;
         if (!parseDigits()) {
@@ -22056,10 +22056,10 @@ var require_parseJson = __commonJS({
           return void 0;
         }
       }
-      if (c = s[pos], c === "e" || c === "E") {
+      if (c = s2[pos], c === "e" || c === "E") {
         numStr += "e";
         pos++;
-        if (c = s[pos], c === "+" || c === "-") {
+        if (c = s2[pos], c === "+" || c === "-") {
           numStr += c;
           pos++;
         }
@@ -22072,7 +22072,7 @@ var require_parseJson = __commonJS({
       return +numStr;
       function parseDigits(maxLen) {
         let digit = false;
-        while (c = s[pos], c >= "0" && c <= "9" && (maxLen === void 0 || maxLen-- > 0)) {
+        while (c = s2[pos], c >= "0" && c <= "9" && (maxLen === void 0 || maxLen-- > 0)) {
           digit = true;
           numStr += c;
           pos++;
@@ -22081,7 +22081,7 @@ var require_parseJson = __commonJS({
       }
       function errorMessage() {
         parseJsonNumber.position = pos;
-        parseJsonNumber.message = pos < s.length ? `unexpected token ${s[pos]}` : "unexpected end";
+        parseJsonNumber.message = pos < s2.length ? `unexpected token ${s2[pos]}` : "unexpected end";
       }
     }
     exports2.parseJsonNumber = parseJsonNumber;
@@ -22100,16 +22100,16 @@ var require_parseJson = __commonJS({
     };
     var CODE_A = "a".charCodeAt(0);
     var CODE_0 = "0".charCodeAt(0);
-    function parseJsonString(s, pos) {
+    function parseJsonString(s2, pos) {
       let str = "";
       let c;
       parseJsonString.message = void 0;
       while (true) {
-        c = s[pos++];
+        c = s2[pos++];
         if (c === '"')
           break;
         if (c === "\\") {
-          c = s[pos];
+          c = s2[pos];
           if (c in escapedChars) {
             str += escapedChars[c];
             pos++;
@@ -22119,7 +22119,7 @@ var require_parseJson = __commonJS({
             let code = 0;
             while (count--) {
               code <<= 4;
-              c = s[pos];
+              c = s2[pos];
               if (c === void 0) {
                 errorMessage("unexpected end");
                 return void 0;
@@ -23734,17 +23734,17 @@ var require_fast_uri2 = __commonJS({
         }
       }
       if (component.path !== void 0) {
-        let s = component.path;
+        let s2 = component.path;
         if (!options.absolutePath && (!schemeHandler || !schemeHandler.absolutePath)) {
-          s = removeDotSegments(s);
+          s2 = removeDotSegments(s2);
         }
         if (pathNoScheme) {
-          s = serializePathEncoding(s, true);
+          s2 = serializePathEncoding(s2, true);
         }
-        if (authority === void 0 && s[0] === "/" && s[1] === "/") {
-          s = "/%2F" + s.slice(2);
+        if (authority === void 0 && s2[0] === "/" && s2[1] === "/") {
+          s2 = "/%2F" + s2.slice(2);
         }
-        uriTokens.push(s);
+        uriTokens.push(s2);
       }
       if (component.query !== void 0) {
         uriTokens.push("?", encodeQuery(component.query));
@@ -24426,15 +24426,15 @@ var require_standalone = __commonJS({
         }
         return `${code}`;
       }
-      function validateCode(usedValues, s) {
-        if (!s)
+      function validateCode(usedValues, s2) {
+        if (!s2)
           throw new Error('moduleCode: function does not have "source" property');
-        if (usedState(s.validateName) === scope_1.UsedValueState.Completed)
+        if (usedState(s2.validateName) === scope_1.UsedValueState.Completed)
           return code_1.nil;
-        setUsedState(s.validateName, scope_1.UsedValueState.Started);
-        const scopeCode = ajv.scope.scopeCode(s.scopeValues, usedValues, refValidateCode);
-        const code = new code_1._Code(`${scopeCode}${_n}${s.validateCode}`);
-        return s.evaluated ? (0, code_1._)`${code}${s.validateName}.evaluated = ${s.evaluated};${_n}` : code;
+        setUsedState(s2.validateName, scope_1.UsedValueState.Started);
+        const scopeCode = ajv.scope.scopeCode(s2.scopeValues, usedValues, refValidateCode);
+        const code = new code_1._Code(`${scopeCode}${_n}${s2.validateCode}`);
+        return s2.evaluated ? (0, code_1._)`${code}${s2.validateName}.evaluated = ${s2.evaluated};${_n}` : code;
         function refValidateCode(n) {
           var _a;
           const vRef = (_a = n.value) === null || _a === void 0 ? void 0 : _a.ref;
@@ -28334,8 +28334,8 @@ var require_clean = __commonJS({
     "use strict";
     var parse = require_parse2();
     var clean = (version, options) => {
-      const s = parse(version.trim().replace(/^[=v]+/, ""), options);
-      return s ? s.version : null;
+      const s2 = parse(version.trim().replace(/^[=v]+/, ""), options);
+      return s2 ? s2.version : null;
     };
     module2.exports = clean;
   }
@@ -29863,7 +29863,7 @@ var require_plugin_utils = __commonJS({
       return null;
     }
     function getFuncPreview(func) {
-      return func.toString().split("\n", 2).map((s) => s.trim()).join(" -- ");
+      return func.toString().split("\n", 2).map((s2) => s2.trim()).join(" -- ");
     }
     function getDisplayName(fn) {
       return fn[/* @__PURE__ */ Symbol.for("fastify.display-name")];
@@ -30940,9 +30940,9 @@ var require_util2 = __commonJS({
     var CTRL = "@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^ ?";
     exports2.strToChars = (str) => {
       const charsRegex = /(\[\\b\])|(\\)?\\(?:u([A-F0-9]{4})|x([A-F0-9]{2})|c([@A-Z[\\\]^?])|([0tnvfr]))/g;
-      return str.replace(charsRegex, (s, b, lbs, a16, b16, dctrl, eslsh) => {
+      return str.replace(charsRegex, (s2, b, lbs, a16, b16, dctrl, eslsh) => {
         if (lbs) {
-          return s;
+          return s2;
         }
         let code = b ? 8 : a16 ? parseInt(a16, 16) : b16 ? parseInt(b16, 16) : dctrl ? CTRL.indexOf(dctrl) : {
           0: 0,
@@ -31102,7 +31102,7 @@ var require_tokenizer = __commonJS({
             break;
           // Push group onto stack.
           case "(": {
-            let group = {
+            let group2 = {
               type: types_1.types.GROUP,
               stack: [],
               remember: true
@@ -31111,11 +31111,11 @@ var require_tokenizer = __commonJS({
               c = str[i + 1];
               i += 2;
               if (c === "=") {
-                group.followedBy = true;
-                group.remember = false;
+                group2.followedBy = true;
+                group2.remember = false;
               } else if (c === "!") {
-                group.notFollowedBy = true;
-                group.remember = false;
+                group2.notFollowedBy = true;
+                group2.remember = false;
               } else if (c === "<") {
                 let name = "";
                 if (captureGroupFirstChar.test(str[i])) {
@@ -31134,20 +31134,20 @@ var require_tokenizer = __commonJS({
                 if (str[i] !== ">") {
                   throw new SyntaxError(`Invalid regular expression: /${regexpStr}/: Unclosed capture group name, expected '>', found '${str[i]}' at column ${i + 1}`);
                 }
-                group.name = name;
+                group2.name = name;
                 i++;
               } else if (c === ":") {
-                group.remember = false;
+                group2.remember = false;
               } else {
                 throw new SyntaxError(`Invalid regular expression: /${regexpStr}/: Invalid group, character '${c}' after '?' at column ${i - 1}`);
               }
             } else {
               groupCount += 1;
             }
-            last.push(group);
+            last.push(group2);
             groupStack.push(lastGroup);
-            lastGroup = group;
-            last = group.stack;
+            lastGroup = group2;
+            last = group2.stack;
             break;
           }
           // Pop group out of stack.
@@ -33650,7 +33650,7 @@ var require_route = __commonJS({
             context.schemaErrorFormatter = opts.schemaErrorFormatter || this[kSchemaErrorFormatter] || context.schemaErrorFormatter;
             avvio.once("preReady", () => {
               for (const hook of lifecycleHooks) {
-                const toSet = this[kHooks][hook].concat(opts[hook] || []).map((h) => h.bind(this));
+                const toSet = this[kHooks][hook].concat(opts[hook] || []).map((h2) => h2.bind(this));
                 context[hook] = toSet.length ? toSet : null;
               }
               while (!context.Request[kHasBeenDecorated] && context.Request.parent) {
@@ -33980,7 +33980,7 @@ var require_four_oh_four = __commonJS({
         avvio.once("preReady", () => {
           const context2 = this[kFourOhFourContext];
           for (const hook of lifecycleHooks) {
-            const toSet = this[kHooks][hook].concat(opts[hook] || []).map((h) => h.bind(this));
+            const toSet = this[kHooks][hook].concat(opts[hook] || []).map((h2) => h2.bind(this));
             context2[hook] = toSet.length ? toSet : null;
           }
           context2.errorHandler = opts.errorHandler ? buildErrorHandler(this[kErrorHandler], opts.errorHandler) : this[kErrorHandler];
@@ -34429,7 +34429,7 @@ var require_parse_url = __commonJS({
 var require_form_data = __commonJS({
   "node_modules/.pnpm/light-my-request@6.6.0/node_modules/light-my-request/lib/form-data.js"(exports2, module2) {
     "use strict";
-    var { randomUUID: randomUUID2 } = require("node:crypto");
+    var { randomUUID: randomUUID3 } = require("node:crypto");
     var { Readable } = require("node:stream");
     var textEncoder;
     function isFormDataLike(payload) {
@@ -34437,7 +34437,7 @@ var require_form_data = __commonJS({
     }
     function formDataToStream(formdata) {
       textEncoder = textEncoder ?? new TextEncoder();
-      const boundary = `----formdata-${randomUUID2()}`;
+      const boundary = `----formdata-${randomUUID3()}`;
       const prefix = `--${boundary}\r
 Content-Disposition: form-data`;
       const escape2 = (str) => str.replace(/\n/g, "%0A").replace(/\r/g, "%0D").replace(/"/g, "%22");
@@ -34617,10 +34617,10 @@ var require_request2 = __commonJS({
       const payload = this._lightMyRequest.payload;
       let more = true;
       let pushed = false;
-      let chunk;
-      while (more && (chunk = payload.read())) {
+      let chunk2;
+      while (more && (chunk2 = payload.read())) {
         pushed = true;
-        more = this.push(chunk);
+        more = this.push(chunk2);
       }
       if (more && !pushed) {
         this._lightMyRequest.payload.once("readable", this._read.bind(this));
@@ -35899,7 +35899,7 @@ var require_light_my_request = __commonJS({
         return next();
       }
       const chunks = [];
-      payload.on("data", (chunk) => chunks.push(Buffer.from(chunk)));
+      payload.on("data", (chunk2) => chunks.push(Buffer.from(chunk2)));
       payload.on("end", () => {
         const payload2 = Buffer.concat(chunks);
         req.headers["content-length"] = req.headers["content-length"] || "" + payload2.length;
@@ -39098,9 +39098,9 @@ var require_messages = __commonJS({
     };
     exports2.DatabaseError = DatabaseError2;
     var CopyDataMessage = class {
-      constructor(length, chunk) {
+      constructor(length, chunk2) {
         this.length = length;
-        this.chunk = chunk;
+        this.chunk = chunk2;
         this.name = "copyData";
       }
     };
@@ -39493,8 +39493,8 @@ var require_serializer2 = __commonJS({
       const text = `${msg.type}${msg.name || ""}`;
       return cstringMessage(67, text);
     };
-    var copyData = (chunk) => {
-      return writer.add(chunk).flush(
+    var copyData = (chunk2) => {
+      return writer.add(chunk2).flush(
         100
         /* code.copyFromChunk */
       );
@@ -39767,8 +39767,8 @@ var require_parser = __commonJS({
       return new messages_1.CommandCompleteMessage(LATEINIT_LENGTH, text);
     };
     var parseCopyData = (reader, length) => {
-      const chunk = reader.bytes(length - 4);
-      return new messages_1.CopyDataMessage(LATEINIT_LENGTH, chunk);
+      const chunk2 = reader.bytes(length - 4);
+      return new messages_1.CopyDataMessage(LATEINIT_LENGTH, chunk2);
     };
     var parseCopyInMessage = (reader) => parseCopyMessage(reader, "copyInResponse");
     var parseCopyOutMessage = (reader) => parseCopyMessage(reader, "copyOutResponse");
@@ -40196,8 +40196,8 @@ var require_connection = __commonJS({
       describe(msg) {
         this._send(serialize.describe(msg));
       }
-      sendCopyFromChunk(chunk) {
-        this._send(serialize.copyData(chunk));
+      sendCopyFromChunk(chunk2) {
+        this._send(serialize.copyData(chunk2));
       }
       endCopyFrom() {
         this._send(serialize.copyDone());
@@ -40218,16 +40218,16 @@ var require_split2 = __commonJS({
     var { StringDecoder } = require("string_decoder");
     var kLast = /* @__PURE__ */ Symbol("last");
     var kDecoder = /* @__PURE__ */ Symbol("decoder");
-    function transform(chunk, enc, cb) {
+    function transform(chunk2, enc, cb) {
       let list;
       if (this.overflow) {
-        const buf = this[kDecoder].write(chunk);
+        const buf = this[kDecoder].write(chunk2);
         list = buf.split(this.matcher);
         if (list.length === 1) return cb();
         list.shift();
         this.overflow = false;
       } else {
-        this[kLast] += this[kDecoder].write(chunk);
+        this[kLast] += this[kDecoder].write(chunk2);
         list = this[kLast].split(this.matcher);
       }
       this[kLast] = list.pop();
@@ -41244,15 +41244,15 @@ var require_pg_pool = __commonJS({
       });
       return { callback: cb, result };
     }
-    function makeIdleListener(pool, client) {
+    function makeIdleListener(pool2, client) {
       return function idleListener(err) {
         err.client = client;
         client.removeListener("error", idleListener);
         client.on("error", () => {
-          pool.log("additional client error after disconnection due to error", err);
+          pool2.log("additional client error after disconnection due to error", err);
         });
-        pool._remove(client);
-        pool.emit("error", err, client);
+        pool2._remove(client);
+        pool2.emit("error", err, client);
       };
     }
     var Pool2 = class extends EventEmitter {
@@ -42193,17 +42193,17 @@ var import_fastify = __toESM(require_fastify(), 1);
 
 // packages/engine/src/rng.ts
 function hashSeed(seed) {
-  let h = 1779033703 ^ seed.length;
+  let h2 = 1779033703 ^ seed.length;
   const out = [];
   for (let i = 0; i < seed.length; i++) {
-    h = Math.imul(h ^ seed.charCodeAt(i), 3432918353);
-    h = h << 13 | h >>> 19;
+    h2 = Math.imul(h2 ^ seed.charCodeAt(i), 3432918353);
+    h2 = h2 << 13 | h2 >>> 19;
   }
   for (let i = 0; i < 4; i++) {
-    h = Math.imul(h ^ h >>> 16, 2246822507);
-    h = Math.imul(h ^ h >>> 13, 3266489909);
-    h ^= h >>> 16;
-    out.push(h >>> 0);
+    h2 = Math.imul(h2 ^ h2 >>> 16, 2246822507);
+    h2 = Math.imul(h2 ^ h2 >>> 13, 3266489909);
+    h2 ^= h2 >>> 16;
+    out.push(h2 >>> 0);
   }
   return out;
 }
@@ -42394,6 +42394,7 @@ var config = {
 // apps/api/src/db/store.ts
 var RUN_IDLE_MS = 20 * 6e4;
 var lastActivity = (run) => run.lastSeenAt ?? run.createdAt;
+var QUIZ_TTL_MS = 24 * 36e5;
 function createMemoryStore() {
   const sessions = /* @__PURE__ */ new Map();
   const users = /* @__PURE__ */ new Map();
@@ -42401,6 +42402,8 @@ function createMemoryStore() {
   const runs = /* @__PURE__ */ new Map();
   const boards = /* @__PURE__ */ new Map();
   const answers = /* @__PURE__ */ new Map();
+  const quizzes = /* @__PURE__ */ new Map();
+  const rankedQuizzes = /* @__PURE__ */ new Set();
   const boardKey = (slug, mode) => `${slug}:${mode}`;
   const withinPeriod = (at, period) => {
     if (period === "navzdy") return true;
@@ -42516,6 +42519,28 @@ function createMemoryStore() {
         if (key.startsWith(`${day}:`)) awarded += row.awarded;
       }
       return { totalXp: account.totalXp, todayAwarded: awarded };
+    },
+    async createQuizSession(session) {
+      if (session.ranked) {
+        const key = `${session.userId}:${session.gameSlug}:${session.day}`;
+        if (rankedQuizzes.has(key)) return false;
+        rankedQuizzes.add(key);
+      }
+      quizzes.set(session.id, structuredClone(session));
+      for (const [id, old] of quizzes) {
+        if (Date.now() - old.createdAt > QUIZ_TTL_MS) quizzes.delete(id);
+      }
+      return true;
+    },
+    async getQuizSession(id) {
+      const session = quizzes.get(id);
+      return session ? structuredClone(session) : null;
+    },
+    async saveQuizSession(session, expectedStep) {
+      const current = quizzes.get(session.id);
+      if (!current || current.step !== expectedStep) return false;
+      quizzes.set(session.id, structuredClone(session));
+      return true;
     }
   };
 }
@@ -42638,6 +42663,11 @@ var GAME_XP = {
   zdvojka: p(1, 20, 1),
   "stastna-opice": p(1, 30, 1),
   "ohen-a-voda": p(1.1, 30, 1),
+  // --- Odhadovací hry (D-024): krátké kvízy, body počítá server ---
+  "vic-min": p(0.9, 20, 1, 15),
+  pocet: p(0.9, 20, 1, 15),
+  spojky: p(1, 30, 1, 20),
+  emojiflix: p(0.9, 20, 1, 15),
   // --- Karty a deskovky: čeká se na tahy, takže o něco míň ---
   prsi: p(0.8, 60, 1),
   "oko-bere": p(0.7, 45, 1),
@@ -42741,9 +42771,9 @@ function createPostgresStore(options) {
       nextXp: row.next_xp == null ? null : Number(row.next_xp)
     };
   }
-  const pool = new esm_default.Pool({ connectionString: options.connectionString, max: options.max ?? 10 });
+  const pool2 = new esm_default.Pool({ connectionString: options.connectionString, max: options.max ?? 10 });
   async function tx(fn) {
-    const client = await pool.connect();
+    const client = await pool2.connect();
     try {
       await client.query("begin");
       const result = await fn(client);
@@ -42771,10 +42801,10 @@ function createPostgresStore(options) {
     lastSeenAt: row.last_seen_at ? new Date(row.last_seen_at).getTime() : void 0
   });
   return {
-    pool,
-    close: () => pool.end(),
+    pool: pool2,
+    close: () => pool2.end(),
     async getUserBySession(tokenHash) {
-      const { rows } = await pool.query(
+      const { rows } = await pool2.query(
         `select u.id, u.nickname, u.role
            from ${S}.sessions s join ${S}.users u on u.id = s.user_id
           where s.token_hash = $1 and s.expires_at > now()`,
@@ -42782,7 +42812,7 @@ function createPostgresStore(options) {
       );
       const row = rows[0];
       if (!row) return null;
-      void pool.query(
+      void pool2.query(
         `update ${S}.sessions set last_seen = now()
           where token_hash = $1 and last_seen < now() - interval '10 minutes'`,
         [tokenHash]
@@ -42791,14 +42821,14 @@ function createPostgresStore(options) {
       return { id: row.id, nickname: row.nickname, role: row.role };
     },
     async upsertUser(user) {
-      await pool.query(
+      await pool2.query(
         `insert into ${S}.users (id, nickname, role) values ($1, $2, $3)
          on conflict (id) do update set nickname = excluded.nickname`,
         [user.id, user.nickname, user.role]
       );
     },
     async createSession(tokenHash, userId, expiresAt) {
-      await pool.query(
+      await pool2.query(
         `insert into ${S}.sessions (token_hash, user_id, expires_at) values ($1, $2, to_timestamp($3 / 1000.0))`,
         [tokenHash, userId, expiresAt]
       );
@@ -42824,11 +42854,11 @@ function createPostgresStore(options) {
       });
     },
     async getRun(id) {
-      const { rows } = await pool.query(`select * from ${S}.score_runs where id::text = $1`, [id]);
+      const { rows } = await pool2.query(`select * from ${S}.score_runs where id::text = $1`, [id]);
       return rows[0] ? toRun(rows[0]) : null;
     },
     async finishRun(id, patch) {
-      await pool.query(
+      await pool2.query(
         `update ${S}.score_runs
             set score = $2, duration_ms = $3, status = $4, reject_reason = $5
           where id::text = $1`,
@@ -42836,7 +42866,7 @@ function createPostgresStore(options) {
       );
     },
     async countPendingRuns(userId, gameSlug, mode) {
-      const { rows } = await pool.query(
+      const { rows } = await pool2.query(
         `select count(*)::int as n from ${S}.score_runs
           where user_id = $1 and game_slug = $2 and mode = $3 and status = 'pending'
             and coalesce(last_seen_at, created_at) >= now() - ($4 || ' milliseconds')::interval`,
@@ -42845,7 +42875,7 @@ function createPostgresStore(options) {
       return rows[0]?.n ?? 0;
     },
     async touchRun(id, userId, at) {
-      const { rowCount } = await pool.query(
+      const { rowCount } = await pool2.query(
         `update ${S}.score_runs set last_seen_at = greatest(coalesce(last_seen_at, to_timestamp(0)), to_timestamp($3 / 1000.0))
           where id::text = $1 and user_id = $2 and status = 'pending'`,
         [id, userId, at]
@@ -42853,7 +42883,7 @@ function createPostgresStore(options) {
       return (rowCount ?? 0) > 0;
     },
     async abandonRun(id, userId) {
-      const { rowCount } = await pool.query(
+      const { rowCount } = await pool2.query(
         `update ${S}.score_runs set status = 'rejected', reject_reason = 'Opu\u0161t\u011Bn\xFD b\u011Bh.'
           where id::text = $1 and user_id = $2 and status = 'pending'`,
         [id, userId]
@@ -42862,7 +42892,7 @@ function createPostgresStore(options) {
     },
     async leaderboard(gameSlug, mode, period, limit) {
       const p2 = periodKey(period);
-      const { rows } = await pool.query(
+      const { rows } = await pool2.query(
         `select user_id, nickname, score from ${S}.leaderboards
           where game_slug = $1 and mode = $2 and period = $3 and period_key = $4
           order by score desc limit $5`,
@@ -42879,7 +42909,7 @@ function createPostgresStore(options) {
       const better = scoring === "low" ? "least" : "greatest";
       for (const period of ["dnes", "tyden", "navzdy"]) {
         const p2 = periodKey(period);
-        await pool.query(
+        await pool2.query(
           `insert into ${S}.leaderboards (game_slug, mode, period, period_key, user_id, nickname, score)
            values ($1, $2, $3, $4, $5, $6, $7)
            on conflict (game_slug, mode, period, period_key, user_id)
@@ -42890,14 +42920,14 @@ function createPostgresStore(options) {
       }
     },
     async dailyAnswer(gameSlug, date) {
-      const { rows } = await pool.query(
+      const { rows } = await pool2.query(
         `select answer from ${S}.daily_answers where game_slug = $1 and challenge_date = $2`,
         [gameSlug, date]
       );
       return rows[0]?.answer ?? null;
     },
     async setDailyAnswer(gameSlug, date, answer) {
-      await pool.query(
+      await pool2.query(
         `insert into ${S}.daily_answers (challenge_date, game_slug, answer) values ($1, $2, $3)
          on conflict (challenge_date, game_slug) do update set answer = excluded.answer`,
         [date, gameSlug, answer]
@@ -42976,18 +43006,78 @@ function createPostgresStore(options) {
       });
     },
     async xpSummary(userId, day) {
-      const total = await pool.query(`select total_xp from ${S}.user_xp where user_id = $1`, [userId]);
-      const today = await pool.query(
+      const total2 = await pool2.query(`select total_xp from ${S}.user_xp where user_id = $1`, [userId]);
+      const today = await pool2.query(
         `select coalesce(sum(awarded), 0)::int as awarded
            from ${S}.xp_daily where user_id = $1 and day = $2`,
         [userId, day]
       );
-      const web = await readWeb(pool, userId);
+      const web = await readWeb(pool2, userId);
       return {
-        totalXp: Number(total.rows[0]?.total_xp ?? 0),
+        totalXp: Number(total2.rows[0]?.total_xp ?? 0),
         todayAwarded: today.rows[0]?.awarded ?? 0,
         ...web ? { web } : {}
       };
+    },
+    async createQuizSession(session) {
+      void pool2.query(
+        `delete from ${S}.quiz_sessions where created_at < now() - ($1 || ' milliseconds')::interval`,
+        [String(QUIZ_TTL_MS)]
+      ).catch(() => {
+      });
+      const { rowCount } = await pool2.query(
+        `insert into ${S}.quiz_sessions
+           (id, user_id, game_slug, mode, day, ranked, step, score, done, state, run_id, created_at)
+         values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, to_timestamp($12 / 1000.0))
+         on conflict do nothing`,
+        [
+          session.id,
+          session.userId,
+          session.gameSlug,
+          session.mode,
+          session.day,
+          session.ranked,
+          session.step,
+          session.score,
+          session.done,
+          JSON.stringify(session.state),
+          session.runId,
+          session.createdAt
+        ]
+      );
+      return (rowCount ?? 0) > 0;
+    },
+    async getQuizSession(id) {
+      const { rows } = await pool2.query(
+        `select *, day::text as day_text from ${S}.quiz_sessions
+          where id::text = $1 and created_at >= now() - ($2 || ' milliseconds')::interval`,
+        [id, String(QUIZ_TTL_MS)]
+      );
+      const row = rows[0];
+      if (!row) return null;
+      return {
+        id: row.id,
+        userId: row.user_id ?? null,
+        gameSlug: row.game_slug,
+        mode: row.mode,
+        day: row.day_text,
+        ranked: row.ranked,
+        step: row.step,
+        score: row.score,
+        done: row.done,
+        state: row.state,
+        runId: row.run_id ?? null,
+        createdAt: new Date(row.created_at).getTime()
+      };
+    },
+    async saveQuizSession(session, expectedStep) {
+      const { rowCount } = await pool2.query(
+        `update ${S}.quiz_sessions
+            set step = $3, score = $4, done = $5, state = $6, updated_at = now()
+          where id::text = $1 and step = $2`,
+        [session.id, expectedStep, session.step, session.score, session.done, JSON.stringify(session.state)]
+      );
+      return (rowCount ?? 0) > 0;
     }
   };
 }
@@ -43038,8 +43128,8 @@ function issueRealtimeTicket(ticket) {
 function pragueDay(ms) {
   return new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Prague" }).format(ms);
 }
-var levelFields = (total) => {
-  const p2 = levelProgress(total);
+var levelFields = (total2) => {
+  const p2 = levelProgress(total2);
   return { total: p2.xp, level: p2.level, fraction: p2.fraction, xpIntoLevel: p2.xpIntoLevel, xpForNext: p2.xpForNext };
 };
 var webFields = (web) => {
@@ -43882,6 +43972,33 @@ function validateKostkopad(request, replay) {
   return { status: "validated", score: replayedScore };
 }
 
+// packages/rules/src/kviz/index.ts
+var KVIZ_GAMES = /* @__PURE__ */ new Set(["vic-min", "pocet", "spojky", "emojiflix"]);
+function dayNumber(date) {
+  return Math.floor((Date.parse(`${date}T00:00:00Z`) - Date.UTC(2026, 0, 1)) / 864e5) + 1;
+}
+function missRatio(guess, answer) {
+  if (!(guess > 0) || !(answer > 0)) return Number.POSITIVE_INFINITY;
+  return guess >= answer ? guess / answer : answer / guess;
+}
+function ratioScore(guess, answer) {
+  const ratio2 = missRatio(guess, answer);
+  if (ratio2 <= 1.1) return 100;
+  if (ratio2 >= 2) return 0;
+  const t = (Math.log(ratio2) - Math.log(1.1)) / (Math.log(2) - Math.log(1.1));
+  return Math.round(100 * (1 - t));
+}
+function ratioSquare(guess, answer) {
+  const ratio2 = missRatio(guess, answer);
+  if (ratio2 <= 1.1) return "\u{1F7E9}";
+  if (ratio2 <= 1.25) return "\u{1F7E8}";
+  if (ratio2 <= 1.5) return "\u{1F7E7}";
+  return "\u2B1B";
+}
+function foldText(text) {
+  return text.normalize("NFD").replace(new RegExp("\\p{M}", "gu"), "").toLowerCase().replace(/&/g, " a ").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+}
+
 // apps/api/src/routes/runs.ts
 var MAX_REPLAY_BYTES = 512 * 1024;
 var MAX_PENDING_RUNS = 1;
@@ -43907,6 +44024,9 @@ function registerRunRoutes(app2, store, now = Date.now) {
     }
     if (!KNOWN_GAMES.has(body.gameSlug)) {
       return reply.code(400).send({ error: "Takovou hru nezn\xE1me." });
+    }
+    if (KVIZ_GAMES.has(body.gameSlug)) {
+      return reply.code(400).send({ error: "Tuhle hru vyhodnocuje server p\u0159es /api/kviz." });
     }
     const user = await userFromRequest(store, request.headers.cookie);
     if (!user) {
@@ -43983,6 +44103,9 @@ function registerRunRoutes(app2, store, now = Date.now) {
     }
     if (run.status !== "pending") {
       return reply.code(409).send({ error: "Tenhle b\u011Bh je u\u017E uzav\u0159en\xFD." });
+    }
+    if (KVIZ_GAMES.has(run.gameSlug)) {
+      return reply.code(409).send({ error: "Tuhle hru vyhodnocuje server." });
     }
     if (now() - lastActivity(run) > RUN_IDLE_MS) {
       await store.finishRun(run.id, {
@@ -44221,6 +44344,1679 @@ function registerLeaderboardRoutes(app2, store) {
   );
 }
 
+// apps/api/src/routes/quiz.ts
+var import_node_crypto4 = require("node:crypto");
+
+// apps/api/src/quiz/data/vic-min.ts
+var OBCE_ZDROJ = "\u010CS\xDA, po\u010Det obyvatel k 1. 1. 2025 (p\u0159es Wikidata, CC0)";
+var STATY_ZDROJ = "Sv\u011Btov\xE1 banka, populace 2024 (CC BY 4.0)";
+var OBCE = [
+  { name: "Praha", sub: "hlavn\xED m\u011Bsto", value: 1397880 },
+  { name: "Brno", sub: "okres Brno-m\u011Bsto", value: 402739 },
+  { name: "Ostrava", sub: "okres Ostrava-m\u011Bsto", value: 283187 },
+  { name: "Plze\u0148", sub: "okres Plze\u0148-m\u011Bsto", value: 187928 },
+  { name: "Liberec", sub: "okres Liberec", value: 108090 },
+  { name: "Olomouc", sub: "okres Olomouc", value: 103063 },
+  { name: "\u010Cesk\xE9 Bud\u011Bjovice", sub: "okres \u010Cesk\xE9 Bud\u011Bjovice", value: 97231 },
+  { name: "Hradec Kr\xE1lov\xE9", sub: "okres Hradec Kr\xE1lov\xE9", value: 94311 },
+  { name: "Pardubice", sub: "okres Pardubice", value: 92319 },
+  { name: "\xDAst\xED nad Labem", sub: "okres \xDAst\xED nad Labem", value: 90866 },
+  { name: "Zl\xEDn", sub: "okres Zl\xEDn", value: 74684 },
+  { name: "Kladno", sub: "okres Kladno", value: 69664 },
+  { name: "Hav\xED\u0159ov", sub: "okres Karvin\xE1", value: 68674 },
+  { name: "Most", sub: "okres Most", value: 63474 },
+  { name: "Opava", sub: "okres Opava", value: 55109 },
+  { name: "Jihlava", sub: "okres Jihlava", value: 54624 },
+  { name: "Fr\xFDdek-M\xEDstek", sub: "okres Fr\xFDdek-M\xEDstek", value: 53590 },
+  { name: "Teplice", sub: "okres Teplice", value: 50912 },
+  { name: "Karlovy Vary", sub: "okres Karlovy Vary", value: 49073 },
+  { name: "Karvin\xE1", sub: "okres Karvin\xE1", value: 48937 },
+  { name: "Mlad\xE1 Boleslav", sub: "okres Mlad\xE1 Boleslav", value: 47346 },
+  { name: "Chomutov", sub: "okres Chomutov", value: 46771 },
+  { name: "D\u011B\u010D\xEDn", sub: "okres D\u011B\u010D\xEDn", value: 46376 },
+  { name: "Jablonec nad Nisou", sub: "okres Jablonec nad Nisou", value: 46209 },
+  { name: "Prost\u011Bjov", sub: "okres Prost\u011Bjov", value: 43408 },
+  { name: "P\u0159erov", sub: "okres P\u0159erov", value: 40906 },
+  { name: "\u010Cesk\xE1 L\xEDpa", sub: "okres \u010Cesk\xE1 L\xEDpa", value: 36815 },
+  { name: "T\u0159eb\xED\u010D", sub: "okres T\u0159eb\xED\u010D", value: 34530 },
+  { name: "T\xE1bor", sub: "okres T\xE1bor", value: 34356 },
+  { name: "Znojmo", sub: "okres Znojmo", value: 34172 },
+  { name: "T\u0159inec", sub: "okres Fr\xFDdek-M\xEDstek", value: 33852 },
+  { name: "Kol\xEDn", sub: "okres Kol\xEDn", value: 33444 },
+  { name: "Cheb", sub: "okres Cheb", value: 32808 },
+  { name: "P\u0159\xEDbram", sub: "okres P\u0159\xEDbram", value: 32773 },
+  { name: "P\xEDsek", sub: "okres P\xEDsek", value: 31121 },
+  { name: "Trutnov", sub: "okres Trutnov", value: 29607 },
+  { name: "Krom\u011B\u0159\xED\u017E", sub: "okres Krom\u011B\u0159\xED\u017E", value: 27917 },
+  { name: "Orlov\xE1", sub: "okres Karvin\xE1", value: 27540 },
+  { name: "Vset\xEDn", sub: "okres Vset\xEDn", value: 25185 },
+  { name: "Uhersk\xE9 Hradi\u0161t\u011B", sub: "okres Uhersk\xE9 Hradi\u0161t\u011B", value: 24887 },
+  { name: "\u0160umperk", sub: "okres \u0160umperk", value: 24735 },
+  { name: "B\u0159eclav", sub: "okres B\u0159eclav", value: 24538 },
+  { name: "Havl\xED\u010Dk\u016Fv Brod", sub: "okres Havl\xED\u010Dk\u016Fv Brod", value: 23791 },
+  { name: "Chrudim", sub: "okres Chrudim", value: 23564 },
+  { name: "Hodon\xEDn", sub: "okres Hodon\xEDn", value: 23517 },
+  { name: "\u010Cesk\xFD T\u011B\u0161\xEDn", sub: "okres Karvin\xE1", value: 23075 },
+  { name: "Nov\xFD Ji\u010D\xEDn", sub: "okres Nov\xFD Ji\u010D\xEDn", value: 23005 },
+  { name: "Litom\u011B\u0159ice", sub: "okres Litom\u011B\u0159ice", value: 22767 },
+  { name: "Klatovy", sub: "okres Klatovy", value: 22763 },
+  { name: "Vala\u0161sk\xE9 Mezi\u0159\xED\u010D\xED", sub: "okres Vset\xEDn", value: 22580 },
+  { name: "Krnov", sub: "okres Brunt\xE1l", value: 22518 },
+  { name: "Litv\xEDnov", sub: "okres Most", value: 22387 },
+  { name: "Strakonice", sub: "okres Strakonice", value: 22355 },
+  { name: "Sokolov", sub: "okres Sokolov", value: 22007 },
+  { name: "Kutn\xE1 Hora", sub: "okres Kutn\xE1 Hora", value: 21642 },
+  { name: "Beroun", sub: "okres Beroun", value: 21521 },
+  { name: "Kop\u0159ivnice", sub: "okres Nov\xFD Ji\u010D\xEDn", value: 21374 },
+  { name: "Vy\u0161kov", sub: "okres Vy\u0161kov", value: 20645 },
+  { name: "Jind\u0159ich\u016Fv Hradec", sub: "okres Jind\u0159ich\u016Fv Hradec", value: 20540 },
+  { name: "\u017D\u010F\xE1r nad S\xE1zavou", sub: "okres \u017D\u010F\xE1r nad S\xE1zavou", value: 20404 },
+  { name: "Bohum\xEDn", sub: "okres Karvin\xE1", value: 20315 },
+  { name: "Brand\xFDs nad Labem-Star\xE1 Boleslav", sub: "okres Praha-v\xFDchod", value: 20313 },
+  { name: "M\u011Bln\xEDk", sub: "okres M\u011Bln\xEDk", value: 20278 },
+  { name: "Blansko", sub: "okres Blansko", value: 20002 },
+  { name: "N\xE1chod", sub: "okres N\xE1chod", value: 19827 },
+  { name: "Jirkov", sub: "okres Chomutov", value: 19240 },
+  { name: "Kralupy nad Vltavou", sub: "okres M\u011Bln\xEDk", value: 19005 },
+  { name: "\u017Datec", sub: "okres Louny", value: 18959 },
+  { name: "Kada\u0148", sub: "okres Chomutov", value: 18090 },
+  { name: "Louny", sub: "okres Louny", value: 18068 },
+  { name: "Hranice", sub: "okres P\u0159erov", value: 17969 },
+  { name: "Otrokovice", sub: "okres Zl\xEDn", value: 17401 },
+  { name: "\u0158\xED\u010Dany", sub: "okres Praha-v\xFDchod", value: 17143 },
+  { name: "Bene\u0161ov", sub: "okres Bene\u0161ov", value: 17043 },
+  { name: "Slan\xFD", sub: "okres Kladno", value: 16937 },
+  { name: "Uhersk\xFD Brod", sub: "okres Uhersk\xE9 Hradi\u0161t\u011B", value: 16367 },
+  { name: "Neratovice", sub: "okres M\u011Bln\xEDk", value: 16360 },
+  { name: "Pelh\u0159imov", sub: "okres Pelh\u0159imov", value: 16206 },
+  { name: "Ji\u010D\xEDn", sub: "okres Ji\u010D\xEDn", value: 16101 },
+  { name: "Svitavy", sub: "okres Svitavy", value: 16073 },
+  { name: "Ro\u017Enov pod Radho\u0161t\u011Bm", sub: "okres Vset\xEDn", value: 16063 },
+  { name: "Rakovn\xEDk", sub: "okres Rakovn\xEDk", value: 15682 },
+  { name: "Ostrov", sub: "okres Karlovy Vary", value: 15681 },
+  { name: "Nymburk", sub: "okres Nymburk", value: 15642 },
+  { name: "Dv\u016Fr Kr\xE1lov\xE9 nad Labem", sub: "okres Trutnov", value: 15322 },
+  { name: "Pod\u011Bbrady", sub: "okres Nymburk", value: 15232 },
+  { name: "Brunt\xE1l", sub: "okres Brunt\xE1l", value: 15037 },
+  { name: "\u010Cesk\xE1 T\u0159ebov\xE1", sub: "okres \xDAst\xED nad Orlic\xED", value: 15010 },
+  { name: "Varnsdorf", sub: "okres D\u011B\u010D\xEDn", value: 14704 },
+  { name: "Turnov", sub: "okres Semily", value: 14577 },
+  { name: "B\xEDlina", sub: "okres Teplice", value: 14497 },
+  { name: "Rokycany", sub: "okres Rokycany", value: 14381 },
+  { name: "Milovice", sub: "okres Nymburk", value: 14270 },
+  { name: "Tachov", sub: "okres Tachov", value: 14097 },
+  { name: "Kl\xE1\u0161terec nad Oh\u0159\xED", sub: "okres Chomutov", value: 14068 },
+  { name: "Mari\xE1nsk\xE9 L\xE1zn\u011B", sub: "okres Cheb", value: 14052 },
+  { name: "\xDAst\xED nad Orlic\xED", sub: "okres \xDAst\xED nad Orlic\xED", value: 14011 },
+  { name: "Hlu\u010D\xEDn", sub: "okres Opava", value: 13352 },
+  { name: "Z\xE1b\u0159eh", sub: "okres \u0160umperk", value: 13320 },
+  { name: "\u0160ternberk", sub: "okres Olomouc", value: 13239 },
+  { name: "\u010Cesk\xFD Krumlov", sub: "okres \u010Cesk\xFD Krumlov", value: 12797 },
+  { name: "Krupka", sub: "okres Teplice", value: 12793 },
+  { name: "A\u0161", sub: "okres Cheb", value: 12684 },
+  { name: "Roudnice nad Labem", sub: "okres Litom\u011B\u0159ice", value: 12668 },
+  { name: "Chodov", sub: "okres Sokolov", value: 12609 },
+  { name: "Vysok\xE9 M\xFDto", sub: "okres \xDAst\xED nad Orlic\xED", value: 12560 },
+  { name: "Boskovice", sub: "okres Blansko", value: 12508 },
+  { name: "Jarom\u011B\u0159", sub: "okres N\xE1chod", value: 12483 },
+  { name: "\u010Cel\xE1kovice", sub: "okres Praha-v\xFDchod", value: 12474 },
+  { name: "Vrchlab\xED", sub: "okres Trutnov", value: 12102 },
+  { name: "Ku\u0159im", sub: "okres Brno-venkov", value: 11860 },
+  { name: "Hole\u0161ov", sub: "okres Krom\u011B\u0159\xED\u017E", value: 11616 },
+  { name: "Velk\xE9 Mezi\u0159\xED\u010D\xED", sub: "okres \u017D\u010F\xE1r nad S\xE1zavou", value: 11608 },
+  { name: "Humpolec", sub: "okres Pelh\u0159imov", value: 11522 },
+  { name: "Vla\u0161im", sub: "okres Bene\u0161ov", value: 11434 },
+  { name: "Rychnov nad Kn\u011B\u017Enou", sub: "okres Rychnov nad Kn\u011B\u017Enou", value: 11420 },
+  { name: "Nov\xFD Bor", sub: "okres \u010Cesk\xE1 L\xEDpa", value: 11318 },
+  { name: "Uni\u010Dov", sub: "okres Olomouc", value: 11237 },
+  { name: "Doma\u017Elice", sub: "okres Doma\u017Elice", value: 11133 },
+  { name: "Prachatice", sub: "okres Prachatice", value: 11119 },
+  { name: "Rumburk", sub: "okres D\u011B\u010D\xEDn", value: 10815 },
+  { name: "Su\u0161ice", sub: "okres Klatovy", value: 10740 },
+  { name: "Kyjov", sub: "okres Hodon\xEDn", value: 10645 },
+  { name: "Vesel\xED nad Moravou", sub: "okres Hodon\xEDn", value: 10623 },
+  { name: "Kr\xE1l\u016Fv Dv\u016Fr", sub: "okres Beroun", value: 10598 },
+  { name: "Fren\u0161t\xE1t pod Radho\u0161t\u011Bm", sub: "okres Nov\xFD Ji\u010D\xEDn", value: 10554 },
+  { name: "Jesenice", sub: "okres Praha-z\xE1pad", value: 10460 },
+  { name: "Jesen\xEDk", sub: "okres Jesen\xEDk", value: 10456 },
+  { name: "Litomy\u0161l", sub: "okres Svitavy", value: 10448 },
+  { name: "\u010C\xE1slav", sub: "okres Kutn\xE1 Hora", value: 10399 },
+  { name: "P\u0159elou\u010D", sub: "okres Pardubice", value: 10203 },
+  { name: "Lys\xE1 nad Labem", sub: "okres Nymburk", value: 10004 },
+  { name: "Ivan\u010Dice", sub: "okres Brno-venkov", value: 9898 },
+  { name: "Fr\xFDdlant nad Ostravic\xED", sub: "okres Fr\xFDdek-M\xEDstek", value: 9835 },
+  { name: "Nov\xE9 M\u011Bsto na Morav\u011B", sub: "okres \u017D\u010F\xE1r nad S\xE1zavou", value: 9834 },
+  { name: "Mohelnice", sub: "okres \u0160umperk", value: 9782 },
+  { name: "Lan\u0161kroun", sub: "okres \xDAst\xED nad Orlic\xED", value: 9776 },
+  { name: "Hlinsko", sub: "okres Chrudim", value: 9563 },
+  { name: "Moravsk\xE1 T\u0159ebov\xE1", sub: "okres Svitavy", value: 9550 },
+  { name: "Litovel", sub: "okres Olomouc", value: 9510 },
+  { name: "Stud\xE9nka", sub: "okres Nov\xFD Ji\u010D\xEDn", value: 9302 },
+  { name: "Ti\u0161nov", sub: "okres Brno-venkov", value: 9225 },
+  { name: "Nov\xE9 M\u011Bsto nad Metuj\xED", sub: "okres N\xE1chod", value: 9181 },
+  { name: "Hostivice", sub: "okres Praha-z\xE1pad", value: 9179 },
+  { name: "Chot\u011Bbo\u0159", sub: "okres Havl\xED\u010Dk\u016Fv Brod", value: 9092 },
+  { name: "Roztoky", sub: "okres Praha-z\xE1pad", value: 9088 },
+  { name: "Poli\u010Dka", sub: "okres Svitavy", value: 9051 },
+  { name: "Mnichovo Hradi\u0161t\u011B", sub: "okres Mlad\xE1 Boleslav", value: 9048 },
+  { name: "Nov\xE1 Paka", sub: "okres Ji\u010D\xEDn", value: 8979 },
+  { name: "Dob\u0159\xED\u0161", sub: "okres P\u0159\xEDbram", value: 8870 },
+  { name: "Lovosice", sub: "okres Litom\u011B\u0159ice", value: 8727 },
+  { name: "Duchcov", sub: "okres Teplice", value: 8695 },
+  { name: "Choce\u0148", sub: "okres \xDAst\xED nad Orlic\xED", value: 8641 },
+  { name: "\u0160t\u011Bt\xED", sub: "okres Litom\u011B\u0159ice", value: 8553 },
+  { name: "Ho\u0159ice", sub: "okres Ji\u010D\xEDn", value: 8476 },
+  { name: "P\u0159\xEDbor", sub: "okres Nov\xFD Ji\u010D\xEDn", value: 8298 },
+  { name: "T\u0159ebo\u0148", sub: "okres Jind\u0159ich\u016Fv Hradec", value: 8270 },
+  { name: "\u010Cerven\xFD Kostelec", sub: "okres N\xE1chod", value: 8262 },
+  { name: "Dub\xED", sub: "okres Teplice", value: 8114 },
+  { name: "St\u0159\xEDbro", sub: "okres Tachov", value: 8060 },
+  { name: "Ho\u0159ovice", sub: "okres Beroun", value: 8055 },
+  { name: "Semily", sub: "okres Semily", value: 8022 },
+  { name: "Byst\u0159ice pod Host\xFDnem", sub: "okres Krom\u011B\u0159\xED\u017E", value: 8002 },
+  { name: "Hr\xE1dek nad Nisou", sub: "okres Liberec", value: 8001 },
+  { name: "Lipn\xEDk nad Be\u010Dvou", sub: "okres P\u0159erov", value: 7955 },
+  { name: "Milevsko", sub: "okres P\xEDsek", value: 7950 },
+  { name: "\u0160lapanice", sub: "okres Brno-venkov", value: 7915 },
+  { name: "Ben\xE1tky nad Jizerou", sub: "okres Mlad\xE1 Boleslav", value: 7879 },
+  { name: "Byst\u0159ice nad Pern\u0161tejnem", sub: "okres \u017D\u010F\xE1r nad S\xE1zavou", value: 7871 },
+  { name: "Rychvald", sub: "okres Karvin\xE1", value: 7787 },
+  { name: "T\xFDn nad Vltavou", sub: "okres \u010Cesk\xE9 Bud\u011Bjovice", value: 7774 },
+  { name: "R\xFDma\u0159ov", sub: "okres Brunt\xE1l", value: 7763 },
+  { name: "Nejdek", sub: "okres Karlovy Vary", value: 7733 },
+  { name: "\u010Cerno\u0161ice", sub: "okres Praha-z\xE1pad", value: 7712 },
+  { name: "Mikulov", sub: "okres B\u0159eclav", value: 7577 },
+  { name: "Kaplice", sub: "okres \u010Cesk\xFD Krumlov", value: 7531 },
+  { name: "\xDAvaly", sub: "okres Praha-v\xFDchod", value: 7515 },
+  { name: "\u010Cesk\xFD Brod", sub: "okres Kol\xEDn", value: 7487 },
+  { name: "Vratimov", sub: "okres Ostrava-m\u011Bsto", value: 7434 },
+  { name: "B\xEDlovec", sub: "okres Nov\xFD Ji\u010D\xEDn", value: 7411 },
+  { name: "Pet\u0159vald", sub: "okres Karvin\xE1", value: 7409 },
+  { name: "Vod\u0148any", sub: "okres Strakonice", value: 7383 },
+  { name: "Fr\xFDdlant", sub: "okres Liberec", value: 7379 },
+  { name: "Odry", sub: "okres Nov\xFD Ji\u010D\xEDn", value: 7314 },
+  { name: "Vimperk", sub: "okres Prachatice", value: 7289 },
+  { name: "Slavkov u Brna", sub: "okres Vy\u0161kov", value: 7258 },
+  { name: "Nov\xFD Byd\u017Eov", sub: "okres Hradec Kr\xE1lov\xE9", value: 7224 },
+  { name: "Da\u010Dice", sub: "okres Jind\u0159ich\u016Fv Hradec", value: 7157 },
+  { name: "Letovice", sub: "okres Blansko", value: 7124 },
+  { name: "Broumov", sub: "okres N\xE1chod", value: 7108 },
+  { name: "Moravsk\xE9 Bud\u011Bjovice", sub: "okres T\u0159eb\xED\u010D", value: 7098 },
+  { name: "Sezimovo \xDAst\xED", sub: "okres T\xE1bor", value: 7097 },
+  { name: "Sob\u011Bslav", sub: "okres T\xE1bor", value: 7070 },
+  { name: "Napajedla", sub: "okres Zl\xEDn", value: 7043 },
+  { name: "N\xFD\u0159any", sub: "okres Plze\u0148-sever", value: 6991 },
+  { name: "Bu\u010Dovice", sub: "okres Vy\u0161kov", value: 6891 },
+  { name: "P\u0159e\u0161tice", sub: "okres Plze\u0148-jih", value: 6792 },
+  { name: "Rosice", sub: "okres Brno-venkov", value: 6784 },
+  { name: "Sedl\u010Dany", sub: "okres P\u0159\xEDbram", value: 6767 },
+  { name: "Holice", sub: "okres Pardubice", value: 6761 },
+  { name: "Krava\u0159e", sub: "okres Opava", value: 6689 },
+  { name: "Blatn\xE1", sub: "okres Strakonice", value: 6669 },
+  { name: "\u0160enov", sub: "okres Ostrava-m\u011Bsto", value: 6639 },
+  { name: "Star\xE9 M\u011Bsto", sub: "okres Uhersk\xE9 Hradi\u0161t\u011B", value: 6585 },
+  { name: "Odolena Voda", sub: "okres Praha-v\xFDchod", value: 6547 },
+  { name: "Dobru\u0161ka", sub: "okres Rychnov nad Kn\u011B\u017Enou", value: 6532 },
+  { name: "Vesel\xED nad Lu\u017Enic\xED", sub: "okres T\xE1bor", value: 6515 },
+  { name: "Dob\u0159any", sub: "okres Plze\u0148-jih", value: 6504 },
+  { name: "Kraslice", sub: "okres Sokolov", value: 6432 },
+  { name: "Mn\xED\u0161ek pod Brdy", sub: "okres Praha-z\xE1pad", value: 6432 },
+  { name: "Hul\xEDn", sub: "okres Krom\u011B\u0159\xED\u017E", value: 6414 },
+  { name: "Letohrad", sub: "okres \xDAst\xED nad Orlic\xED", value: 6407 },
+  { name: "Sv\u011Btl\xE1 nad S\xE1zavou", sub: "okres Havl\xED\u010Dk\u016Fv Brod", value: 6394 },
+  { name: "Hustope\u010De", sub: "okres B\u0159eclav", value: 6388 },
+  { name: "Mimo\u0148", sub: "okres \u010Cesk\xE1 L\xEDpa", value: 6387 },
+  { name: "Chrastava", sub: "okres Liberec", value: 6315 },
+  { name: "Podbo\u0159any", sub: "okres Louny", value: 6253 },
+  { name: "Kostelec nad Orlic\xED", sub: "okres Rychnov nad Kn\u011B\u017Enou", value: 6252 },
+  { name: "Dub\u0148any", sub: "okres Hodon\xEDn", value: 6202 },
+  { name: "Slavi\u010D\xEDn", sub: "okres Zl\xEDn", value: 6184 },
+  { name: "T\xFDni\u0161t\u011B nad Orlic\xED", sub: "okres Rychnov nad Kn\u011B\u017Enou", value: 6148 },
+  { name: "Poho\u0159elice", sub: "okres Brno-venkov", value: 6126 },
+  { name: "Hronov", sub: "okres N\xE1chod", value: 6094 },
+  { name: "\u017Delezn\xFD Brod", sub: "okres Jablonec nad Nisou", value: 6043 },
+  { name: "Tanvald", sub: "okres Jablonec nad Nisou", value: 5970 },
+  { name: "Rous\xEDnov", sub: "okres Vy\u0161kov", value: 5962 },
+  { name: "T\u0159ebechovice pod Orebem", sub: "okres Hradec Kr\xE1lov\xE9", value: 5869 },
+  { name: "\u017Damberk", sub: "okres \xDAst\xED nad Orlic\xED", value: 5819 },
+  { name: "T\u0159e\u0161\u0165", sub: "okres Jihlava", value: 5790 },
+  { name: "Mod\u0159ice", sub: "okres Brno-venkov", value: 5755 },
+  { name: "T\xFDnec nad S\xE1zavou", sub: "okres Bene\u0161ov", value: 5752 },
+  { name: "Kojet\xEDn", sub: "okres P\u0159erov", value: 5748 },
+  { name: "Nov\xE9 Stra\u0161ec\xED", sub: "okres Rakovn\xEDk", value: 5686 },
+  { name: "Moravsk\xFD Krumlov", sub: "okres Znojmo", value: 5667 },
+  { name: "Hol\xFD\u0161ov", sub: "okres Plze\u0148-jih", value: 5647 },
+  { name: "\u0160luknov", sub: "okres D\u011B\u010D\xEDn", value: 5629 },
+  { name: "Lomnice nad Popelkou", sub: "okres Semily", value: 5626 },
+  { name: "Hlubok\xE1 nad Vltavou", sub: "okres \u010Cesk\xE9 Bud\u011Bjovice", value: 5626 },
+  { name: "Chlumec nad Cidlinou", sub: "okres Hradec Kr\xE1lov\xE9", value: 5609 },
+  { name: "Franti\u0161kovy L\xE1zn\u011B", sub: "okres Cheb", value: 5607 },
+  { name: "Kunovice", sub: "okres Uhersk\xE9 Hradi\u0161t\u011B", value: 5570 },
+  { name: "Zub\u0159\xED", sub: "okres Vset\xEDn", value: 5561 },
+  { name: "V\xEDtkov", sub: "okres Opava", value: 5508 },
+  { name: "Rudn\xE1", sub: "okres Praha-z\xE1pad", value: 5502 },
+  { name: "Horom\u011B\u0159ice", sub: "okres Praha-z\xE1pad", value: 5496 },
+  { name: "Plan\xE1", sub: "okres Tachov", value: 5493 },
+  { name: "Velk\xE1 B\xEDte\u0161", sub: "okres \u017D\u010F\xE1r nad S\xE1zavou", value: 5482 },
+  { name: "Fulnek", sub: "okres Nov\xFD Ji\u010D\xEDn", value: 5472 },
+  { name: "Hradec nad Moravic\xED", sub: "okres Opava", value: 5459 },
+  { name: "\xDApice", sub: "okres Trutnov", value: 5448 },
+  { name: "Star\xFD Plzenec", sub: "okres Plze\u0148-m\u011Bsto", value: 5403 },
+  { name: "Brumov-Bylnice", sub: "okres Zl\xEDn", value: 5400 },
+  { name: "Jilemnice", sub: "okres Semily", value: 5377 },
+  { name: "Bakov nad Jizerou", sub: "okres Mlad\xE1 Boleslav", value: 5355 },
+  { name: "Stochov", sub: "okres Kladno", value: 5349 },
+  { name: "Doln\xED Lutyn\u011B", sub: "okres Karvin\xE1", value: 5326 },
+  { name: "Str\xE1\u017Enice", sub: "okres Hodon\xEDn", value: 5311 },
+  { name: "Horn\xED Slavkov", sub: "okres Sokolov", value: 5309 },
+  { name: "Unho\u0161\u0165", sub: "okres Kladno", value: 5292 },
+  { name: "Poln\xE1", sub: "okres Jihlava", value: 5277 },
+  { name: "Trhov\xE9 Sviny", sub: "okres \u010Cesk\xE9 Bud\u011Bjovice", value: 5262 },
+  { name: "J\xEDlov\xE9 u Prahy", sub: "okres Praha-z\xE1pad", value: 5262 },
+  { name: "Byst\u0159ice", sub: "okres Fr\xFDdek-M\xEDstek", value: 5260 },
+  { name: "Jablunkov", sub: "okres Fr\xFDdek-M\xEDstek", value: 5257 },
+  { name: "Kosmonosy", sub: "okres Mlad\xE1 Boleslav", value: 5247 },
+  { name: "Kamenice", sub: "okres Praha-v\xFDchod", value: 5187 },
+  { name: "Kdyn\u011B", sub: "okres Doma\u017Elice", value: 5153 },
+  { name: "Tel\u010D", sub: "okres Jihlava", value: 5134 },
+  { name: "Doksy", sub: "okres \u010Cesk\xE1 L\xEDpa", value: 5115 },
+  { name: "Hora\u017E\u010Fovice", sub: "okres Klatovy", value: 5103 },
+  { name: "T\u0159emo\u0161n\xE1", sub: "okres Plze\u0148-sever", value: 5052 },
+  { name: "Hor\u0161ovsk\xFD T\xFDn", sub: "okres Doma\u017Elice", value: 5046 },
+  { name: "\u010Cesk\xE1 Kamenice", sub: "okres D\u011B\u010D\xEDn", value: 5037 },
+  { name: "Luha\u010Dovice", sub: "okres Zl\xEDn", value: 5029 },
+  { name: "\u010Cesk\xE1 Skalice", sub: "okres N\xE1chod", value: 5020 },
+  { name: "Skute\u010D", sub: "okres Chrudim", value: 5020 },
+  { name: "N\xFDrsko", sub: "okres Klatovy", value: 5011 }
+];
+var STATY = [
+  { name: "Indie", sub: "", value: 1450935791 },
+  { name: "\u010C\xEDna", sub: "", value: 1408975e3 },
+  { name: "Spojen\xE9 st\xE1ty americk\xE9", sub: "", value: 340003797 },
+  { name: "Indon\xE9sie", sub: "", value: 283487931 },
+  { name: "P\xE1kist\xE1n", sub: "", value: 251269164 },
+  { name: "Nig\xE9rie", sub: "", value: 232679478 },
+  { name: "Braz\xEDlie", sub: "", value: 211998573 },
+  { name: "Banglad\xE9\u0161", sub: "", value: 173562364 },
+  { name: "Rusko", sub: "", value: 143669648 },
+  { name: "Etiopie", sub: "", value: 132059767 },
+  { name: "Mexiko", sub: "", value: 130861007 },
+  { name: "Japonsko", sub: "", value: 123975371 },
+  { name: "Egypt", sub: "", value: 116538258 },
+  { name: "Filip\xEDny", sub: "", value: 115843670 },
+  { name: "Kon\u017Esk\xE1 demokratick\xE1 republika", sub: "", value: 109276265 },
+  { name: "Vietnam", sub: "", value: 100987686 },
+  { name: "\xCDr\xE1n", sub: "", value: 91567738 },
+  { name: "Turecko", sub: "", value: 85518661 },
+  { name: "N\u011Bmecko", sub: "", value: 83516593 },
+  { name: "Thajsko", sub: "", value: 71668011 },
+  { name: "Spojen\xE9 kr\xE1lovstv\xED", sub: "", value: 69281e3 },
+  { name: "Tanzanie", sub: "", value: 68560157 },
+  { name: "Francie", sub: "", value: 68551653 },
+  { name: "Jihoafrick\xE1 republika", sub: "", value: 64007187 },
+  { name: "It\xE1lie", sub: "", value: 58952704 },
+  { name: "Ke\u0148a", sub: "", value: 56432944 },
+  { name: "Myanmar", sub: "", value: 54500091 },
+  { name: "Kolumbie", sub: "", value: 52886363 },
+  { name: "Ji\u017En\xED Korea", sub: "", value: 51751065 },
+  { name: "S\xFAd\xE1n", sub: "", value: 50448963 },
+  { name: "Uganda", sub: "", value: 50015092 },
+  { name: "\u0160pan\u011Blsko", sub: "", value: 48848840 },
+  { name: "Al\u017E\xEDrsko", sub: "", value: 46814308 },
+  { name: "Ir\xE1k", sub: "", value: 46042015 },
+  { name: "Argentina", sub: "", value: 45696159 },
+  { name: "Afgh\xE1nist\xE1n", sub: "", value: 42647492 },
+  { name: "Kanada", sub: "", value: 41262329 },
+  { name: "Jemen", sub: "", value: 40583164 },
+  { name: "Maroko", sub: "", value: 38081173 },
+  { name: "Ukrajina", sub: "", value: 37860221 },
+  { name: "Polsko", sub: "", value: 36559233 },
+  { name: "Uzbekist\xE1n", sub: "", value: 36361859 },
+  { name: "Malajsie", sub: "", value: 35557673 },
+  { name: "Sa\xFAdsk\xE1 Ar\xE1bie", sub: "", value: 35300280 },
+  { name: "Mosambik", sub: "", value: 34631766 },
+  { name: "Ghana", sub: "", value: 34427414 },
+  { name: "Peru", sub: "", value: 34217848 },
+  { name: "Madagaskar", sub: "", value: 31964956 },
+  { name: "Pob\u0159e\u017E\xED slonoviny", sub: "", value: 31934230 },
+  { name: "Nep\xE1l", sub: "", value: 29651054 },
+  { name: "Kamerun", sub: "", value: 29123744 },
+  { name: "Venezuela", sub: "", value: 28405543 },
+  { name: "Austr\xE1lie", sub: "", value: 27194286 },
+  { name: "Niger", sub: "", value: 27032412 },
+  { name: "Severn\xED Korea", sub: "", value: 26498823 },
+  { name: "S\xFDrie", sub: "", value: 24672760 },
+  { name: "Mali", sub: "", value: 24478595 },
+  { name: "Burkina Faso", sub: "", value: 23548781 },
+  { name: "Sr\xED Lanka", sub: "", value: 21916e3 },
+  { name: "Malawi", sub: "", value: 21655286 },
+  { name: "Zambie", sub: "", value: 21314956 },
+  { name: "Kazachst\xE1n", sub: "", value: 20592571 },
+  { name: "\u010Cad", sub: "", value: 20299123 },
+  { name: "Chile", sub: "", value: 19764771 },
+  { name: "Rumunsko", sub: "", value: 19051804 },
+  { name: "Som\xE1lsko", sub: "", value: 19009151 },
+  { name: "Senegal", sub: "", value: 18501984 },
+  { name: "Guatemala", sub: "", value: 18406359 },
+  { name: "Ekv\xE1dor", sub: "", value: 18135478 },
+  { name: "Nizozemsk\xE9 kr\xE1lovstv\xED", sub: "", value: 17993485 },
+  { name: "Kambod\u017Ea", sub: "", value: 17638801 },
+  { name: "Zimbabwe", sub: "", value: 16634373 },
+  { name: "Guinea", sub: "", value: 14754785 },
+  { name: "Benin", sub: "", value: 14462724 },
+  { name: "Rwanda", sub: "", value: 14256567 },
+  { name: "Burundi", sub: "", value: 14047786 },
+  { name: "Bol\xEDvie", sub: "", value: 12413315 },
+  { name: "Tunisko", sub: "", value: 12277109 },
+  { name: "Ji\u017En\xED S\xFAd\xE1n", sub: "", value: 11943408 },
+  { name: "Belgie", sub: "", value: 11858610 },
+  { name: "Haiti", sub: "", value: 11772557 },
+  { name: "Jord\xE1nsko", sub: "", value: 11552876 },
+  { name: "Dominik\xE1nsk\xE1 republika", sub: "", value: 11427557 },
+  { name: "Spojen\xE9 arabsk\xE9 emir\xE1ty", sub: "", value: 10986400 },
+  { name: "Kuba", sub: "", value: 10979783 },
+  { name: "\u010Cesko", sub: "", value: 10905028 },
+  { name: "Honduras", sub: "", value: 10825703 },
+  { name: "Portugalsko", sub: "", value: 10694681 },
+  { name: "T\xE1d\u017Eikist\xE1n", sub: "", value: 10590927 },
+  { name: "Papua Nov\xE1 Guinea", sub: "", value: 10576502 },
+  { name: "\u0160v\xE9dsko", sub: "", value: 10569709 },
+  { name: "\u0158ecko", sub: "", value: 10405134 },
+  { name: "\xC1zerb\xE1jd\u017E\xE1n", sub: "", value: 10202830 },
+  { name: "Izrael", sub: "", value: 10002200 },
+  { name: "Ma\u010Farsko", sub: "", value: 9562065 },
+  { name: "Rakousko", sub: "", value: 9177982 },
+  { name: "B\u011Blorusko", sub: "", value: 9132629 },
+  { name: "\u0160v\xFDcarsko", sub: "", value: 9005582 },
+  { name: "Sierra Leone", sub: "", value: 8642022 },
+  { name: "Togo", sub: "", value: 8406558 },
+  { name: "Laos", sub: "", value: 7769819 },
+  { name: "Turkmenist\xE1n", sub: "", value: 7494498 },
+  { name: "Libye", sub: "", value: 7381023 },
+  { name: "Kyrgyzst\xE1n", sub: "", value: 7221868 },
+  { name: "Paraguay", sub: "", value: 6929153 },
+  { name: "Nikaragua", sub: "", value: 6916140 },
+  { name: "Srbsko", sub: "", value: 6586476 },
+  { name: "Bulharsko", sub: "", value: 6441421 },
+  { name: "Salvador", sub: "", value: 6338193 },
+  { name: "Kon\u017Esk\xE1 republika", sub: "", value: 6332961 },
+  { name: "Singapur", sub: "", value: 6036860 },
+  { name: "Libanon", sub: "", value: 5805962 },
+  { name: "Finsko", sub: "", value: 5619911 },
+  { name: "Lib\xE9rie", sub: "", value: 5612817 },
+  { name: "Norsko", sub: "", value: 5572279 },
+  { name: "Slovensko", sub: "", value: 5422069 },
+  { name: "Irsko", sub: "", value: 5395790 },
+  { name: "St\u0159edoafrick\xE1 republika", sub: "", value: 5330690 },
+  { name: "Nov\xFD Z\xE9land", sub: "", value: 529e4 },
+  { name: "St\xE1t Palestina", sub: "", value: 5289152 },
+  { name: "Om\xE1n", sub: "", value: 5281538 },
+  { name: "Maurit\xE1nie", sub: "", value: 5169395 },
+  { name: "Kostarika", sub: "", value: 5129910 },
+  { name: "Kuvajt", sub: "", value: 4897263 },
+  { name: "Panama", sub: "", value: 4515577 },
+  { name: "Chorvatsko", sub: "", value: 3866200 },
+  { name: "Gruzie", sub: "", value: 3812518 },
+  { name: "Eritrea", sub: "", value: 3535603 },
+  { name: "Mongolsko", sub: "", value: 3524788 },
+  { name: "Uruguay", sub: "", value: 3386588 },
+  { name: "Bosna a Hercegovina", sub: "", value: 3164253 },
+  { name: "Arm\xE9nie", sub: "", value: 3033500 },
+  { name: "Namibie", sub: "", value: 3030131 },
+  { name: "Litva", sub: "", value: 2888278 },
+  { name: "Katar", sub: "", value: 2857822 },
+  { name: "Jamajka", sub: "", value: 2839175 },
+  { name: "Gambie", sub: "", value: 2759988 },
+  { name: "Gabon", sub: "", value: 2538952 },
+  { name: "Botswana", sub: "", value: 2521139 },
+  { name: "Moldavsko", sub: "", value: 2402306 },
+  { name: "Alb\xE1nie", sub: "", value: 2377128 },
+  { name: "Lesotho", sub: "", value: 2337423 },
+  { name: "Guinea-Bissau", sub: "", value: 2201352 },
+  { name: "Slovinsko", sub: "", value: 2127400 },
+  { name: "Rovn\xEDkov\xE1 Guinea", sub: "", value: 1892516 },
+  { name: "Loty\u0161sko", sub: "", value: 1866124 },
+  { name: "Severn\xED Makedonie", sub: "", value: 1824359 },
+  { name: "Bahrajn", sub: "", value: 1588670 },
+  { name: "V\xFDchodn\xED Timor", sub: "", value: 1400638 },
+  { name: "Estonsko", sub: "", value: 1372341 },
+  { name: "Trinidad a Tobago", sub: "", value: 1368333 },
+  { name: "Kypr", sub: "", value: 1358282 },
+  { name: "Mauricius", sub: "", value: 1245779 },
+  { name: "Svazijsko", sub: "", value: 1242822 },
+  { name: "D\u017Eibutsko", sub: "", value: 1168722 },
+  { name: "Fid\u017Ei", sub: "", value: 928784 },
+  { name: "Komory", sub: "", value: 866628 },
+  { name: "Guyana", sub: "", value: 831087 },
+  { name: "\u0160alomounovy ostrovy", sub: "", value: 819198 },
+  { name: "Bh\xFAt\xE1n", sub: "", value: 791524 },
+  { name: "Lucembursko", sub: "", value: 677012 },
+  { name: "Surinam", sub: "", value: 634431 },
+  { name: "\u010Cern\xE1 Hora", sub: "", value: 623525 },
+  { name: "Malta", sub: "", value: 568847 },
+  { name: "Maledivy", sub: "", value: 527799 },
+  { name: "Kapverdy", sub: "", value: 524877 },
+  { name: "Brunej", sub: "", value: 462721 },
+  { name: "Belize", sub: "", value: 417072 },
+  { name: "Bahamy", sub: "", value: 401283 },
+  { name: "Island", sub: "", value: 386506 },
+  { name: "Vanuatu", sub: "", value: 327777 },
+  { name: "Barbados", sub: "", value: 282467 },
+  { name: "Svat\xFD Tom\xE1\u0161 a Princ\u016Fv ostrov", sub: "", value: 235536 },
+  { name: "Samoa", sub: "", value: 218019 },
+  { name: "Svat\xE1 Lucie", sub: "", value: 179744 },
+  { name: "Kiribati", sub: "", value: 134518 },
+  { name: "Seychely", sub: "", value: 121354 },
+  { name: "Grenada", sub: "", value: 117207 },
+  { name: "Mikron\xE9sie", sub: "", value: 113160 },
+  { name: "Tonga", sub: "", value: 104175 },
+  { name: "Svat\xFD Vincenc a Grenadiny", sub: "", value: 100616 },
+  { name: "Antigua a Barbuda", sub: "", value: 93772 },
+  { name: "Andorra", sub: "", value: 81938 },
+  { name: "Dominika", sub: "", value: 66205 },
+  { name: "Svat\xFD Kry\u0161tof a Nevis", sub: "", value: 46843 },
+  { name: "Lichten\u0161tejnsko", sub: "", value: 40450 },
+  { name: "Monako", sub: "", value: 38631 },
+  { name: "Marshallovy ostrovy", sub: "", value: 37548 },
+  { name: "San Marino", sub: "", value: 33977 },
+  { name: "Palau", sub: "", value: 17695 },
+  { name: "Nauru", sub: "", value: 11947 },
+  { name: "Tuvalu", sub: "", value: 9646 }
+];
+
+// apps/api/src/quiz/games/vic-min.ts
+var DAILY_PAIRS = 30;
+var FREE_PAIRS = 150;
+var MIN_RATIO = 1.03;
+var MAX_RATIO = 8;
+var pool = (category) => category === "obce" ? OBCE : STATY;
+function ratio(a, b) {
+  return a >= b ? a / b : b / a;
+}
+function buildChain(items, length, rng) {
+  const order = rng.shuffle(items.map((_, i) => i));
+  const used = /* @__PURE__ */ new Set();
+  const chain = [order[0]];
+  used.add(order[0]);
+  while (chain.length < length && used.size < items.length) {
+    const current = items[chain[chain.length - 1]].value;
+    const wantBigger = rng.next() < 0.5;
+    const fits = (i, strict) => {
+      if (used.has(i)) return false;
+      const r = ratio(items[i].value, current);
+      if (r < MIN_RATIO) return false;
+      if (!strict) return true;
+      return r <= MAX_RATIO && items[i].value > current === wantBigger;
+    };
+    const next = order.find((i) => fits(i, true)) ?? order.find((i) => fits(i, false) && ratio(items[i].value, current) <= MAX_RATIO) ?? order.find((i) => fits(i, false));
+    if (next === void 0) break;
+    chain.push(next);
+    used.add(next);
+  }
+  return chain;
+}
+var card = (item, withValue) => ({
+  name: item.name,
+  sub: item.sub,
+  ...withValue ? { value: item.value } : {}
+});
+function roundOf(state) {
+  const items = pool(state.category);
+  return {
+    category: state.category,
+    question: state.category === "obce" ? "Kter\xE1 obec m\xE1 v\xEDc obyvatel?" : "Kter\xFD st\xE1t m\xE1 v\xEDc obyvatel?",
+    index: state.pos,
+    total: state.chain.length - 1,
+    // Levá karta už byla odhalená v minulém kole, takže její číslo nic neprozradí.
+    a: card(items[state.chain[state.pos]], true),
+    b: card(items[state.chain[state.pos + 1]], false)
+  };
+}
+var vicMin = {
+  slug: "vic-min",
+  maxSteps: FREE_PAIRS,
+  start({ mode, day, rng }) {
+    const dayIndex = Math.floor(Date.parse(`${day}T00:00:00Z`) / 864e5);
+    const category = mode === "denni" ? dayIndex % 2 === 0 ? "obce" : "staty" : rng.next() < 0.5 ? "obce" : "staty";
+    const length = (mode === "denni" ? DAILY_PAIRS : FREE_PAIRS) + 1;
+    const state = { category, chain: buildChain(pool(category), length, rng), pos: 0, score: 0, over: false };
+    return { state, round: roundOf(state) };
+  },
+  current: (state) => state.over ? null : roundOf(state),
+  answer(state, guess) {
+    if (state.over) return { error: "Hra u\u017E skon\u010Dila." };
+    if (guess !== "a" && guess !== "b") return { error: "Vyber jednu z karet." };
+    const items = pool(state.category);
+    const a = items[state.chain[state.pos]];
+    const b = items[state.chain[state.pos + 1]];
+    const correct = (a.value > b.value ? "a" : "b") === guess;
+    const next = { ...state, pos: state.pos + 1, score: state.score + (correct ? 1 : 0) };
+    next.over = !correct || next.pos >= state.chain.length - 1;
+    return {
+      state: next,
+      score: next.score,
+      done: next.over,
+      reveal: {
+        correct,
+        a: a.value,
+        b: b.value,
+        source: state.category === "obce" ? OBCE_ZDROJ : STATY_ZDROJ
+      },
+      round: next.over ? void 0 : roundOf(next)
+    };
+  }
+};
+
+// apps/api/src/quiz/png.ts
+var import_node_zlib = require("node:zlib");
+function createRaster(width, height, background) {
+  const data = new Uint8Array(width * height * 4);
+  for (let i = 0; i < width * height; i++) {
+    data[i * 4] = background[0];
+    data[i * 4 + 1] = background[1];
+    data[i * 4 + 2] = background[2];
+    data[i * 4 + 3] = 255;
+  }
+  return { width, height, data };
+}
+function blend(r, x, y, color, alpha) {
+  if (alpha <= 0 || x < 0 || y < 0 || x >= r.width || y >= r.height) return;
+  const i = (y * r.width + x) * 4;
+  const a = Math.min(1, alpha);
+  r.data[i] = Math.round(r.data[i] * (1 - a) + color[0] * a);
+  r.data[i + 1] = Math.round(r.data[i + 1] * (1 - a) + color[1] * a);
+  r.data[i + 2] = Math.round(r.data[i + 2] * (1 - a) + color[2] * a);
+}
+function fillCircle(r, cx, cy, radius, color) {
+  const x0 = Math.floor(cx - radius - 1);
+  const x1 = Math.ceil(cx + radius + 1);
+  const y0 = Math.floor(cy - radius - 1);
+  const y1 = Math.ceil(cy + radius + 1);
+  for (let y = y0; y <= y1; y++) {
+    for (let x = x0; x <= x1; x++) {
+      const d = Math.hypot(x + 0.5 - cx, y + 0.5 - cy);
+      blend(r, x, y, color, radius + 0.5 - d);
+    }
+  }
+}
+function inside(poly, x, y) {
+  let hit = false;
+  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+    const [xi, yi] = poly[i];
+    const [xj, yj] = poly[j];
+    if (yi > y !== yj > y && x < (xj - xi) * (y - yi) / (yj - yi) + xi) hit = !hit;
+  }
+  return hit;
+}
+function fillPolygon(r, poly, color) {
+  const xs = poly.map((p2) => p2[0]);
+  const ys = poly.map((p2) => p2[1]);
+  const x0 = Math.floor(Math.min(...xs));
+  const x1 = Math.ceil(Math.max(...xs));
+  const y0 = Math.floor(Math.min(...ys));
+  const y1 = Math.ceil(Math.max(...ys));
+  for (let y = y0; y <= y1; y++) {
+    for (let x = x0; x <= x1; x++) {
+      let covered = 0;
+      for (let sy = 0; sy < 4; sy++) {
+        for (let sx = 0; sx < 4; sx++) {
+          if (inside(poly, x + (sx + 0.5) / 4, y + (sy + 0.5) / 4)) covered++;
+        }
+      }
+      if (covered) blend(r, x, y, color, covered / 16);
+    }
+  }
+}
+var CRC_TABLE = (() => {
+  const table = new Uint32Array(256);
+  for (let n = 0; n < 256; n++) {
+    let c = n;
+    for (let k = 0; k < 8; k++) c = c & 1 ? 3988292384 ^ c >>> 1 : c >>> 1;
+    table[n] = c >>> 0;
+  }
+  return table;
+})();
+function crc32(bytes) {
+  let c = 4294967295;
+  for (const b of bytes) c = CRC_TABLE[(c ^ b) & 255] ^ c >>> 8;
+  return (c ^ 4294967295) >>> 0;
+}
+function chunk(type, payload) {
+  const out = Buffer.alloc(12 + payload.length);
+  out.writeUInt32BE(payload.length, 0);
+  out.write(type, 4, "ascii");
+  Buffer.from(payload).copy(out, 8);
+  out.writeUInt32BE(crc32(out.subarray(4, 8 + payload.length)), 8 + payload.length);
+  return out;
+}
+function encodePng(r) {
+  const stride = r.width * 3 + 1;
+  const raw = Buffer.alloc(stride * r.height);
+  for (let y = 0; y < r.height; y++) {
+    raw[y * stride] = 0;
+    for (let x = 0; x < r.width; x++) {
+      const i = (y * r.width + x) * 4;
+      const o = y * stride + 1 + x * 3;
+      raw[o] = r.data[i];
+      raw[o + 1] = r.data[i + 1];
+      raw[o + 2] = r.data[i + 2];
+    }
+  }
+  const header = Buffer.alloc(13);
+  header.writeUInt32BE(r.width, 0);
+  header.writeUInt32BE(r.height, 4);
+  header[8] = 8;
+  header[9] = 2;
+  return Buffer.concat([
+    Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]),
+    chunk("IHDR", header),
+    chunk("IDAT", (0, import_node_zlib.deflateSync)(raw, { level: 6 })),
+    chunk("IEND", new Uint8Array(0))
+  ]);
+}
+
+// apps/api/src/quiz/games/pocet.ts
+var ROUNDS = 5;
+var IMAGE_SIZE = 480;
+var REFETCH_MS = 5e3;
+var ANSWER_DEADLINE_MS = 6e4;
+var RANGES = [[10, 40], [30, 90], [60, 180], [120, 320], [200, 500]];
+var SHAPES = ["kolecko", "ctverec", "trojuhelnik", "hvezda"];
+var NOUN = {
+  kolecko: "kole\u010Dek",
+  ctverec: "\u010Dtvere\u010Dk\u016F",
+  trojuhelnik: "troj\xFAheln\xED\u010Dk\u016F",
+  hvezda: "hv\u011Bzdi\u010Dek"
+};
+var PALETTES = [
+  { bg: [17, 19, 24], colors: [[16, 185, 129], [52, 211, 153]] },
+  { bg: [24, 20, 37], colors: [[251, 191, 36], [249, 115, 22], [244, 63, 94]] },
+  { bg: [12, 26, 38], colors: [[96, 165, 250], [34, 211, 238]] },
+  { bg: [32, 24, 20], colors: [[244, 114, 182], [167, 139, 250], [129, 140, 248]] },
+  { bg: [238, 236, 228], colors: [[39, 42, 48], [194, 65, 12]] },
+  { bg: [20, 33, 24], colors: [[163, 230, 53], [251, 191, 36]] }
+];
+function logInt(rng, min, max) {
+  return Math.round(Math.exp(rng.range(Math.log(min), Math.log(max + 1)))) || min;
+}
+function makeRounds(rng) {
+  return RANGES.map(([min, max], i) => ({
+    seed: `${rng.u32()}:${i}`,
+    count: Math.min(max, logInt(rng, min, max)),
+    shape: rng.pick(SHAPES),
+    palette: rng.int(0, PALETTES.length),
+    clustered: rng.chance(0.4),
+    // Překrývání až od třetího kola, ať začátek není schovávaná.
+    overlap: i >= 2 && rng.chance(0.35)
+  }));
+}
+function shapePolygon(shape, cx, cy, r, angle) {
+  const points = [];
+  const add = (a, radius) => points.push([cx + Math.cos(a) * radius, cy + Math.sin(a) * radius]);
+  if (shape === "ctverec") for (let k = 0; k < 4; k++) add(angle + k * Math.PI / 2, r * 1.15);
+  if (shape === "trojuhelnik") for (let k = 0; k < 3; k++) add(angle + k * 2 * Math.PI / 3, r * 1.3);
+  if (shape === "hvezda") for (let k = 0; k < 10; k++) add(angle + k * Math.PI / 5, k % 2 ? r * 0.55 : r * 1.35);
+  return points;
+}
+function drawRound(round) {
+  const rng = createRng(round.seed);
+  const palette = PALETTES[round.palette];
+  const raster = createRaster(IMAGE_SIZE, IMAGE_SIZE, palette.bg);
+  const fill = round.overlap ? 0.5 : 0.3;
+  const radius = Math.max(5, Math.min(30, Math.sqrt(IMAGE_SIZE * IMAGE_SIZE * fill / round.count / Math.PI)));
+  const margin = radius * 1.4 + 4;
+  const span = IMAGE_SIZE - 2 * margin;
+  const centers = round.clustered ? Array.from({ length: rng.int(3, 7) }, () => [margin + rng.next() * span, margin + rng.next() * span]) : [];
+  const candidate = () => {
+    if (!centers.length) return [margin + rng.next() * span, margin + rng.next() * span];
+    const [cx, cy] = rng.pick(centers);
+    const u = Math.max(1e-6, rng.next());
+    const v = rng.next();
+    const d = Math.sqrt(-2 * Math.log(u)) * IMAGE_SIZE * 0.11;
+    const x = cx + d * Math.cos(2 * Math.PI * v);
+    const y = cy + d * Math.sin(2 * Math.PI * v);
+    return [Math.min(IMAGE_SIZE - margin, Math.max(margin, x)), Math.min(IMAGE_SIZE - margin, Math.max(margin, y))];
+  };
+  const placed = [];
+  const minDist = radius * 2.3;
+  for (let n = 0; n < round.count; n++) {
+    let spot = candidate();
+    if (!round.overlap) {
+      for (let attempt = 0; attempt < 80; attempt++) {
+        if (placed.every(([px, py]) => Math.hypot(px - spot[0], py - spot[1]) >= minDist)) break;
+        spot = candidate();
+      }
+    }
+    placed.push(spot);
+  }
+  for (const [x, y] of placed) {
+    const color = rng.pick(palette.colors);
+    const r = radius * rng.range(0.85, 1.1);
+    if (round.shape === "kolecko") fillCircle(raster, x, y, r, color);
+    else fillPolygon(raster, shapePolygon(round.shape, x, y, r, rng.range(0, Math.PI * 2)), color);
+  }
+  return raster;
+}
+var roundOf2 = (state) => {
+  const round = state.rounds[state.pos];
+  return {
+    index: state.pos,
+    total: state.rounds.length,
+    question: `Kolik je na obr\xE1zku ${NOUN[round.shape]}?`,
+    seconds: 5
+  };
+};
+var pocet = {
+  slug: "pocet",
+  maxSteps: ROUNDS,
+  start({ rng }) {
+    const state = { rounds: makeRounds(rng), pos: 0, score: 0, shownAt: null, results: [] };
+    return { state, round: roundOf2(state) };
+  },
+  current: (state) => state.pos >= state.rounds.length ? null : roundOf2(state),
+  media(state, now) {
+    if (state.pos >= state.rounds.length) return { error: "Hra u\u017E skon\u010Dila.", status: 409 };
+    if (state.shownAt !== null && now - state.shownAt > REFETCH_MS) {
+      return { error: "Obr\xE1zek tohohle kola u\u017E jsi vid\u011Bl.", status: 410 };
+    }
+    const body = encodePng(drawRound(state.rounds[state.pos]));
+    return { state: { ...state, shownAt: state.shownAt ?? now }, body, type: "image/png" };
+  },
+  answer(state, guess, now) {
+    if (state.pos >= state.rounds.length) return { error: "Hra u\u017E skon\u010Dila." };
+    if (state.shownAt === null) return { error: "Nejd\u0159\xEDv se pod\xEDvej na obr\xE1zek." };
+    if (typeof guess !== "number" || !Number.isInteger(guess) || guess < 1 || guess > 9999) {
+      return { error: "Napi\u0161 \u010D\xEDslo od 1 do 9 999." };
+    }
+    const answer = state.rounds[state.pos].count;
+    const late = now - state.shownAt > ANSWER_DEADLINE_MS;
+    const points = late ? 0 : ratioScore(guess, answer);
+    const result = { guess, answer, points, square: late ? "\u2B1B" : ratioSquare(guess, answer) };
+    const next = {
+      ...state,
+      pos: state.pos + 1,
+      score: state.score + points,
+      shownAt: null,
+      results: [...state.results, result]
+    };
+    const done = next.pos >= next.rounds.length;
+    return {
+      state: next,
+      score: next.score,
+      done,
+      reveal: { ...result, late },
+      round: done ? void 0 : roundOf2(next)
+    };
+  },
+  summary: (state) => ({ results: state.results, max: state.rounds.length * 100 })
+};
+
+// apps/api/src/quiz/data/spojky.ts
+var s = (id, groups, past) => ({ id, groups, ...past ? { past } : {} });
+var SADY = [
+  s("s01", [
+    ["Kv\u011Btiny", ["r\u016F\u017Ee", "tulip\xE1n", "kopretina", "pivo\u0148ka"]],
+    ["Sladkovodn\xED ryby", ["kapr", "\u0161tika", "cand\xE1t", "okoun"]],
+    ["\u010C\xE1sti auta", ["volant", "kapota", "blatn\xEDk", "v\xFDfuk"]],
+    ["Schovan\xE9 zv\xED\u0159e", ["levandule", "raketa", "kosmonaut", "pesimista"]]
+  ], "levandule"),
+  s("s02", [
+    ["Dny v t\xFDdnu", ["pond\u011Bl\xED", "\xFAter\xFD", "\u010Dtvrtek", "ned\u011Ble"]],
+    ["M\u011Bs\xEDce", ["leden", "b\u0159ezen", "kv\u011Bten", "z\xE1\u0159\xED"]],
+    ["Lu\u010Dn\xED rostliny", ["he\u0159m\xE1nek", "pampeli\u0161ka", "jitrocel", "kop\u0159iva"]],
+    ["Schovan\xE9 \u010D\xEDslo", ["stodola", "sedmikr\xE1ska", "dev\u011Btsil", "osmahnout"]]
+  ], "sedmikr\xE1ska"),
+  s("s03", [
+    ["Zelenina", ["mrkev", "celer", "petr\u017Eel", "p\xF3rek"]],
+    ["Ko\u0159en\xED", ["pep\u0159", "sko\u0159ice", "km\xEDn", "h\u0159eb\xED\u010Dek"]],
+    ["Rodina", ["otec", "babi\u010Dka", "teta", "str\xFDc"]],
+    ["Spojovac\xED materi\xE1l", ["\u0161roub", "n\xFDt", "hmo\u017Edinka", "matka"]]
+  ], "matka"),
+  s("s04", [
+    ["Zv\xED\u0159ata na statku", ["kr\xE1va", "ovce", "koza", "prase"]],
+    ["Hudebn\xED n\xE1stroje", ["kytara", "housle", "buben", "fl\xE9tna"]],
+    ["\u0160achov\xE9 figurky", ["v\u011B\u017E", "st\u0159elec", "jezdec", "p\u011B\u0161ec"]],
+    ["Mari\xE1\u0161ov\xE9 karty", ["eso", "svr\u0161ek", "spodek", "kr\xE1l"]]
+  ], "kr\xE1l"),
+  s("s05", [
+    ["Hlavn\xED m\u011Bsta", ["Pa\u0159\xED\u017E", "\u0158\xEDm", "Madrid", "Lisabon"]],
+    ["\u0158eky v \u010Cesku", ["Vltava", "Labe", "Odra", "Oh\u0159e"]],
+    ["Poho\u0159\xED", ["Krkono\u0161e", "\u0160umava", "Beskydy", "Jesen\xEDky"]],
+    ["Zem\u011B Koruny \u010Desk\xE9", ["\u010Cechy", "Slezsko", "Lu\u017Eice", "Morava"]]
+  ], "Morava"),
+  s("s06", [
+    ["N\xE1poje", ["\u010Daj", "k\xE1va", "ml\xE9ko", "d\u017Eus"]],
+    ["Pe\u010Divo", ["rohl\xEDk", "houska", "bageta", "veka"]],
+    ["Vodn\xED sporty", ["veslov\xE1n\xED", "plav\xE1n\xED", "jachting", "rafting"]],
+    ["\u010Cte se stejn\u011B pozp\xE1tku", ["kajak", "radar", "oko", "krk"]]
+  ], "kajak"),
+  s("s07", [
+    ["Barvy", ["\u010Derven\xE1", "modr\xE1", "zelen\xE1", "hn\u011Bd\xE1"]],
+    ["Kovy", ["\u017Eelezo", "m\u011B\u010F", "zinek", "c\xEDn"]],
+    ["Psac\xED pot\u0159eby", ["tu\u017Eka", "fix", "k\u0159\xEDda", "propiska"]],
+    ["M\xE1 je pt\xE1k", ["zob\xE1k", "k\u0159\xEDdlo", "pa\u0159\xE1t", "pero"]]
+  ], "pero"),
+  s("s08", [
+    ["\u010C\xE1sti t\u011Bla", ["ruka", "noha", "hlava", "koleno"]],
+    ["N\xE1bytek", ["st\u016Fl", "\u017Eidle", "sk\u0159\xED\u0148", "postel"]],
+    ["\u0160it\xED", ["jehla", "nit", "n\xE1prstek", "n\u016F\u017Eky"]],
+    ["Jednotky", ["kilogram", "litr", "sekunda", "metr"]]
+  ], "metr"),
+  s("s09", [
+    ["Ml\xE1\u010Fata", ["tele", "h\u0159\xEDb\u011B", "k\u016Fzle", "sele"]],
+    ["Ps\xED plemena", ["jezev\u010D\xEDk", "pudl", "dalmatin", "b\xEDgl"]],
+    ["Hromadn\xE1 doprava", ["tramvaj", "autobus", "vlak", "metro"]],
+    ["Sportovci", ["plavec", "b\u011B\u017Eec", "\u0161erm\xED\u0159", "boxer"]]
+  ], "boxer"),
+  s("s10", [
+    ["Tropick\xE9 ovoce", ["ban\xE1n", "ananas", "mango", "kokos"]],
+    ["O\u0159echy", ["pist\xE1cie", "ke\u0161u", "ara\u0161\xEDd", "l\xEDsk\xE1\u010D"]],
+    ["Obil\xED", ["p\u0161enice", "\u017Eito", "je\u010Dmen", "oves"]],
+    ["V krku", ["hrtan", "hlasivky", "\u010D\xEDpek", "mandle"]]
+  ], "mandle"),
+  s("s11", [
+    ["Kuchy\u0148sk\xE9 n\xE1dob\xED", ["hrnec", "cedn\xEDk", "nab\u011Bra\u010Dka", "va\u0159e\u010Dka"]],
+    ["Hudebn\xED styly", ["rock", "jazz", "blues", "rap"]],
+    ["Drahokamy", ["rub\xEDn", "saf\xEDr", "smaragd", "diamant"]],
+    ["Kosti", ["lebka", "\u017Eebro", "obratel", "p\xE1nev"]]
+  ], "p\xE1nev"),
+  s("s12", [
+    ["Hmyz", ["v\u010Dela", "moucha", "mravenec", "kom\xE1r"]],
+    ["Po\u010Das\xED", ["d\xE9\u0161\u0165", "sn\xEDh", "mlha", "kroupy"]],
+    ["\u010C\xE1sti kola", ["\u0159et\u011Bz", "ped\xE1l", "r\xE1fek", "blatn\xEDk"]],
+    ["Jezdectv\xED", ["uzda", "t\u0159men", "ostruhy", "sedlo"]]
+  ], "sedlo"),
+  s("s13", [
+    ["Zimn\xED sporty", ["ly\u017Eov\xE1n\xED", "bruslen\xED", "s\xE1\u0148kov\xE1n\xED", "biatlon"]],
+    ["Poh\xE1dkov\xE9 postavy", ["Popelka", "Sn\u011Bhurka", "Karkulka", "Budul\xEDnek"]],
+    ["Houby", ["h\u0159ib", "bedla", "muchom\u016Frka", "ryzec"]],
+    ["Lesn\xED zv\xED\u0159ata", ["jelen", "srnec", "jezevec", "li\u0161ka"]]
+  ], "li\u0161ka"),
+  s("s14", [
+    ["Geometrick\xE9 tvary", ["kruh", "\u010Dtverec", "troj\xFAheln\xEDk", "ov\xE1l"]],
+    ["Karetn\xED hry", ["kanasta", "\u017Eol\xEDky", "poker", "pr\u0161\xED"]],
+    ["Co d\u011Bl\xE1 po\u010Das\xED", ["sn\u011B\u017E\xED", "mrhol\xED", "fouk\xE1", "h\u0159m\xED"]],
+    ["\u0160koln\xED p\u0159edm\u011Bty", ["d\u011Bjepis", "zem\u011Bpis", "p\u0159\xEDrodopis", "t\u011Blocvik"]]
+  ], "pr\u0161\xED"),
+  s("s15", [
+    ["Pt\xE1ci", ["kos", "drozd", "s\xFDkora", "strakapoud"]],
+    ["Dechov\xE9 n\xE1stroje", ["pozoun", "klarinet", "fagot", "hoboj"]],
+    ["Zahradn\xED n\xE1\u0159ad\xED", ["hr\xE1b\u011B", "motyka", "r\xFD\u010D", "konev"]],
+    ["Instalat\xE9r", ["sifon", "t\u011Bsn\u011Bn\xED", "trubka", "kohoutek"]]
+  ], "kohoutek"),
+  s("s16", [
+    ["Planety", ["Merkur", "Venu\u0161e", "Mars", "Jupiter"]],
+    ["\u010Ce\u0161t\xED spisovatel\xE9", ["\u010Capek", "Ha\u0161ek", "N\u011Bmcov\xE1", "Neruda"]],
+    ["\u010Ce\u0161t\xED skladatel\xE9", ["Dvo\u0159\xE1k", "Jan\xE1\u010Dek", "Martin\u016F", "Suk"]],
+    ["Ml\xE9\u010Dn\xE9 v\xFDrobky", ["tvaroh", "jogurt", "m\xE1slo", "smetana"]]
+  ], "smetana"),
+  s("s17", [
+    ["Mo\u0159\u0161t\xED savci", ["velryba", "delf\xEDn", "tule\u0148", "mro\u017E"]],
+    ["Plaveck\xE9 styly", ["kraul", "prsa", "znak", "mot\xFDlek"]],
+    ["P\xE1nsk\xE9 dopl\u0148ky", ["kravata", "\u0161le", "opasek", "kapesn\xEDk"]],
+    ["Zv\xED\u0159ata severu", ["sob", "los", "lum\xEDk", "rosom\xE1k"]]
+  ], "mot\xFDlek"),
+  s("s18", [
+    ["Hra\u010Dky", ["panenka", "m\xED\u010D", "aut\xED\u010Dko", "ply\u0161\xE1k"]],
+    ["Na nebi", ["slunce", "hv\u011Bzda", "mrak", "duha"]],
+    ["V\xE1noce", ["strome\u010Dek", "kapr", "cukrov\xED", "betl\xE9m"]],
+    ["Jednotky \u010Dasu", ["t\xFDden", "rok", "den", "m\u011Bs\xEDc"]]
+  ], "m\u011Bs\xEDc"),
+  s("s19", [
+    ["Sladk\xE9 pe\u010Divo", ["kol\xE1\u010D", "buchta", "\u0161tr\u016Fdl", "b\xE1bovka"]],
+    ["Na h\u0159i\u0161ti", ["houpa\u010Dka", "skluzavka", "p\xEDskovi\u0161t\u011B", "prol\xE9za\u010Dka"]],
+    ["Tance", ["val\u010D\xEDk", "polka", "tango", "\u010Dard\xE1\u0161"]],
+    ["Om\xE1\u010Dky", ["ke\u010Dup", "majon\xE9za", "tatarka", "salsa"]]
+  ], "salsa"),
+  s("s20", [
+    ["L\xE9ka\u0159i", ["zuba\u0159", "chirurg", "pediatr", "ortoped"]],
+    ["\u0158emesln\xEDci", ["truhl\xE1\u0159", "zedn\xEDk", "kov\xE1\u0159", "mal\xED\u0159"]],
+    ["Malov\xE1n\xED", ["\u0161t\u011Btec", "paleta", "stojan", "tempery"]],
+    ["L\xE1tky", ["len", "bavlna", "hedv\xE1b\xED", "pl\xE1tno"]]
+  ], "pl\xE1tno"),
+  s("s21", [
+    ["Dom\xE1c\xED mazl\xED\u010Dci", ["k\u0159e\u010Dek", "mor\u010De", "andulka", "kr\xE1l\xEDk"]],
+    ["Listov\xE1 zelenina", ["\u0161pen\xE1t", "rukola", "kapusta", "poln\xED\u010Dek"]],
+    ["\u010C\xE1sti domu", ["st\u0159echa", "kom\xEDn", "sklep", "p\u016Fda"]],
+    ["Zemina", ["j\xEDl", "p\xEDsek", "hl\xEDna", "ra\u0161elina"]]
+  ], "p\u016Fda"),
+  s("s22", [
+    ["Pol\xE9vky", ["\u010Desne\u010Dka", "brambora\u010Dka", "kulajda", "dr\u0161\u0165kov\xE1"]],
+    ["P\u0159\xEDlohy", ["knedl\xEDk", "r\xFD\u017Ee", "hranolky", "ka\u0161e"]],
+    ["Hlavn\xED j\xEDdla", ["sv\xED\u010Dkov\xE1", "gul\xE1\u0161", "sma\u017E\xE1k", "sekan\xE1"]],
+    ["T\xEDm se rostliny mno\u017E\xED", ["sazenice", "sem\xEDnko", "cibulka", "\u0159\xEDzek"]]
+  ], "\u0159\xEDzek"),
+  s("s23", [
+    ["V nemocnici", ["l\xE9ka\u0159", "sanit\xE1\u0159", "prim\xE1\u0159", "sestra"]],
+    ["P\u0159\xEDbuzn\xED", ["bratr", "bratranec", "sest\u0159enice", "\u0161vagr"]],
+    ["Znamen\xED zv\u011Brokruhu", ["beran", "b\xFDk", "lev", "panna"]],
+    ["\u017Dije ve vod\u011B", ["rak", "\u0161keble", "pulec", "vydra"]]
+  ], "rak"),
+  s("s24", [
+    ["Elektronika", ["mobil", "tablet", "notebook", "televize"]],
+    ["Kancel\xE1\u0159", ["se\u0161\xEDva\u010Dka", "d\u011Brova\u010Dka", "po\u0159ada\u010D", "lepidlo"]],
+    ["Hlodavci", ["potkan", "veverka", "bobr", "my\u0161"]],
+    ["K po\u010D\xEDta\u010Di", ["kl\xE1vesnice", "monitor", "tisk\xE1rna", "reproduktor"]]
+  ], "my\u0161"),
+  s("s25", [
+    ["Divadlo", ["herec", "opona", "jevi\u0161t\u011B", "kulisy"]],
+    ["Film", ["re\u017Eis\xE9r", "kamera", "sc\xE9n\xE1\u0159", "klapka"]],
+    ["Kade\u0159nictv\xED", ["f\xE9n", "h\u0159eben", "lak", "st\u0159ih"]],
+    ["Okno", ["parapet", "r\xE1m", "\u017Ealuzie", "z\xE1clona"]]
+  ], "st\u0159ih"),
+  s("s26", [
+    ["J\xEDdla dne", ["sn\xEDdan\u011B", "sva\u010Dina", "ob\u011Bd", "ve\u010De\u0159e"]],
+    ["Hodiny", ["ru\u010Di\u010Dka", "cifern\xEDk", "kyvadlo", "strojek"]],
+    ["Pt\xE1ci", ["kuka\u010Dka", "datel", "havran", "\u0161pa\u010Dek"]],
+    ["Interpunkce", ["te\u010Dka", "\u010D\xE1rka", "otazn\xEDk", "vyk\u0159i\u010Dn\xEDk"]]
+  ], "kuka\u010Dka"),
+  s("s27", [
+    ["Bobule", ["jahoda", "malina", "bor\u016Fvka", "ryb\xEDz"]],
+    ["Jehli\u010Dnany", ["smrk", "borovice", "jedle", "mod\u0159\xEDn"]],
+    ["V\xE1no\u010Dn\xED ozdoby", ["\u0159et\u011Bz", "hv\u011Bzda", "and\xEDlek", "\u0161pi\u010Dka"]],
+    ["Laborato\u0159", ["zkumavka", "k\xE1dinka", "pipeta", "ba\u0148ka"]]
+  ], "ba\u0148ka"),
+  s("s28", [
+    ["Sladkosti", ["bonbon", "l\xEDz\xE1tko", "\u010Dokol\xE1da", "\u017Ev\xFDka\u010Dka"]],
+    ["U zuba\u0159e", ["plomba", "vrta\u010Dka", "kart\xE1\u010Dek", "nit"]],
+    ["Na sezen\xED", ["k\u0159eslo", "gau\u010D", "lavice", "stoli\u010Dka"]],
+    ["N\xE1dra\u017E\xED", ["n\xE1stupi\u0161t\u011B", "kolej", "v\xFDprav\u010D\xED", "pokladna"]]
+  ], "stoli\u010Dka"),
+  s("s29", [
+    ["\u010C\xE1sti stromu", ["kmen", "v\u011Btev", "ko\u0159en", "list"]],
+    ["\u010C\xE1sti knihy", ["kapitola", "ob\xE1lka", "str\xE1nka", "rejst\u0159\xEDk"]],
+    ["M\u011Bny", ["euro", "dolar", "libra", "koruna"]],
+    ["Dom\xE1c\xED pr\xE1ce", ["luxov\xE1n\xED", "\u017Eehlen\xED", "myt\xED", "va\u0159en\xED"]]
+  ], "koruna"),
+  s("s30", [
+    ["Pra\u017Esk\xE9 pam\xE1tky", ["Hrad\u010Dany", "Orloj", "Rudolfinum", "Pet\u0159\xEDn"]],
+    ["Citrusy", ["pomeran\u010D", "citron", "mandarinka", "grep"]],
+    ["\u010Cesk\xE9 hory a kopce", ["\u0158\xEDp", "Sn\u011B\u017Eka", "Je\u0161t\u011Bd", "Radho\u0161\u0165"]],
+    ["Ve\u010Dern\xED\u010Dkov\xE9 postavy", ["Krtek", "Rumcajs", "K\u0159em\xEDlek", "Vochom\u016Frka"]]
+  ], "Pet\u0159\xEDn"),
+  s("s31", [
+    ["Ko\u010Dkovit\xE9 \u0161elmy", ["tygr", "lev", "gepard", "rys"]],
+    ["Plazi", ["had", "je\u0161t\u011Brka", "\u017Eelva", "krokod\xFDl"]],
+    ["Oboj\u017Eiveln\xEDci", ["\u017E\xE1ba", "mlok", "\u010Dolek", "ropucha"]],
+    ["\u010C\xE1sti boty", ["tkani\u010Dka", "podr\xE1\u017Eka", "jazyk", "podpatek"]]
+  ], "mlok"),
+  s("s32", [
+    ["Kuchy\u0148sk\xE9 spot\u0159ebi\u010De", ["ledni\u010Dka", "mikrovlnka", "my\u010Dka", "spor\xE1k"]],
+    ["\u017Des\u0165ov\xE9 n\xE1stroje", ["tuba", "pozoun", "trubka", "k\u0159\xEDdlovka"]],
+    ["M\xEDrn\xE9 nad\xE1vky", ["hlup\xE1k", "osel", "\u0165ulpas", "trouba"]],
+    ["Na hlavu", ["\u010Depice", "klobouk", "k\u0161iltovka", "\u0161\xE1tek"]]
+  ], "trouba"),
+  s("s33", [
+    ["Z brambor", ["hranolky", "brambor\xE1k", "\u0161\u0165ouchan\xE9", "krokety"]],
+    ["Fotbalist\xE9", ["brank\xE1\u0159", "obr\xE1nce", "z\xE1lo\u017En\xEDk", "\xFAto\u010Dn\xEDk"]],
+    ["Hokej", ["puk", "hokejka", "mantinel", "buly"]],
+    ["Sn\xEDdan\u011B", ["m\xFCsli", "vaj\xED\u010Dko", "toast", "lup\xEDnky"]]
+  ], "lup\xEDnky"),
+  s("s34", [
+    ["Kontinenty", ["Evropa", "Asie", "Afrika", "Austr\xE1lie"]],
+    ["Ji\u017En\xED Amerika", ["Braz\xEDlie", "Chile", "Peru", "Argentina"]],
+    ["Pou\u0161t\u011B", ["Sahara", "Gobi", "Atacama", "Kalahari"]],
+    ["Ostrovy", ["Island", "Madagaskar", "Kuba", "Gr\xF3nsko"]]
+  ], "Kuba"),
+  s("s35", [
+    ["Cesty", ["silnice", "d\xE1lnice", "chodn\xEDk", "cyklostezka"]],
+    ["Na vod\u011B", ["lo\u010F", "\u010Dlun", "trajekt", "vor"]],
+    ["Arm\xE1da", ["tank", "st\xEDha\u010Dka", "d\u011Blo", "ponorka"]],
+    ["Oble\u010Den\xED", ["kalhoty", "sukn\u011B", "\u0161aty", "svetr"]]
+  ], "ponorka"),
+  s("s36", [
+    ["\u0160koln\xED pom\u016Fcky", ["pen\xE1l", "aktovka", "prav\xEDtko", "kru\u017E\xEDtko"]],
+    ["Materi\xE1ly", ["d\u0159evo", "sklo", "plast", "guma"]],
+    ["Mo\u0159sk\xE9 plody", ["krevety", "mu\u0161le", "chobotnice", "kalam\xE1ry"]],
+    ["Psan\xED za star\xFDch \u010Das\u016F", ["kalam\xE1\u0159", "brk", "inkoust", "pe\u010De\u0165"]]
+  ], "guma"),
+  s("s37", [
+    ["Dravci", ["orel", "sokol", "jest\u0159\xE1b", "k\xE1n\u011B"]],
+    ["Letadlo", ["kokpit", "podvozek", "motor", "trup"]],
+    ["Pes", ["\u010Denich", "packa", "srst", "ocas"]],
+    ["Kl\xE1vesov\xE9 n\xE1stroje", ["piano", "varhany", "cembalo", "k\u0159\xEDdlo"]]
+  ], "k\u0159\xEDdlo"),
+  s("s38", [
+    ["Mo\u0159sk\xE9 ryby", ["treska", "makrela", "sardinka", "tu\u0148\xE1k"]],
+    ["Na pe\u010Den\xED", ["mouka", "dro\u017Ed\xED", "cukr", "m\xE1slo"]],
+    ["Halloween", ["d\xFDn\u011B", "netop\xFDr", "kostlivec", "\u010Darod\u011Bjnice"]],
+    ["Velikonoce", ["poml\xE1zka", "kraslice", "ber\xE1nek", "vaj\xED\u010Dko"]]
+  ]),
+  s("s39", [
+    ["Bylinky", ["bazalka", "petr\u017Eelka", "pa\u017Eitka", "kopr"]],
+    ["Oko", ["zornice", "duhovka", "v\xED\u010Dko", "s\xEDtnice"]],
+    ["V mo\u0159i", ["kor\xE1l", "med\xFAza", "sasanka", "\u0159asa"]],
+    ["Podzim", ["list\xED", "drak", "ka\u0161tany", "mlha"]]
+  ], "\u0159asa"),
+  s("s40", [
+    ["Bydlen\xED", ["chata", "chalupa", "vila", "panel\xE1k"]],
+    ["Hrady", ["Karl\u0161tejn", "K\u0159ivokl\xE1t", "Bouzov", "Koko\u0159\xEDn"]],
+    ["L\xE1zn\u011B", ["Luha\u010Dovice", "Teplice", "Pod\u011Bbrady", "T\u0159ebo\u0148"]],
+    ["Na dve\u0159\xEDch", ["klika", "z\xE1mek", "kuk\xE1tko", "pant"]]
+  ], "z\xE1mek"),
+  s("s41", [
+    ["Cirkus", ["klaun", "akrobat", "\u017Eongl\xE9r", "krotitel"]],
+    ["Poh\xE1dkov\xE9 bytosti", ["vodn\xEDk", "v\xEDla", "sk\u0159\xEDtek", "\u010Dert"]],
+    ["L\xE9t\xE1", ["letadlo", "vrtuln\xEDk", "balon", "drak"]],
+    ["Kouzeln\xEDk", ["h\u016Flka", "cylindr", "kr\xE1l\xEDk", "pl\xE1\u0161\u0165"]]
+  ], "drak"),
+  s("s42", [
+    ["Sporty s raketou", ["tenis", "badminton", "squash", "pingpong"]],
+    ["L\xE9taj\xEDc\xED hmyz", ["v\xE1\u017Eka", "mot\xFDl", "\u010Dmel\xE1k", "vosa"]],
+    ["Jarn\xED kv\u011Btiny", ["fialka", "konvalinka", "sn\u011B\u017Eenka", "bledule"]],
+    ["Ve t\u0159\xEDd\u011B", ["tabule", "lavice", "katedra", "n\xE1st\u011Bnka"]]
+  ]),
+  s("s43", [
+    ["Koupelna", ["m\xFDdlo", "\u0161ampon", "kart\xE1\u010Dek", "houba"]],
+    ["\xDAklid", ["smet\xE1k", "kbel\xEDk", "hadr", "mop"]],
+    ["\u010Carod\u011Bjnice", ["kotel", "kocour", "lektvar", "ko\u0161t\u011B"]],
+    ["Na pl\xE1\u017Ei", ["p\xEDsek", "slune\u010Dn\xEDk", "plavky", "ru\u010Dn\xEDk"]]
+  ], "ko\u0161t\u011B"),
+  s("s44", [
+    ["Zlomky", ["polovina", "t\u0159etina", "\u010Dtvrtina", "p\u011Btina"]],
+    ["Zn\xE1mky ve \u0161kole", ["jedni\u010Dka", "dvojka", "trojka", "p\u011Btka"]],
+    ["Pen\xEDze", ["mince", "bankovka", "\u0161ek", "karta"]],
+    ["Zelen\xE9", ["tr\xE1va", "okurka", "\u017E\xE1ba", "smaragd"]]
+  ]),
+  s("s45", [
+    ["Stavebn\xED stroje", ["bagr", "buldozer", "m\xEDcha\u010Dka", "je\u0159\xE1b"]],
+    ["Velc\xED pt\xE1ci", ["\u010D\xE1p", "volavka", "labu\u0165", "kormor\xE1n"]],
+    ["\u0158eky sv\u011Bta", ["Nil", "Dunaj", "Mississippi", "Volha"]],
+    ["B\xE1jn\xE9 bytosti", ["kentaur", "kyklop", "med\xFAza", "amazonka"]]
+  ], "je\u0159\xE1b"),
+  s("s46", [
+    ["Pocity", ["radost", "smutek", "strach", "vztek"]],
+    ["Na jevi\u0161ti", ["komedie", "trag\xE9die", "opera", "balet"]],
+    ["Pohyb", ["ch\u016Fze", "b\u011Bh", "skok", "plazen\xED"]],
+    ["Fotbal", ["g\xF3l", "faul", "ofsajd", "penalta"]]
+  ]),
+  s("s47", [
+    ["Co \u0159\xEDkaj\xED zv\xED\u0159ata", ["haf", "m\u0148au", "b\xFA", "kv\xE1k"]],
+    ["T\xF3ny", ["re", "mi", "fa", "sol"]],
+    ["P\u0159edlo\u017Eky", ["na", "pod", "nad", "do"]],
+    ["Spojky (ty v gramatice)", ["a", "i", "ale", "nebo"]]
+  ], "do"),
+  s("s48", [
+    ["S\xFDry", ["eidam", "hermel\xEDn", "tvar\u016F\u017Eky", "gouda"]],
+    ["Hora", ["vrchol", "\xFAbo\u010D\xED", "\xFAdol\xED", "svah"]],
+    ["Do vlas\u016F", ["h\u0159eben", "sponka", "gumi\u010Dka", "\u010Delenka"]],
+    ["Krajina u \u0159eky", ["niva", "meandr", "b\u0159eh", "t\u016F\u0148"]]
+  ], "h\u0159eben"),
+  s("s49", [
+    ["Na stavb\u011B", ["cihla", "malta", "beton", "le\u0161en\xED"]],
+    ["T\u011Blocvi\u010Dna", ["\u017E\xEDn\u011Bnka", "trampol\xEDna", "\u0161plhadlo", "bradla"]],
+    ["Na statku", ["kr\xE1va", "ovce", "prase", "koza"]],
+    ["Vesm\xEDr", ["raketa", "dru\u017Eice", "kometa", "planeta"]]
+  ], "koza"),
+  s("s50", [
+    ["Rychl\xE9 ob\u010Derstven\xED", ["hamburger", "kebab", "hotdog", "hranolky"]],
+    ["Italsk\xE1 j\xEDdla", ["lasagne", "rizoto", "\u0161pagety", "pizza"]],
+    ["Jazyky", ["angli\u010Dtina", "n\u011Bm\u010Dina", "francouz\u0161tina", "ital\u0161tina"]],
+    ["Povely pro psa", ["sedni", "lehni", "z\u016Fsta\u0148", "aport"]]
+  ], "pizza"),
+  s("s51", [
+    ["Sporty s p\xE1lkou", ["baseball", "kriket", "softbal", "p\xE1lkovan\xE1"]],
+    ["Na sn\u011Bhu", ["koulova\u010Dka", "sn\u011Bhul\xE1k", "bobov\xE1n\xED", "igl\xFA"]],
+    ["Zmrzlina", ["kornout", "nanuk", "to\u010Den\xE1", "poleva"]],
+    ["Krajina zdrobn\u011Ble", ["kope\u010Dek", "pot\u016F\u010Dek", "les\xEDk", "palou\u010Dek"]]
+  ], "kope\u010Dek"),
+  s("s52", [
+    ["\u010C\xE1sti dne", ["r\xE1no", "poledne", "ve\u010Der", "noc"]],
+    ["Kompas", ["sever", "jih", "z\xE1pad", "st\u0159elka"]],
+    ["V budov\u011B", ["vchod", "v\xFDtah", "schodi\u0161t\u011B", "v\xFDchod"]],
+    ["Sv\xE1tky", ["V\xE1noce", "Velikonoce", "Silvestr", "Du\u0161i\u010Dky"]]
+  ], "v\xFDchod"),
+  s("s53", [
+    ["Peckov\xE9 ovoce", ["t\u0159e\u0161e\u0148", "vi\u0161e\u0148", "\u0161vestka", "broskev"]],
+    ["Moravsk\xE1 m\u011Bsta", ["Brno", "Olomouc", "Zl\xEDn", "P\u0159erov"]],
+    ["Vodn\xED pt\xE1ci", ["kachna", "husa", "pot\xE1pka", "lyska"]],
+    ["Nemoci", ["ch\u0159ipka", "ang\xEDna", "spalni\u010Dky", "z\xE1pal"]]
+  ]),
+  s("s54", [
+    ["Ve \u0161kole", ["u\u010Ditel", "\u017E\xE1k", "\u0159editel", "\u0161koln\xEDk"]],
+    ["Kapela", ["zp\u011Bv\xE1k", "kytarista", "buben\xEDk", "basista"]],
+    ["V lese", ["hajn\xFD", "myslivec", "d\u0159evorubec", "houba\u0159"]],
+    ["Pir\xE1t", ["\u0161avle", "papou\u0161ek", "truhla", "mapa"]]
+  ]),
+  s("s55", [
+    ["Elekt\u0159ina", ["z\xE1suvka", "vyp\xEDna\u010D", "\u017E\xE1rovka", "kabel"]],
+    ["T\u011Bstoviny", ["penne", "kol\xEDnka", "nudle", "v\u0159etena"]],
+    ["Hasi\u010Di", ["hadice", "\u017Eeb\u0159\xEDk", "helma", "sir\xE9na"]],
+    ["V aut\u011B", ["navigace", "benz\xEDn", "p\xE1sy", "klakson"]]
+  ]),
+  s("s56", [
+    ["Barvy kon\xED", ["vran\xEDk", "b\u011Blou\u0161", "ryz\xE1k", "hn\u011Bd\xE1k"]],
+    ["Vodn\xED hmyz", ["pot\xE1pn\xEDk", "znakoplavka", "sple\u0161\u0165ule", "vodom\u011Brka"]],
+    ["Zimn\xED sportovci", ["ly\u017Ea\u0159", "brusla\u0159ka", "hokejista", "s\xE1\u0148ka\u0159"]],
+    ["Sv\xE1te\u010Dn\xED pe\u010Divo", ["v\xE1no\u010Dka", "mazanec", "pern\xEDk", "lineck\xE9"]]
+  ], "brusla\u0159ka"),
+  s("s57", [
+    ["Na kl\xE1vesnici", ["mezern\xEDk", "enter", "\u0161ipka", "tabul\xE1tor"]],
+    ["Vesm\xEDrn\xE1 t\u011Blesa", ["planeta", "kometa", "meteor", "galaxie"]],
+    ["Lukost\u0159elba", ["luk", "ter\u010D", "t\u011Btiva", "toulec"]],
+    ["V kuchyni se", ["kr\xE1j\xED", "strouh\xE1", "m\xEDch\xE1", "loupe"]]
+  ]),
+  s("s58", [
+    ["Zv\xED\u0159ata Afriky", ["\u017Eirafa", "slon", "nosoro\u017Eec", "hroch"]],
+    ["Silnice", ["semafor", "obrubn\xEDk", "svodidla", "zebra"]],
+    ["Hry venku", ["schov\xE1van\xE1", "honi\u010Dka", "\u0161katulata", "pan\xE1k"]],
+    ["Listnat\xE9 stromy", ["dub", "buk", "l\xEDpa", "b\u0159\xEDza"]]
+  ], "zebra"),
+  s("s59", [
+    ["Kv\u011Btiny na balkon\u011B", ["mu\u0161k\xE1t", "pet\xFAnie", "surfinie", "begonie"]],
+    ["Podlahy", ["parkety", "dla\u017Eba", "koberec", "lino"]],
+    ["Loutkov\xE9 divadlo", ["marioneta", "ma\u0148\xE1sek", "javajka", "loutk\xE1\u0159"]],
+    ["Zahrada", ["plot", "branka", "z\xE1hon", "kompost"]]
+  ]),
+  s("s60", [
+    ["Volno", ["sobota", "ned\u011Ble", "sv\xE1tek", "pr\xE1zdniny"]],
+    ["Kam na pr\xE1zdniny", ["chata", "mo\u0159e", "hory", "l\xE1zn\u011B"]],
+    ["Na t\xE1bo\u0159e", ["stan", "spac\xE1k", "e\u0161us", "baterka"]],
+    ["Jiho\u010Desk\xE1 m\u011Bsta", ["T\xE1bor", "P\xEDsek", "Strakonice", "Prachatice"]]
+  ], "T\xE1bor")
+];
+
+// apps/api/src/quiz/games/spojky.ts
+var MAX_MISTAKES = 4;
+var GROUPS = 4;
+var DAILY_ORDER = createRng("spojky:poradi-sad").shuffle(SADY.map((_, i) => i));
+var groupOf = (state, word) => SADY[state.set].groups.findIndex(([, words]) => words.includes(word));
+var group = (state, index) => {
+  const [name, words] = SADY[state.set].groups[index];
+  return { name, words: [...words], level: index + 1 };
+};
+function roundOf3(state) {
+  const done = new Set(state.solved.flatMap((g) => SADY[state.set].groups[g][1]));
+  return {
+    words: state.order.filter((w) => !done.has(w)),
+    solved: state.solved.map((g) => group(state, g)),
+    mistakes: state.mistakes,
+    maxMistakes: MAX_MISTAKES
+  };
+}
+var scoreOf = (state) => state.solved.length * 20 + (state.solved.length === GROUPS ? (MAX_MISTAKES - state.mistakes) * 5 : 0);
+var spojky = {
+  slug: "spojky",
+  maxSteps: GROUPS + MAX_MISTAKES,
+  start({ mode, day, rng }) {
+    const set = mode === "denni" ? DAILY_ORDER[((dayNumber(day) - 1) % SADY.length + SADY.length) % SADY.length] : rng.int(0, SADY.length);
+    const order = rng.shuffle(SADY[set].groups.flatMap(([, words]) => [...words]));
+    const state = { set, order, solved: [], mistakes: 0, rows: [], tried: [], over: false };
+    return { state, round: roundOf3(state) };
+  },
+  current: (state) => state.over ? null : roundOf3(state),
+  answer(state, guess) {
+    if (state.over) return { error: "Hra u\u017E skon\u010Dila." };
+    const words = guess?.words;
+    if (!Array.isArray(words) || words.length !== 4 || !words.every((w) => typeof w === "string")) {
+      return { error: "Vyber \u010Dty\u0159i slova." };
+    }
+    const picked = words;
+    const open = new Set(roundOf3(state).words);
+    if (new Set(picked).size !== 4 || !picked.every((w) => open.has(w))) {
+      return { error: "Vyber \u010Dty\u0159i r\u016Fzn\xE1 slova z m\u0159\xED\u017Eky." };
+    }
+    const key = [...picked].sort().join("|");
+    if (state.tried.includes(key)) return { error: "Tuhle \u010Dtve\u0159ici u\u017E jsi zkou\u0161el(a)." };
+    const groups = picked.map((w) => groupOf(state, w));
+    const counts = /* @__PURE__ */ new Map();
+    for (const g of groups) counts.set(g, (counts.get(g) ?? 0) + 1);
+    const best = Math.max(...counts.values());
+    const correct = best === 4;
+    const next = {
+      ...state,
+      rows: [...state.rows, groups.map((g) => g + 1)],
+      solved: correct ? [...state.solved, groups[0]] : state.solved,
+      mistakes: correct ? state.mistakes : state.mistakes + 1,
+      tried: correct ? state.tried : [...state.tried, key]
+    };
+    next.over = next.solved.length === GROUPS || next.mistakes >= MAX_MISTAKES;
+    const score = scoreOf(next);
+    return {
+      state: next,
+      score,
+      done: next.over,
+      reveal: {
+        correct,
+        oneAway: !correct && best === 3,
+        group: correct ? group(next, groups[0]) : void 0,
+        mistakes: next.mistakes
+      },
+      round: next.over ? void 0 : roundOf3(next)
+    };
+  },
+  summary: (state) => ({
+    won: state.solved.length === GROUPS,
+    mistakes: state.mistakes,
+    rows: state.rows,
+    solved: state.solved.map((g) => g + 1),
+    // Nenalezené skupiny se na konci ukážou taky, v pořadí od nejlehčí.
+    groups: SADY[state.set].groups.map((_, i) => ({ ...group(state, i), found: state.solved.includes(i) }))
+  })
+};
+
+// apps/api/src/quiz/data/emojiflix.ts
+var h = (id, emoji, druh, nazev, jinak, rok, zanr, zeme, tvurce) => ({ id, emoji, druh, nazev, jinak, rok, zanr, zeme, tvurce });
+var HADANKY = [
+  // --- Česká a československá díla ---
+  h("c01", "\u{1F384}\u{1F942}\u{1F4A5}\u{1F3E2}", "film", "Pel\xED\u0161ky", [], 1999, "komedie", "\u010Cesko", "Jan H\u0159ebejk"),
+  h("c02", "\u{1F69A}\u{1F3D8}\uFE0F\u{1F33E}\u{1F37B}", "film", "Vesni\u010Dko m\xE1 st\u0159ediskov\xE1", ["Vesni\u010Dko"], 1985, "komedie", "\u010Ceskoslovensko", "Ji\u0159\xED Menzel"),
+  h("c03", "\u{1F3BB}\u{1F466}\u{1F48D}\u{1F1F7}\u{1F1FA}", "film", "Kolja", [], 1996, "drama", "\u010Cesko", "Jan Sv\u011Br\xE1k"),
+  h("c04", "\u{1F3EB}\u{1F468}\u200D\u{1F3EB}\u{1F9D2}\u{1FA96}", "film", "Obecn\xE1 \u0161kola", [], 1991, "komedie", "\u010Ceskoslovensko", "Jan Sv\u011Br\xE1k"),
+  h("c05", "\u{1F330}\u{1F330}\u{1F330}\u{1F460}\u{1F434}", "film", "T\u0159i o\u0159\xED\u0161ky pro Popelku", [], 1973, "poh\xE1dka", "\u010Ceskoslovensko", "V\xE1clav Vorl\xED\u010Dek"),
+  h("c06", "\u{1F468}\u{1F468}\u{1F468}\u{1F476}\u{1F3D4}\uFE0F", "film", "S tebou m\u011B bav\xED sv\u011Bt", [], 1982, "komedie", "\u010Ceskoslovensko", "Marie Poled\u0148\xE1kov\xE1"),
+  h("c07", "\u{1F58A}\uFE0F\u{1F3EB}\u{1F468}\u200D\u{1F393}\u{1F9D4}", "film", "Mare\u010Dku, podejte mi pero!", ["Mare\u010Dku podejte mi pero"], 1976, "komedie", "\u010Ceskoslovensko", "Old\u0159ich Lipsk\xFD"),
+  h("c08", "\u{1F34B}\u{1F964}\u{1F920}\u{1F52B}", "film", "Limon\xE1dov\xFD Joe", ["Limon\xE1dov\xFD Joe aneb Ko\u0148sk\xE1 opera"], 1964, "parodie na western", "\u010Ceskoslovensko", "Old\u0159ich Lipsk\xFD"),
+  h("c09", "\u{1F682}\u{1F440}\u{1F3A9}\u{1F4A3}", "film", "Ost\u0159e sledovan\xE9 vlaky", [], 1966, "drama", "\u010Ceskoslovensko", "Ji\u0159\xED Menzel"),
+  h("c10", "\u2702\uFE0F\u{1F469}\u200D\u{1F9B0}\u{1F37A}\u{1F3ED}", "film", "Post\u0159i\u017Einy", [], 1980, "komedie", "\u010Ceskoslovensko", "Ji\u0159\xED Menzel"),
+  h("c11", "\u{1F490}\u{1F47B}\u{1F30A}\u{1F56F}\uFE0F", "kniha", "Kytice", ["Kytice z pov\u011Bst\xED n\xE1rodn\xEDch"], 1853, "balady", "\u010Cechy", "Karel Jarom\xEDr Erben"),
+  h("c12", "\u{1F475}\u{1F3E1}\u{1F338}\u{1F467}", "kniha", "Babi\u010Dka", [], 1855, "pr\xF3za", "\u010Cechy", "Bo\u017Eena N\u011Bmcov\xE1"),
+  h("c13", "\u{1FA96}\u{1F600}\u{1F37A}\u{1F415}", "kniha", "Osudy dobr\xE9ho voj\xE1ka \u0160vejka", ["\u0160vejk", "Dobr\xFD voj\xE1k \u0160vejk"], 1921, "humoristick\xFD rom\xE1n", "\u010Ceskoslovensko", "Jaroslav Ha\u0161ek"),
+  h("c14", "\u{1F916}\u{1F3ED}\u2699\uFE0F\u270A", "kniha", "R.U.R.", ["RUR", "Rossumovi univerz\xE1ln\xED roboti"], 1920, "drama, sci-fi", "\u010Ceskoslovensko", "Karel \u010Capek"),
+  h("c15", "\u{1F98E}\u{1F30A}\u2694\uFE0F\u{1F30D}", "kniha", "V\xE1lka s mloky", [], 1936, "sci-fi rom\xE1n", "\u010Ceskoslovensko", "Karel \u010Capek"),
+  h("c16", "\u{1F478}\u{1F338}\u{1F3B6}\u{1F451}", "film", "Py\u0161n\xE1 princezna", [], 1952, "poh\xE1dka", "\u010Ceskoslovensko", "Bo\u0159ivoj Zeman"),
+  h("c17", "\u{1F9C2}\u{1F451}\u{1F478}\u2764\uFE0F", "film", "Byl jednou jeden kr\xE1l", ["Byl jednou jeden kr\xE1l\u2026"], 1954, "poh\xE1dka", "\u010Ceskoslovensko", "Bo\u0159ivoj Zeman"),
+  h("c18", "\u{1F3B8}\u{1F57A}\u{1F3D8}\uFE0F\u{1F576}\uFE0F", "film", "\u0160akal\xED l\xE9ta", [], 1993, "muzik\xE1l", "\u010Cesko", "Jan H\u0159ebejk"),
+  h("c19", "\u{1F3E2}\u{1F504}\u{1F4E6}\u{1F69A}", "film", "Kulov\xFD blesk", [], 1978, "komedie", "\u010Ceskoslovensko", "Ladislav Smoljak a Zden\u011Bk Podskalsk\xFD"),
+  h("c20", "\u{1F40B}\u{1F9B7}\u{1F3D5}\uFE0F\u{1F466}", "film", "Jak vytrhnout velryb\u011B stoli\u010Dku", [], 1977, "rodinn\xE1 komedie", "\u010Ceskoslovensko", "Marie Poled\u0148\xE1kov\xE1"),
+  h("c21", "\u{1F48D}\u{1F9DA}\u200D\u2640\uFE0F\u{1F451}\u{1F4FA}", "seri\xE1l", "Arabela", [], 1979, "poh\xE1dkov\xFD seri\xE1l", "\u010Ceskoslovensko", "V\xE1clav Vorl\xED\u010Dek"),
+  h("c22", "\u{1F680}\u{1F468}\u200D\u{1F52C}\u{1F30D}\u23F3", "seri\xE1l", "N\xE1v\u0161t\u011Bvn\xEDci", [], 1983, "sci-fi seri\xE1l", "\u010Ceskoslovensko", "Jind\u0159ich Pol\xE1k"),
+  h("c23", "\u{1F3E5}\u{1FA7A}\u{1F468}\u200D\u2695\uFE0F\u{1F4FA}", "seri\xE1l", "Nemocnice na kraji m\u011Bsta", [], 1977, "dramatick\xFD seri\xE1l", "\u010Ceskoslovensko", "Jaroslav Dudek"),
+  h("c24", "\u{1F528}\u{1F527}\u{1F3E0}\u{1F926}", "seri\xE1l", "Pat a Mat", ["A je to", "...a je to!"], 1976, "animovan\xFD seri\xE1l", "\u010Ceskoslovensko", "Lubom\xEDr Bene\u0161"),
+  h("c25", "\u{1F3A9}\u{1F935}\u{1F3E0}\u26C8\uFE0F", "kniha", "Saturnin", [], 1942, "humoristick\xFD rom\xE1n", "Protektor\xE1t \u010Cechy a Morava", "Zden\u011Bk Jirotka"),
+  h("c26", "\u{1F47B}\u{1F3F0}\u{1F9D2}\u{1F408}", "film", "A\u0165 \u017Eij\xED duchov\xE9!", ["A\u0165 \u017Eij\xED duchov\xE9"], 1977, "rodinn\xE1 komedie", "\u010Ceskoslovensko", "Old\u0159ich Lipsk\xFD"),
+  h("c27", "\u2708\uFE0F\u{1F499}\u{1F1EC}\u{1F1E7}\u{1F468}\u200D\u2708\uFE0F", "film", "Tmavomodr\xFD sv\u011Bt", [], 2001, "v\xE1le\u010Dn\xE9 drama", "\u010Cesko", "Jan Sv\u011Br\xE1k"),
+  h("c28", "\u{1F590}\uFE0F\u{1F466}\u{1F3D8}\uFE0F\u{1F36C}", "kniha", "Bylo n\xE1s p\u011Bt", [], 1946, "humoristick\xFD rom\xE1n", "\u010Ceskoslovensko", "Karel Pol\xE1\u010Dek"),
+  h("c29", "\u{1F3D4}\uFE0F\u{1F9D4}\u{1F332}\u26C8\uFE0F", "seri\xE1l", "Krkono\u0161sk\xE9 poh\xE1dky", [], 1974, "poh\xE1dkov\xFD seri\xE1l", "\u010Ceskoslovensko", "Vladim\xEDr Svit\xE1\u010Dek"),
+  h("c30", "\u{1F436}\u{1F43E}\u{1F4F7}\u270D\uFE0F", "kniha", "D\xE1\u0161e\u0148ka \u010Dili \u017Eivot \u0161t\u011Bn\u011Bte", ["D\xE1\u0161e\u0148ka"], 1933, "pro d\u011Bti", "\u010Ceskoslovensko", "Karel \u010Capek"),
+  // --- Světová díla ---
+  h("s01", "\u{1F6A2}\u{1F9CA}\u{1F494}\u{1F3BB}", "film", "Titanic", [], 1997, "romantick\xE9 drama", "USA", "James Cameron"),
+  h("s02", "\u{1F996}\u{1F3DD}\uFE0F\u{1F9EC}\u{1F699}", "film", "Jursk\xFD park", ["Jurassic Park"], 1993, "dobrodru\u017En\xFD", "USA", "Steven Spielberg"),
+  h("s03", "\u{1F981}\u{1F451}\u{1F305}\u{1F417}", "film", "Lv\xED kr\xE1l", ["The Lion King"], 1994, "animovan\xFD", "USA", "Roger Allers a Rob Minkoff"),
+  h("s04", "\u{1F9D9}\u200D\u2642\uFE0F\u26A1\u{1FA84}\u{1F989}", "kniha", "Harry Potter a k\xE1men mudrc\u016F", ["Harry Potter", "Harry Potter and the Philosopher's Stone"], 1997, "fantasy", "Velk\xE1 Brit\xE1nie", "J. K. Rowlingov\xE1"),
+  h("s05", "\u{1F409}\u{1F4B0}\u{1F3D4}\uFE0F\u{1F9B6}", "kniha", "Hobit", ["Hobit aneb Cesta tam a zase zp\xE1tky", "The Hobbit"], 1937, "fantasy", "Velk\xE1 Brit\xE1nie", "J. R. R. Tolkien"),
+  h("s06", "\u{1F466}\u{1F339}\u{1FA90}\u{1F98A}", "kniha", "Mal\xFD princ", ["Le Petit Prince"], 1943, "poh\xE1dkov\xFD p\u0159\xEDb\u011Bh", "Francie", "Antoine de Saint-Exup\xE9ry"),
+  h("s07", "\u{1F3DD}\uFE0F\u{1F9D4}\u26F5\u{1F463}", "kniha", "Robinson Crusoe", ["Robinson"], 1719, "dobrodru\u017En\xFD rom\xE1n", "Anglie", "Daniel Defoe"),
+  h("s08", "\u{1F40B}\u2693\u{1F9B5}\u{1F531}", "kniha", "Moby Dick", ["B\xEDl\xE1 velryba", "Moby-Dick"], 1851, "dobrodru\u017En\xFD rom\xE1n", "USA", "Herman Melville"),
+  h("s09", "\u{1F30D}\u{1F388}\u23F1\uFE0F\u{1F3A9}", "kniha", "Cesta kolem sv\u011Bta za osmdes\xE1t dn\xED", ["Cesta kolem sv\u011Bta za 80 dn\xED"], 1872, "dobrodru\u017En\xFD rom\xE1n", "Francie", "Jules Verne"),
+  h("s10", "\u{1F467}\u{1F407}\u{1F3A9}\u{1FAD6}", "kniha", "Alenka v \u0159\xED\u0161i div\u016F", ["Alice's Adventures in Wonderland", "Alen\u010Dina dobrodru\u017Estv\xED v \u0159\xED\u0161i div\u016F"], 1865, "poh\xE1dkov\xFD p\u0159\xEDb\u011Bh", "Velk\xE1 Brit\xE1nie", "Lewis Carroll"),
+  h("s11", "\u{1FAB5}\u{1F466}\u{1F443}\u{1F40B}", "kniha", "Pinocchio", ["Pinokio", "Pinocchiova dobrodru\u017Estv\xED"], 1883, "poh\xE1dkov\xFD p\u0159\xEDb\u011Bh", "It\xE1lie", "Carlo Collodi"),
+  h("s12", "\u{1F479}\u{1FACF}\u{1F478}\u{1F9C5}", "film", "Shrek", [], 2001, "animovan\xFD", "USA", "Andrew Adamson a Vicky Jenson"),
+  h("s13", "\u{1F420}\u{1F50D}\u{1F30A}\u{1F422}", "film", "Hled\xE1 se Nemo", ["Finding Nemo"], 2003, "animovan\xFD", "USA", "Andrew Stanton"),
+  h("s14", "\u2744\uFE0F\u{1F478}\u26C4\u{1F3F0}", "film", "Ledov\xE9 kr\xE1lovstv\xED", ["Frozen"], 2013, "animovan\xFD", "USA", "Chris Buck a Jennifer Lee"),
+  h("s15", "\u{1F920}\u{1F680}\u{1F9F8}\u{1F4E6}", "film", "Toy Story: P\u0159\xEDb\u011Bh hra\u010Dek", ["Toy Story", "P\u0159\xEDb\u011Bh hra\u010Dek"], 1995, "animovan\xFD", "USA", "John Lasseter"),
+  h("s16", "\u{1F3E0}\u{1F388}\u{1F474}\u{1F415}", "film", "Vzh\u016Fru do oblak", ["Up"], 2009, "animovan\xFD", "USA", "Pete Docter"),
+  h("s17", "\u{1F48A}\u{1F576}\uFE0F\u{1F4BB}\u{1F407}", "film", "Matrix", ["The Matrix"], 1999, "sci-fi", "USA", "Lana a Lilly Wachowski"),
+  h("s18", "\u2B50\u2694\uFE0F\u{1F30C}\u{1F916}", "film", "Hv\u011Bzdn\xE9 v\xE1lky", ["Star Wars"], 1977, "sci-fi", "USA", "George Lucas"),
+  h("s19", "\u{1F697}\u26A1\u23F0\u{1F474}", "film", "N\xE1vrat do budoucnosti", ["Back to the Future"], 1985, "sci-fi komedie", "USA", "Robert Zemeckis"),
+  h("s20", "\u{1F3C3}\u200D\u2642\uFE0F\u{1F36B}\u{1FAB6}\u{1F3D3}", "film", "Forrest Gump", [], 1994, "drama", "USA", "Robert Zemeckis"),
+  h("s21", "\u{1F47D}\u{1F6B2}\u{1F315}\u260E\uFE0F", "film", "E.T. \u2013 Mimozem\u0161\u0165an", ["E.T.", "ET", "Mimozem\u0161\u0165an"], 1982, "rodinn\xFD sci-fi", "USA", "Steven Spielberg"),
+  h("s22", "\u{1F988}\u{1F3D6}\uFE0F\u{1F6A4}\u{1F631}", "film", "\u010Celisti", ["Jaws"], 1975, "thriller", "USA", "Steven Spielberg"),
+  h("s23", "\u{1FAB0}\u{1F3DD}\uFE0F\u{1F41A}\u{1F466}", "kniha", "P\xE1n much", ["Lord of the Flies"], 1954, "rom\xE1n", "Velk\xE1 Brit\xE1nie", "William Golding"),
+  h("s24", "\u{1F491}\u{1F339}\u2620\uFE0F\u{1F3F0}", "kniha", "Romeo a Julie", ["Romeo and Juliet"], 1597, "trag\xE9die", "Anglie", "William Shakespeare"),
+  h("s25", "\u2615\u{1F6CB}\uFE0F\u{1F46B}\u{1F46B}", "seri\xE1l", "P\u0159\xE1tel\xE9", ["Friends"], 1994, "sitcom", "USA", "David Crane a Marta Kauffmanov\xE1"),
+  h("s26", "\u{1F369}\u{1F7E1}\u{1F468}\u200D\u{1F469}\u200D\u{1F467}\u200D\u{1F466}\u{1F4FA}", "seri\xE1l", "Simpsonovi", ["The Simpsons"], 1989, "animovan\xFD sitcom", "USA", "Matt Groening"),
+  h("s27", "\u{1F434}\u{1F6E1}\uFE0F\u{1F32C}\uFE0F\u{1F9D4}", "kniha", "Don Quijote", ["D\u016Fmysln\xFD ryt\xED\u0159 Don Quijote de la Mancha", "Don Quijote de la Mancha"], 1605, "rom\xE1n", "\u0160pan\u011Blsko", "Miguel de Cervantes"),
+  h("s28", "\u{1F9DB}\u{1F987}\u{1F3F0}\u{1F9C4}", "kniha", "Dr\xE1kula", ["Dracula"], 1897, "horor", "Velk\xE1 Brit\xE1nie", "Bram Stoker"),
+  h("s29", "\u26A1\u{1F9DF}\u{1F52C}\u2744\uFE0F", "kniha", "Frankenstein", ["Frankenstein aneb Modern\xED Prom\xE9theus"], 1818, "gotick\xFD rom\xE1n", "Velk\xE1 Brit\xE1nie", "Mary Shelleyov\xE1"),
+  h("s30", "\u{1F441}\uFE0F\u{1F4FA}\u{1F400}\u{1F575}\uFE0F", "kniha", "1984", ["Devaten\xE1ct set osmdes\xE1t \u010Dty\u0159i"], 1949, "antiutopie", "Velk\xE1 Brit\xE1nie", "George Orwell")
+];
+var NAVNADY = [
+  "P\xE1n prsten\u016F",
+  "Hamlet",
+  "Hra o tr\u016Fny",
+  "Avatar",
+  "Sn\u011Bhurka a sedm trpasl\xEDk\u016F",
+  "Dvacet tis\xEDc mil pod mo\u0159em",
+  "Kr\xE1ska a zv\xED\u0159e",
+  "Popelka",
+  "Aladin",
+  "Mulan",
+  "Auta",
+  "Indiana Jones",
+  "Gladi\xE1tor",
+  "Kmotr",
+  "Psycho",
+  "Vet\u0159elec",
+  "Termin\xE1tor",
+  "Batman",
+  "Spider-Man",
+  "Pir\xE1ti z Karibiku",
+  "Letopisy Narnie",
+  "Mal\xE1 mo\u0159sk\xE1 v\xEDla",
+  "Bambi",
+  "Kniha d\u017Eungl\xED",
+  "Petr Pan",
+  "Ostrov poklad\u016F",
+  "T\u0159i mu\u0161ket\xFD\u0159i",
+  "B\xEDdn\xEDci",
+  "V\xE1lka a m\xEDr",
+  "Anna Karenina",
+  "Zlo\u010Din a trest",
+  "Prom\u011Bna",
+  "Proces",
+  "Sta\u0159ec a mo\u0159e",
+  "Hrab\u011B Monte Christo",
+  "Mary Poppins",
+  "Pipi Dlouh\xE1 pun\u010Docha",
+  "D\u011Bti z Bullerbynu",
+  "Mach a \u0160ebestov\xE1",
+  "Lucie, postrach ulice",
+  "Pan Tau",
+  "D\xEDvka na ko\u0161t\u011Bti",
+  "Princ Bajaja",
+  "C\xEDsa\u0159\u016Fv peka\u0159 \u2013 Peka\u0159\u016Fv c\xEDsa\u0159",
+  "Cesta do prav\u011Bku",
+  "H\u0159\xED\u0161n\xED lid\xE9 m\u011Bsta pra\u017Esk\xE9ho",
+  "T\u0159i veter\xE1ni",
+  "And\u011Bl P\xE1n\u011B",
+  "Pupendo",
+  "Mus\xEDme si pom\xE1hat",
+  "Samot\xE1\u0159i",
+  "Vratn\xE9 lahve",
+  "Ob\u010Dansk\xFD pr\u016Fkaz",
+  "\xDA\u010Dastn\xEDci z\xE1jezdu",
+  "Zdivo\u010Del\xE1 zem\u011B",
+  "Divok\xE9 v\u010Dely",
+  "Vinnetou",
+  "Rumcajs",
+  "Bob a Bobek",
+  "K\u0159em\xEDlek a Vochom\u016Frka",
+  "Spejbl a Hurv\xEDnek",
+  "Ferda Mravenec",
+  "Krakono\u0161 a ly\u017En\xEDci",
+  "Kame\u0148\xE1k",
+  "Na samot\u011B u lesa",
+  "J\xE1ra Cimrman le\u017E\xEDc\xED, sp\xEDc\xED",
+  "Slavnosti sn\u011B\u017Eenek",
+  "Rozmarn\xE9 l\xE9to",
+  "Spalova\u010D mrtvol",
+  "Lotrando a Zubejda",
+  "Princezna se zlatou hv\u011Bzdou",
+  "Krysa\u0159",
+  "B\xEDl\xE1 nemoc",
+  "Mistr a Mark\xE9tka",
+  "Mal\xFD Bobe\u0161",
+  "Jak dostat tat\xEDnka do polep\u0161ovny",
+  "Honz\xEDkova cesta",
+  "Hled\xE1 se Dory",
+  "Madagaskar",
+  "Doba ledov\xE1",
+  "\xDA\u017Eas\u0148\xE1kovi",
+  "V hlav\u011B",
+  "Coco",
+  "Pan Bean",
+  "Teorie velk\xE9ho t\u0159esku",
+  "\u010Cerven\xFD trpasl\xEDk",
+  "Sherlock Holmes",
+  "Vra\u017Eda v Orient expresu",
+  "Velk\xFD Gatsby",
+  "Na z\xE1padn\xED front\u011B klid",
+  "Vlasy"
+];
+
+// apps/api/src/quiz/games/emojiflix.ts
+var MAX_ATTEMPTS = 5;
+var FREE_ROUNDS = 5;
+var MAX_GUESS_LENGTH = 120;
+var DAILY_ORDER2 = createRng("emojiflix:poradi").shuffle(HADANKY.map((_, i) => i));
+var TITLES = [.../* @__PURE__ */ new Set([...HADANKY.map((p2) => p2.nazev), ...NAVNADY])].sort((a, b) => a.localeCompare(b, "cs"));
+var firstLetter = (title) => {
+  const ch = [...title.trim()].find((c) => new RegExp("\\p{L}|\\p{N}", "u").test(c)) ?? "?";
+  return ch.toLocaleUpperCase("cs");
+};
+function hintsFor(p2, wrongCount) {
+  const all = [
+    { label: "Rok", value: String(p2.rok) },
+    { label: "\u017D\xE1nr", value: p2.zanr },
+    { label: p2.druh === "kniha" ? "Autor" : "Tv\u016Frce", value: `${p2.tvurce} (${p2.zeme})` },
+    { label: "Za\u010D\xEDn\xE1 na", value: firstLetter(p2.nazev) }
+  ];
+  return all.slice(0, wrongCount);
+}
+var isMatch = (p2, guess) => {
+  const g = foldText(guess);
+  return g.length > 0 && [p2.nazev, ...p2.jinak].some((name) => foldText(name) === g);
+};
+var answerOf = (p2) => ({ title: p2.nazev, year: p2.rok, creator: p2.tvurce, kind: p2.druh });
+function roundOf4(state) {
+  const p2 = HADANKY[state.puzzles[state.pos]];
+  return {
+    index: state.pos,
+    total: state.puzzles.length,
+    emoji: p2.emoji,
+    kind: p2.druh,
+    attempt: state.wrong.length + 1,
+    maxAttempts: MAX_ATTEMPTS,
+    wrong: state.wrong,
+    hints: hintsFor(p2, state.wrong.length),
+    titles: TITLES
+  };
+}
+var total = (state) => state.points.reduce((a, b) => a + b, 0);
+var emojiflix = {
+  slug: "emojiflix",
+  maxSteps: FREE_ROUNDS * MAX_ATTEMPTS,
+  start({ mode, day, rng }) {
+    const puzzles = mode === "denni" ? [DAILY_ORDER2[((dayNumber(day) - 1) % HADANKY.length + HADANKY.length) % HADANKY.length]] : rng.shuffle(HADANKY.map((_, i) => i)).slice(0, FREE_ROUNDS);
+    const state = { puzzles, pos: 0, wrong: [], points: [], attempts: [], over: false };
+    return { state, round: roundOf4(state) };
+  },
+  current: (state) => state.over ? null : roundOf4(state),
+  answer(state, guess) {
+    if (state.over) return { error: "Hra u\u017E skon\u010Dila." };
+    if (typeof guess !== "string" || !foldText(guess) || guess.length > MAX_GUESS_LENGTH) {
+      return { error: "Napi\u0161 n\xE1zev filmu, seri\xE1lu nebo knihy." };
+    }
+    const tip = guess.trim();
+    if (state.wrong.some((w) => foldText(w) === foldText(tip))) {
+      return { error: "Tohle u\u017E jsi zkou\u0161el(a)." };
+    }
+    const p2 = HADANKY[state.puzzles[state.pos]];
+    const correct = isMatch(p2, tip);
+    const wrong = correct ? state.wrong : [...state.wrong, tip];
+    const attempt = state.wrong.length + 1;
+    const roundOver = correct || wrong.length >= MAX_ATTEMPTS;
+    if (!roundOver) {
+      const next2 = { ...state, wrong };
+      return {
+        state: next2,
+        score: total(next2),
+        done: false,
+        reveal: { correct: false, roundOver: false, attempt },
+        round: roundOf4(next2)
+      };
+    }
+    const points = correct ? MAX_ATTEMPTS + 1 - attempt : 0;
+    const next = {
+      ...state,
+      pos: state.pos + 1,
+      wrong: [],
+      points: [...state.points, points],
+      attempts: [...state.attempts, correct ? attempt : 0]
+    };
+    next.over = next.pos >= state.puzzles.length;
+    return {
+      state: next,
+      score: total(next),
+      done: next.over,
+      reveal: { correct, roundOver: true, attempt, points, answer: answerOf(p2) },
+      round: next.over ? void 0 : roundOf4(next)
+    };
+  },
+  summary: (state) => ({
+    /** 0 = neuhodnuto, jinak číslo pokusu, kterým hráč trefil. */
+    attempts: state.attempts,
+    max: state.puzzles.length * MAX_ATTEMPTS,
+    results: state.puzzles.map((i, k) => ({ ...answerOf(HADANKY[i]), emoji: HADANKY[i].emoji, points: state.points[k] ?? 0 }))
+  })
+};
+
+// apps/api/src/quiz/registry.ts
+var QUIZ_GAMES = /* @__PURE__ */ new Map([
+  [vicMin.slug, vicMin],
+  [pocet.slug, pocet],
+  [spojky.slug, spojky],
+  [emojiflix.slug, emojiflix]
+]);
+
+// apps/api/src/routes/quiz.ts
+var MODES = /* @__PURE__ */ new Set(["denni", "volny"]);
+function dailyQuizSeed(slug, day) {
+  return (0, import_node_crypto4.createHmac)("sha256", `kviz:${config.sessionSecret}`).update(`${slug}:${day}`).digest("base64url");
+}
+var UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+function registerQuizRoutes(app2, store, now = Date.now, games = QUIZ_GAMES) {
+  const gameOf = (slug) => games.get(slug);
+  const loadSession = async (slug, id, cookie) => {
+    if (typeof id !== "string" || !UUID.test(id)) return null;
+    const session = await store.getQuizSession(id);
+    if (!session || session.gameSlug !== slug) return null;
+    if (!session.userId) return { session, user: null };
+    const user = await userFromRequest(store, cookie);
+    return user?.id === session.userId ? { session, user } : null;
+  };
+  app2.post("/api/kviz/:slug/start", async (request, reply) => {
+    const game = gameOf(request.params.slug);
+    if (!game) return reply.code(404).send({ error: "Takovou hru nezn\xE1me." });
+    const mode = request.body?.mode ?? "denni";
+    if (!MODES.has(mode)) return reply.code(400).send({ error: "Nezn\xE1m\xFD re\u017Eim." });
+    const at = now();
+    const day = pragueDay(at);
+    const user = await userFromRequest(store, request.headers.cookie);
+    const seed = mode === "denni" ? dailyQuizSeed(game.slug, day) : (0, import_node_crypto4.randomUUID)();
+    const { state, round } = game.start({ mode, day, rng: createRng(seed), now: at });
+    let runId = null;
+    if (user) {
+      const id = (0, import_node_crypto4.randomUUID)();
+      try {
+        await store.createRun({
+          id,
+          userId: user.id,
+          gameSlug: game.slug,
+          mode,
+          seed: `kviz:${game.slug}:${mode}:${id}`,
+          score: 0,
+          durationMs: 0,
+          status: "pending"
+        });
+        runId = id;
+      } catch (error) {
+        request.log.warn({ err: error, game: game.slug }, "kv\xEDz bez b\u011Bhu pro XP");
+      }
+    }
+    const session = {
+      id: (0, import_node_crypto4.randomUUID)(),
+      userId: user?.id ?? null,
+      gameSlug: game.slug,
+      mode,
+      day,
+      ranked: Boolean(user) && mode === "denni",
+      step: 0,
+      score: 0,
+      done: false,
+      state,
+      runId,
+      createdAt: at
+    };
+    if (!await store.createQuizSession(session)) {
+      session.ranked = false;
+      await store.createQuizSession(session);
+    }
+    return reply.send({
+      sessionId: session.id,
+      mode,
+      day: mode === "denni" ? dayNumber(day) : null,
+      ranked: session.ranked,
+      loggedIn: Boolean(user),
+      score: 0,
+      round
+    });
+  });
+  app2.post("/api/kviz/:slug/answer", async (request, reply) => {
+    const game = gameOf(request.params.slug);
+    if (!game) return reply.code(404).send({ error: "Takovou hru nezn\xE1me." });
+    const loaded = await loadSession(game.slug, request.body?.sessionId, request.headers.cookie);
+    if (!loaded) return reply.code(404).send({ error: "Hra vypr\u0161ela. Za\u010Dni znovu." });
+    const { session, user } = loaded;
+    if (session.done) return reply.code(409).send({ error: "Hra u\u017E skon\u010Dila." });
+    if (session.step >= game.maxSteps) return reply.code(409).send({ error: "Hra u\u017E skon\u010Dila." });
+    const at = now();
+    const result = game.answer(session.state, request.body?.guess, at);
+    if ("error" in result) return reply.code(400).send({ error: result.error });
+    const expectedStep = session.step;
+    const next = {
+      ...session,
+      state: result.state,
+      score: result.score,
+      done: result.done,
+      step: session.step + 1
+    };
+    if (!await store.saveQuizSession(next, expectedStep)) {
+      return reply.code(409).send({ error: "Tohle kolo u\u017E je vyhodnocen\xE9." });
+    }
+    let rank;
+    let xp;
+    if (next.done && user) ({ rank, xp } = await finish(next, user, at));
+    return reply.send({
+      reveal: result.reveal,
+      score: next.score,
+      done: next.done,
+      round: result.round ?? null,
+      ...next.done && game.summary ? { summary: game.summary(next.state) } : {},
+      ...rank !== void 0 ? { rank } : {},
+      ...xp ? { xp } : {}
+    });
+  });
+  app2.get("/api/kviz/:slug/media/:id", async (request, reply) => {
+    const game = gameOf(request.params.slug);
+    if (!game?.media) return reply.code(404).send({ error: "Takovou hru nezn\xE1me." });
+    const session = (await loadSession(game.slug, request.params.id, request.headers.cookie))?.session;
+    if (!session || session.done) return reply.code(404).send({ error: "Hra vypr\u0161ela." });
+    const media = game.media(session.state, now());
+    if ("error" in media) return reply.code(media.status).send({ error: media.error });
+    if (!await store.saveQuizSession({ ...session, state: media.state }, session.step)) {
+      return reply.code(409).send({ error: "Kolo se mezit\xEDm zm\u011Bnilo." });
+    }
+    return reply.header("content-type", media.type).header("cache-control", "no-store").send(media.body);
+  });
+  app2.get("/api/kviz/:slug/session/:id", async (request, reply) => {
+    const game = gameOf(request.params.slug);
+    if (!game) return reply.code(404).send({ error: "Takovou hru nezn\xE1me." });
+    const session = (await loadSession(game.slug, request.params.id, request.headers.cookie))?.session;
+    if (!session || session.day !== pragueDay(now())) return reply.code(404).send({ error: "Hra vypr\u0161ela." });
+    return reply.send({
+      sessionId: session.id,
+      mode: session.mode,
+      day: session.mode === "denni" ? dayNumber(session.day) : null,
+      ranked: session.ranked,
+      score: session.score,
+      done: session.done,
+      round: session.done ? null : game.current(session.state),
+      ...session.done && game.summary ? { summary: game.summary(session.state) } : {}
+    });
+  });
+  async function finish(session, user, at) {
+    const out = {};
+    if (session.ranked) {
+      await store.recordLeaderboardEntry(session.gameSlug, session.mode, user.id, user.nickname, session.score, "high");
+      const board = await store.leaderboard(session.gameSlug, session.mode, "dnes", 100);
+      out.rank = board.find((row) => row.userId === user.id)?.rank;
+    }
+    try {
+      const run = session.runId ? await store.getRun(session.runId) : null;
+      if (run && run.userId === user.id && run.status === "pending") {
+        const durationMs = Math.max(0, at - run.createdAt);
+        await store.finishRun(run.id, { score: session.score, durationMs, status: "validated" });
+        out.xp = await grantRunXp(store, user, run, { score: session.score, durationMs }, at);
+      }
+    } catch (error) {
+      app2.log.error({ err: error, session: session.id }, "kv\xEDz: XP se nepoda\u0159ilo p\u0159ipsat");
+    }
+    return out;
+  }
+}
+
 // apps/api/src/server.ts
 function createRateLimiter(limit, windowMs) {
   const hits = /* @__PURE__ */ new Map();
@@ -44291,6 +46087,7 @@ function buildServer(store = defaultStore(), options = {}) {
   registerAuthRoutes(app2, store, now);
   registerDailyRoutes(app2, store);
   registerLeaderboardRoutes(app2, store);
+  registerQuizRoutes(app2, store, now);
   app2.post("/api/rt-ticket", async (request, reply) => {
     const user = await userFromRequest(store, request.headers.cookie);
     const nickname = user?.nickname ?? guestNickname(createRng(`host:${request.ip}:${Date.now()}`));

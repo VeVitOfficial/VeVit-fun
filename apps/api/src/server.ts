@@ -16,6 +16,7 @@ import { registerAuthRoutes } from './routes/auth.js';
 import { registerRunRoutes } from './routes/runs.js';
 import { registerDailyRoutes } from './routes/daily.js';
 import { registerLeaderboardRoutes } from './routes/leaderboards.js';
+import { registerQuizRoutes } from './routes/quiz.js';
 import { issueRealtimeTicket, userFromRequest } from './auth/session.js';
 import { guestNickname, validateNickname } from './nickname.js';
 
@@ -107,6 +108,7 @@ export function buildServer(store: Store = defaultStore(), options: ServerOption
   registerAuthRoutes(app, store, now);
   registerDailyRoutes(app, store);
   registerLeaderboardRoutes(app, store);
+  registerQuizRoutes(app, store, now);
 
   /**
    * Ticket pro připojení k realtime serveru (zadání 3.1).

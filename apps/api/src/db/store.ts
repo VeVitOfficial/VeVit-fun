@@ -108,6 +108,33 @@ export interface XpSummary {
   web?: WebXp;
 }
 
+/**
+ * Rozehraný kvíz (odhadovací hry, D-024). Odpovědi jsou jen tady na serveru;
+ * klient dostává zadání kola a po tipu jeho vyhodnocení.
+ */
+export interface QuizSession {
+  id: string;
+  userId: string | null;
+  gameSlug: string;
+  mode: string;
+  /** Den v Praze, `YYYY-MM-DD`. */
+  day: string;
+  /** Počítá se do žebříčku: první denní pokus přihlášeného hráče. */
+  ranked: boolean;
+  /** Kolik tipů už server přijal. Zápis kontroluje, že se mezitím nezměnil. */
+  step: number;
+  score: number;
+  done: boolean;
+  /** Stav hry i se správnými odpověďmi. Nikdy se neposílá klientovi. */
+  state: unknown;
+  /** Běh pro XP; jen u přihlášeného hráče. */
+  runId: string | null;
+  createdAt: number;
+}
+
+/** Jak dlouho jde rozehraný kvíz dohrát. Starší se smažou. */
+export const QUIZ_TTL_MS = 24 * 3_600_000;
+
 export interface Store {
   getUserBySession(tokenHash: string): Promise<UserRecord | null>;
   /** Založí nebo aktualizuje hráče (přihlášení). */
@@ -139,6 +166,19 @@ export interface Store {
    */
   awardXp(userId: string, scope: XpScope, decide: (state: XpState) => XpGrant | null): Promise<XpOutcome>;
   xpSummary(userId: string, day: string): Promise<XpSummary>;
+
+  /**
+   * Založí kvíz. Vrátí `false`, když jde o hodnocený (`ranked`) pokus a hráč
+   * už dnes v téhle hře hodnocený pokus má — pak ho volající založí jako
+   * nehodnocený.
+   */
+  createQuizSession(session: QuizSession): Promise<boolean>;
+  getQuizSession(id: string): Promise<QuizSession | null>;
+  /**
+   * Uloží nový stav, jen když je v úložišti pořád krok `expectedStep`.
+   * Dva souběžné tipy na stejné kolo tak neprojdou oba.
+   */
+  saveQuizSession(session: QuizSession, expectedStep: number): Promise<boolean>;
 }
 
 interface BoardEntry {
@@ -164,6 +204,8 @@ export function createMemoryStore(): Store {
   const runs = new Map<string, RunRecord>();
   const boards = new Map<string, BoardEntry[]>();
   const answers = new Map<string, string>();
+  const quizzes = new Map<string, QuizSession>();
+  const rankedQuizzes = new Set<string>();
 
   const boardKey = (slug: string, mode: string): string => `${slug}:${mode}`;
 
@@ -305,6 +347,32 @@ export function createMemoryStore(): Store {
         if (key.startsWith(`${day}:`)) awarded += row.awarded;
       }
       return { totalXp: account.totalXp, todayAwarded: awarded };
+    },
+
+    async createQuizSession(session) {
+      if (session.ranked) {
+        const key = `${session.userId}:${session.gameSlug}:${session.day}`;
+        if (rankedQuizzes.has(key)) return false;
+        rankedQuizzes.add(key);
+      }
+      // Kopie: volající si objekt dál mění a nesmí tím obejít `saveQuizSession`.
+      quizzes.set(session.id, structuredClone(session));
+      for (const [id, old] of quizzes) {
+        if (Date.now() - old.createdAt > QUIZ_TTL_MS) quizzes.delete(id);
+      }
+      return true;
+    },
+
+    async getQuizSession(id) {
+      const session = quizzes.get(id);
+      return session ? structuredClone(session) : null;
+    },
+
+    async saveQuizSession(session, expectedStep) {
+      const current = quizzes.get(session.id);
+      if (!current || current.step !== expectedStep) return false;
+      quizzes.set(session.id, structuredClone(session));
+      return true;
     },
   };
 }
